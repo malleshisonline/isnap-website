@@ -2,6 +2,22 @@
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
+## Tailwind CSS and shadcn/ui
+
+Tailwind CSS v4 is configured through the Vite plugin. shadcn/ui is set up for
+JavaScript (no TypeScript); its component settings are in `components.json`.
+The `@` alias points to `src`, and `src/lib/utils.js` exports the shared `cn()`
+class-name helper.
+
+Add more shadcn/ui components with:
+
+```sh
+npx shadcn@latest add [component]
+```
+
+For example, the Button component is available from
+`@/components/ui/button`.
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
