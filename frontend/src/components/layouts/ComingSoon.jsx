@@ -1,4 +1,3 @@
-import React from 'react'
 import { Clock3 } from "lucide-react";
 
 const ComingSoon = () => {

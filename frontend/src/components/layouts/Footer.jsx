@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import { FaFacebook, FaInstagram, FaLinkedin } from 'react-icons/fa';
-import { useContext } from 'react';
-import { ThemeContext } from './ThemeToggle';
+import { useTheme } from './theme-context';
+import darkLogo from '@/assets/isnap logo.png';
+import lightLogo from '@/assets/isnap-logo-light.png';
 const linkClass = "w-fit text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-link hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary";
 
 const socialLinks = [
@@ -10,8 +11,7 @@ const socialLinks = [
     { name: "Facebook", href: "https://www.facebook.com/share/1EP2PEMxE4/", Icon: FaFacebook },
 ];
 const Footer = () => {
-    const { theme } = useContext(ThemeContext);
-    console.log(theme)
+    const { theme } = useTheme();
     return (
         <footer className="border-t border-border bg-background">
             <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-8 px-5 py-10 sm:gap-x-12 sm:px-6 sm:py-14 lg:grid-cols-[minmax(0,2fr)_1fr_1fr_minmax(0,1.3fr)] lg:py-16">
@@ -20,7 +20,7 @@ const Footer = () => {
                 <div className="col-span-2 min-w-0 lg:col-span-1">
                     <Link to="/" className="inline-block" aria-label="isnap home ">
                         <img
-                            src={theme === 'dark' ? "src/assets/isnap-logo-light.png" : "src/assets/isnap logo.png"}
+                            src={theme === 'dark' ? lightLogo : darkLogo}
                             alt="isnap logo"
                             className="h-12 w-auto object-contain md:h-16"
                         />

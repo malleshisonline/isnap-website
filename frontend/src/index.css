@@ -177,7 +177,11 @@
 @utility animate-marquee { animation: marquee 38s linear infinite; }
 
 .marketplace-strip { background: var(--brand-strip); color: var(--brand-strip-foreground); overflow: hidden; }
-.marketplace-strip:hover .marketplace-track { animation-play-state: paused; }
+.marketplace-window:hover .marketplace-track,
+.marketplace-window:focus-within .marketplace-track,
+.marketplace-track.is-paused { animation-play-state: paused; }
+.marketplace-logo { filter: grayscale(1); opacity: 0.6; transition: filter 200ms ease, opacity 200ms ease; }
+.marketplace-item:hover .marketplace-logo { filter: grayscale(0); opacity: 1; }
 .floating-contact { right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); }
 
 /* Server-rendered content remains readable when JavaScript is unavailable. */
@@ -189,4 +193,61 @@
   html { scroll-behavior: auto; }
   .marketplace-track { animation: none; }
   .marketplace-strip { overflow-x: auto; }
+}
+/* The photographic journey follows the supplied dimensional card reference. */
+.journey-section { position: relative; overflow: hidden; background: var(--background); color: var(--foreground); border-bottom: 1px solid var(--border); }
+.journey-hero { position: relative; height: 23rem; }
+.journey-hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
+.journey-hero-wash { position: absolute; inset: 0; background: linear-gradient(90deg, var(--background) 0%, color-mix(in oklab, var(--background) 96%, transparent) 24%, color-mix(in oklab, var(--background) 65%, transparent) 39%, transparent 62%), linear-gradient(0deg, var(--background), transparent 24%); }
+.journey-intro { position: relative; max-width: 90rem; margin: auto; padding: 3rem 3rem 5rem; }
+.journey-intro h2 { letter-spacing: 0; }
+.journey-cards-wrap { position: relative; max-width: 96rem; margin: -3.5rem auto 0; padding: 0 1.75rem 2.5rem; }
+.journey-cards { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.75rem; }
+.journey-step { position: relative; min-width: 0; perspective: 1400px; }
+.journey-card { position: relative; height: 28rem; display: flex; flex-direction: column; border: 2px solid var(--card); border-radius: 2.5rem; background: var(--card); box-shadow: var(--journey-shadow); }
+.journey-photo { height: 13.5rem; flex-shrink: 0; overflow: hidden; border-radius: 2.4rem 2.4rem 1.4rem 1.4rem; }
+.journey-copy { flex: 1; padding: 0.5rem 1.15rem 1.5rem; }
+.journey-step-heading { display: flex; align-items: flex-start; gap: 0.6rem; }
+.journey-step-heading h3 { padding-top: 0.8rem; letter-spacing: 0; }
+.journey-icon { position: relative; z-index: 3; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; flex-shrink: 0; margin-top: -1.3rem; border: 6px solid var(--card); border-radius: 50%; background: var(--lime); color: var(--lime-foreground); box-shadow: var(--journey-icon-shadow); }
+.journey-connector { position: absolute; z-index: 2; pointer-events: none; top: 12.8rem; left: 0; width: 100%; height: 2.5rem; overflow: visible; }
+:root { --journey-shadow: 0 1.5rem 2.5rem -1rem color-mix(in oklab, var(--primary) 22%, transparent), inset 0 -4px 8px color-mix(in oklab, var(--background) 70%, transparent); --journey-icon-shadow: 0 0 1.3rem color-mix(in oklab, var(--lime) 45%, transparent); }
+@media (min-width: 1400px) { .journey-card { height: 28rem; } .journey-photo { height: 15rem; } .journey-connector { top: 14.3rem; } }
+@media (max-width: 1239px) {
+  .journey-hero { height: 27rem; }
+  .journey-intro { padding: 2.5rem 1.5rem; }
+  .journey-intro h2 { max-width: 23rem; }
+  .journey-intro p:last-child { max-width: 23rem; }
+  .journey-hero-image { object-position: 63% center; }
+  .journey-hero-wash { background: linear-gradient(90deg, var(--background), color-mix(in oklab, var(--background) 90%, transparent) 25%, transparent 85%), linear-gradient(0deg, var(--background), transparent 30%); }
+  .journey-cards-wrap { margin-top: -2.5rem; padding: 0 1.5rem 2.5rem; }
+  .journey-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; }
+  .journey-connector { display: none; }
+  .journey-card { height: 27rem; }
+  .journey-photo { height: 14.5rem; }
+  .journey-step:last-child { grid-column: 1 / -1; width: calc(50% - 0.875rem); justify-self: center; }
+}
+@media (max-width: 539px) {
+  .journey-hero { height: 36rem; }
+  .journey-hero-image { height: 23rem; top: auto; object-position: 61% center; }
+  .journey-hero-wash { background: linear-gradient(180deg, var(--background) 24%, color-mix(in oklab, var(--background) 94%, transparent) 37%, transparent 65%, var(--background) 100%); }
+  .journey-intro { padding: 2rem 1.25rem; }
+  .journey-intro h2, .journey-intro p:last-child { max-width: 100%; }
+  .journey-cards { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .journey-cards-wrap { max-width: 26rem; padding-inline: 1.5rem; }
+  .journey-step:last-child { grid-column: auto; width: 100%; }
+  .journey-card { height: 28rem; }
+  .journey-photo { height: 16rem; }
+}
+
+/* Server-rendered content remains readable when JavaScript is unavailable. */
+@media (scripting: none) {
+  [style] { opacity: 1 !important; filter: none !important; transform: none !important; clip-path: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marketplace-track { animation: none; }
+  .marketplace-window { overflow-x: auto; mask-image: none; }
+  .marketplace-track > [aria-hidden="true"] { display: none; }
 }

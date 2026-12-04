@@ -1,23 +1,43 @@
-import { Link } from 'react-router-dom';
-import { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 import { motion,AnimatePresence } from 'framer-motion';
 import AnimatedLogo from './AnimatedLogo';
 import SolutionsMenu from './SolutionsMenu';
-import ThemeToggle, { useTheme } from './ThemeToggle';
+import ThemeToggle from './ThemeToggle';
+import { useTheme } from './theme-context';
 import { Menu, X } from 'lucide-react';
 
 const Navbar = () => {
     const { theme } = useTheme();
+    const location = useLocation();
 
     const [mobileOpen, setMobileOpen] = useState(false);
     const close = () => setMobileOpen(false);
+    const handleSectionClick = (id) => {
+        close();
+        if (location.pathname === "/" && location.hash === `#${id}`) {
+            document.getElementById(id)?.scrollIntoView({ behavior: "auto", block: "start" });
+        }
+    };
+
+    useEffect(() => {
+        if (!location.hash) return undefined;
+
+        const id = location.hash.slice(1);
+        const frame = window.requestAnimationFrame(() => {
+            document.getElementById(id)?.scrollIntoView({ behavior: "auto", block: "start" });
+        });
+
+        return () => window.cancelAnimationFrame(frame);
+    }, [location.hash, location.pathname]);
+
     const mobileLinks = (
         <>
-            <Link to="/#solutions" onClick={close} className="border-b border-border py-4">Solutions</Link>
+            <SolutionsMenu mobile onNavigate={close} />
             <Link to="/marketplaces" onClick={close} className="border-b border-border py-4">Marketplaces</Link>
-            <Link to="/#journey" onClick={close} className="border-b border-border py-4">How it works</Link>
+            <Link to="/#journey" onClick={() => handleSectionClick("journey")} className="border-b border-border py-4">How it works</Link>
             <Link to="/case-studies" onClick={close} className="border-b border-border py-4">Case studies</Link>
-            <Link to="/#iboss" onClick={close} className="border-b border-border py-4">iBoss</Link>
+            <Link to="/#iboss" onClick={() => handleSectionClick("iboss")} className="border-b border-border py-4">iBoss</Link>
             <Link to="/contact" onClick={close} className="border-b border-border py-4">Company</Link>
         </>
     );
@@ -29,10 +49,10 @@ const Navbar = () => {
                     <AnimatedLogo/>
                     <nav aria-label="Main navigation" className="hidden items-center gap-6 text-sm  text-muted-foreground font-semibold xl:flex">
                         <SolutionsMenu/>
-                        <SolutionsMenu kind="marketplaces" />
-                        <Link to="/#journey" className="transition-colors hover:text-foreground">How it works</Link>
+                        <Link to="/marketplaces" className="transition-colors hover:text-foreground">Marketplaces</Link>
+                        <Link to="/#journey" onClick={() => handleSectionClick("journey")} className="transition-colors hover:text-foreground">How it works</Link>
                         <Link to="/case-studies" className="transition-colors hover:text-foreground">Case studies</Link>
-                        <Link to="/#iboss" className="transition-colors hover:text-foreground">iBoss</Link>
+                        <Link to="/#iboss" onClick={() => handleSectionClick("iboss")} className="transition-colors hover:text-foreground">iBoss</Link>
                         <Link to="/contact" className="transition-colors hover:text-foreground">Company</Link>
                     </nav>
                     <div className="flex items-center gap-2">
