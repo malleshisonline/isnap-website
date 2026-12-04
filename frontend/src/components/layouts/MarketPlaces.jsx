@@ -160,32 +160,14 @@ export function MarketplacesHero() {
 
 /** Pinned cinematic explorer: scroll (or click) to move through each marketplace. */
 export function MarketplaceExplorer() {
-  const ref = useRef(null);
-  const n = marketplaces.length;
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const [active, setActive] = useState(0);
-
-  useEffect(() => {
-    const unsub = scrollYProgress.on("change", (v) => {
-      setActive(Math.min(n - 1, Math.floor(v * n)));
-    });
-    return unsub;
-  }, [scrollYProgress, n]);
-
-  const jump = (i) => {
-    const el = ref.current;
-    if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY;
-    const per = (el.offsetHeight - window.innerHeight) / n;
-    window.scrollTo({ top: top + per * (i + 0.5), behavior: "smooth" });
-  };
-
+  const jump = (i) => setActive(i);
   const m = marketplaces[active];
-  const progress = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+  const progress = `${((active + 1) / marketplaces.length) * 100}%`;
 
   return (
-    <section ref={ref} className="relative" style={{ height: `${n * 70}vh` }}>
-      <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
+    <section className="relative">
+      <div className="relative flex flex-col justify-center overflow-hidden pt-12 pb-4">
         {/* giant background name */}
         <AnimatePresence mode="popLayout">
           <motion.span
@@ -200,10 +182,10 @@ export function MarketplaceExplorer() {
           </motion.span>
         </AnimatePresence>
 
-        <div className="relative mx-auto grid w-full max-w-7xl gap-10 px-6 md:grid-cols-[1fr_1.2fr] md:items-center">
+        <div className="relative mx-auto grid w-full max-w-7xl gap-10 px-6 md:grid-cols-[1fr_1.2fr] md:items-start">
           {/* clickable list */}
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">Where we sell</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">Featured channels</p>
             <ul className="mt-6 space-y-1">
               {marketplaces.map((mk, i) => (
                 <li key={mk.name}>
@@ -235,7 +217,7 @@ export function MarketplaceExplorer() {
             </ul>
             {/* progress bar */}
             <div className="mt-6 h-px w-full bg-border">
-              <motion.div style={{ width: progress }} className="h-px bg-primary" />
+              <div style={{ width: progress }} className="h-px bg-primary transition-all duration-500" />
             </div>
           </div>
 
@@ -267,7 +249,7 @@ export function MarketplaceExplorer() {
                     </motion.li>
                   ))}
                 </ul>
-                <Link to={`/marketplaces/${slugOf(m)}`} className="mt-6 inline-block text-sm font-bold text-primary hover:underline">Explore {m.name} →</Link>
+                <Link to="/marketplaces/$slug" params={{ slug: slugOf(m) }} className="mt-6 inline-block text-sm font-bold text-primary hover:underline">Explore {m.name} →</Link>
                 <div className="mt-8 flex items-end gap-3 border-t border-border pt-6">
                   <span className="font-display text-5xl font-extrabold text-primary">{m.stat}</span>
                   <span className="pb-1 text-sm text-muted-foreground">{m.statLabel}</span>
@@ -282,28 +264,21 @@ export function MarketplaceExplorer() {
 }
 
 export function MarketplacesCta() {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
-  const x1 = useTransform(scrollYProgress, [0, 1], ["-25%", "0%"]);
-  const x2 = useTransform(scrollYProgress, [0, 1], ["25%", "0%"]);
   return (
-    <section ref={ref} className="overflow-hidden py-32">
-      <motion.p style={{ x: x1 }} className="whitespace-nowrap text-center font-display text-[10vw] font-extrabold leading-none">
-        One team for
-      </motion.p>
-      <motion.p style={{ x: x2 }} className="whitespace-nowrap text-center font-display text-[10vw] font-extrabold leading-none text-primary">
-        your next chapter.
-      </motion.p>
-      <div className="mx-auto mt-14 max-w-md rounded-3xl border border-border bg-card p-8 text-center">
-        <p className="text-muted-foreground">Not sure where to start? Tell us about your products and goals — we'll pick the right channels together.</p>
-        <a href="/contact" className="mt-6 inline-block rounded-xl bg-primary px-8 py-4 font-bold text-primary-foreground glow transition-transform hover:scale-105">
-          Start Selling →
-        </a>
-      </div>
-      <footer className="mx-auto mt-28 flex max-w-7xl flex-wrap justify-between gap-4 border-t border-border px-6 pt-8 text-sm text-muted-foreground">
-        <a href="/" className="font-display font-bold text-foreground">isnap.</a>
-        <span>© 2026 isnap · Privacy · Terms</span>
-      </footer>
+    <section className="px-5 pb-16 pt-6 sm:px-6">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.8, ease }}
+        className="mx-auto max-w-5xl rounded-[2.5rem] bg-primary px-8 py-16 text-center text-primary-foreground [transform-perspective:1200px]"
+      >
+        <h2 className="font-display text-4xl font-semibold md:text-6xl">One team for every channel.</h2>
+        <p className="mx-auto mt-5 max-w-lg opacity-80">Tell us about your products — we'll pick the right marketplaces together.</p>
+        <Link to="/contact" className="mt-8 inline-flex rounded-md bg-lime px-8 py-4 font-bold text-lime-foreground transition-transform hover:scale-105">
+          Start selling →
+        </Link>
+      </motion.div>
     </section>
   );
 }
