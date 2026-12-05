@@ -10,8 +10,8 @@ const ease = [0.22, 1, 0.36, 1];
 
 const AnimatedLogo = () => {
     const target = useRef(null);
-    const mark = useRef(null);      // logo, hidden until the flight starts
-    const wordmark = useRef(null);  // animated letters
+    const mark = useRef(null);
+    const wordmark = useRef(null);
     const curtain = useRef(null);
 
     const { theme } = useTheme()
@@ -77,9 +77,9 @@ const AnimatedLogo = () => {
                 ref={target}
                 to="/"
                 aria-label="isnap home"
-                className={`inline-flex shrink-0 h-11 w-30 items-center outline outline-0 ${introduced ? "invisible" : "visible"}`}
+                className={`inline-flex h-12 w-32 shrink-0 items-center outline outline-0 ${introduced ? "invisible" : "visible"}`}
             >
-                <img src={theme === 'dark' ? lightLogo : darkLogo} alt="isnap logo" className="h-16 w-16 object-contain md:h-35 md:w-35" />
+                <img src={theme === 'dark' ? lightLogo : darkLogo} alt="isnap logo" className="h-auto w-full object-contain" />
 
             </Link>
 

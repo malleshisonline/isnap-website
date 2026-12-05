@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { MessageCircle, Phone, X, ArrowUpRight, Clock } from 'lucide-react'
 
-/* ---- EDIT THESE ---- */
-const PHONE_DISPLAY = '+91 00000 00000'     // shown to visitors
-const PHONE_DIGITS = '910000000000'          // country code + number, digits only
+/* ---- mobile numbers ---- */
+const PHONE_DISPLAY = '+91 9052640916'
+const PHONE_DIGITS = '919052640916'
 const WA_MESSAGE = 'Hi iSnap, I want to sell my products online.'
-const LIVE = false                           // set true once the real number is in
+const LIVE = true
 /* -------------------- */
 
 const ease = [0.22, 1, 0.36, 1]
@@ -46,7 +46,7 @@ const ChatWidget = () => {
     const [open, setOpen] = useState(false)
     const root = useRef(null)
 
-    // close on Escape or click outside
+
     useEffect(() => {
         if (!open) return
         const key = (e) => e.key === 'Escape' && setOpen(false)

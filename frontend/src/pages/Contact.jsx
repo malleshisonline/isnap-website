@@ -5,8 +5,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import warehouse from "@/assets/global-fulfilment.jpg";
-import { contactEmailDraft, contactInterests } from "@/lib/Contact";
+import { contactInterests } from "@/lib/Contact";
 
+const sellerEnquiryWebhook = "https://yogieshwar.app.n8n.cloud/webhook/isnap-seller-enquiry";
 const reveal = {
   initial: { opacity: 0, y: 24 },
   whileInView: { opacity: 1, y: 0 },
@@ -16,11 +17,40 @@ const reveal = {
 
 export default function Contact() {
   const [interests, setInterests] = useState([]);
-  const [draftOpened, setDraftOpened] = useState(false);
-  function submit(event) {
+  const [submitting, setSubmitting] = useState(false);
+  const [submissionStatus, setSubmissionStatus] = useState("");
+
+  async function submit(event) {
     event.preventDefault();
-    window.location.href = contactEmailDraft(new FormData(event.currentTarget), interests);
-    setDraftOpened(true);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const enquiry = Object.fromEntries(formData.entries());
+
+    setSubmitting(true);
+    setSubmissionStatus("");
+
+    try {
+      const response = await fetch(sellerEnquiryWebhook, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...enquiry,
+          interests,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Enquiry submission failed with status ${response.status}`);
+      }
+
+      setSubmissionStatus("success");
+      form.reset();
+      setInterests([]);
+    } catch (error) {
+      setSubmissionStatus("error");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -56,9 +86,9 @@ export default function Contact() {
             </fieldset>
             <label htmlFor="contact-message" className="mb-2 mt-6 block text-sm text-muted-foreground">Message</label>
             <Textarea id="contact-message" name="message" rows={5} maxLength={3000} className="min-h-36 resize-y bg-background" />
-            <Button type="submit" size="lg" className="mt-6 h-12 w-full bg-lime font-bold text-lime-foreground hover:bg-lime/85">Start selling <ArrowRight aria-hidden="true" /></Button>
-            <p className="mt-3 text-xs leading-5 text-muted-foreground">Opens your email app with your enquiry. Send the draft to contact our team.</p>
-            {draftOpened && <p role="status" className="mt-3 text-sm text-link">Email draft requested. If no email app opened, email us at <a className="underline" href="mailto:support@isnap.in">support@isnap.in</a>.</p>}
+            <Button type="submit" size="lg" disabled={submitting} className="mt-6 h-12 w-full bg-lime font-bold text-lime-foreground hover:bg-lime/85 disabled:cursor-not-allowed disabled:opacity-60">{submitting ? "Sending..." : "Start selling"} {!submitting && <ArrowRight aria-hidden="true" />}</Button>
+            {submissionStatus === "success" && <p role="status" className="mt-3 text-sm text-link">Thanks for reaching out. Your enquiry has been submitted.</p>}
+            {submissionStatus === "error" && <p role="alert" className="mt-3 text-sm text-destructive">We couldn’t submit your enquiry. Please try again or email <a className="underline" href="mailto:support@isnap.in">support@isnap.in</a>.</p>}
           </motion.form>
         </section>
 

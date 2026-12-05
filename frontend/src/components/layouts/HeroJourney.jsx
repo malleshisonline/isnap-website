@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, MotionConfig, useInView, useMotionValue, useReducedMotion, useSpring, useTransform, AnimatePresence } from 'framer-motion'
 import { Rocket, ListChecks, Camera, Megaphone, Headset, Truck, Globe, Store } from 'lucide-react'
-import bg from '@/assets/isnap-Hero.png'
+import bg from '@/assets/isnap-Hero-(2).png'
 
 import jar from '@/assets/honey-jar.png.png'
 import courier from '@/assets/delivery-man.png'

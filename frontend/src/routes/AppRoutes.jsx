@@ -19,7 +19,7 @@ const AppRoutes = () => {
       <Route path="/" element={<Home />} />
       <Route path="/solutions/:slug" element={<SolutionPage />} />
       <Route path="/marketplaces" element={<MarketplacesPage />} />
-      {/* <Route path="/case-studies" element={<CaseStudie />} /> */}
+      <Route path="/case-studies" element={<CaseStudie />} />
       <Route path="/contact" element={<Contact />} />
 
       <Route path='*' element={<PageNotFound/>}/>
