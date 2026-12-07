@@ -1,20 +1,32 @@
 import { Route,Routes } from 'react-router-dom'
 import Home from '@/pages/Home'
-import Services from '@/pages/Services'
 import CaseStudie from '@/pages/CaseStudie'
 import Contact from '@/pages/Contact'
-import { MarketplacesHero, MarketplaceExplorer, MarketplacesCta } from '@/components/layouts/MarketPlaces'
+import SolutionPage from '@/pages/SolutionPage'
+import MarketplacesPage from '@/pages/Marketplaces'
+import PageNotFound from '@/pages/PageNotFound'
+import ChatWidget from '@/components/layouts/ChatWidget'
+import Navbar from '@/components/layouts/Navbar'
+import Footer from '@/components/layouts/Footer'
+
+
 
 const AppRoutes = () => {
   return (
+    <>
+    <Navbar/>
     <Routes>
       <Route path="/" element={<Home />} />
-      <Route path="/services/:slug" element={<Services />} />
-      <Route path="/marketplaces" element={<><MarketplacesHero /><MarketplaceExplorer /><MarketplacesCta /></>} />
-      <Route path="/marketplaces/:slug" element={<><MarketplacesHero /><MarketplaceExplorer /><MarketplacesCta /></>} />
+      <Route path="/solutions/:slug" element={<SolutionPage />} />
+      <Route path="/marketplaces" element={<MarketplacesPage />} />
       <Route path="/case-studies" element={<CaseStudie />} />
       <Route path="/contact" element={<Contact />} />
+
+      <Route path='*' element={<PageNotFound/>}/>
     </Routes>
+    <ChatWidget/>
+    <Footer/>
+    </>
   )
 }
 

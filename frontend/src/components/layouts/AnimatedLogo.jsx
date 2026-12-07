@@ -1,19 +1,20 @@
 import { useState, useRef, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { animate, motion } from 'framer-motion'
-import { useContext } from 'react';
-import { ThemeContext } from './ThemeToggle';
+import { useTheme } from './theme-context';
+import darkLogo from '@/assets/isnap logo.png';
+import lightLogo from '@/assets/isnap-logo-light.png';
 
 let introductionPlayed = false;
 const ease = [0.22, 1, 0.36, 1];
 
 const AnimatedLogo = () => {
     const target = useRef(null);
-    const mark = useRef(null);      // logo, hidden until the flight starts
-    const wordmark = useRef(null);  // animated letters
+    const mark = useRef(null);
+    const wordmark = useRef(null);
     const curtain = useRef(null);
 
-    const { theme } = useContext(ThemeContext)
+    const { theme } = useTheme()
 
     const [introduced, setIntroduced] = useState(() =>
         !introductionPlayed && !window.matchMedia('(prefers-reduced-motion:reduce)').matches
@@ -76,9 +77,9 @@ const AnimatedLogo = () => {
                 ref={target}
                 to="/"
                 aria-label="isnap home"
-                className={`inline-flex shrink-0 h-11 w-30 items-center outline outline-0 ${introduced ? "invisible" : "visible"}`}
+                className={`inline-flex h-12 w-32 shrink-0 items-center outline outline-0 ${introduced ? "invisible" : "visible"}`}
             >
-                < img src={theme === 'dark' ? "src/assets/isnap-logo-light.png" : "src/assets/isnap logo.png"} alt="isnap logo" className="h-16 w-16 object-contain md:h-35 md:w-35" />
+                <img src={theme === 'dark' ? lightLogo : darkLogo} alt="isnap logo" className="h-auto w-full object-contain" />
 
             </Link>
 
@@ -123,7 +124,7 @@ const AnimatedLogo = () => {
 
                         <img
                             ref={mark}
-                            src='src/assets/isnap logo.png'
+                            src={darkLogo}
                             alt=""
                             className="absolute inset-0 m-auto h-24 w-24 origin-center object-contain opacity-0 sm:h-32 sm:w-32 lg:h-44 lg:w-44"
                         />
