@@ -197,6 +197,7 @@ export function GlobalReach() {
   return (
     <MotionConfig reducedMotion="user">
       <section
+        id="global-markets"
         className="bg-ink px-5 py-14 text-ink-foreground sm:px-6 sm:py-20 lg:py-28"
         aria-labelledby="global-title"
       >
@@ -319,7 +320,7 @@ const managerActions = [
 export function AccountManager() {
   return (
     <MotionConfig reducedMotion="user">
-      <section className="bg-secondary px-5 py-20 sm:px-6 lg:py-28" aria-labelledby="manager-title">
+      <section id="account-management" className="bg-secondary px-5 py-20 sm:px-6 lg:py-28" aria-labelledby="manager-title">
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2 lg:items-center">
           <Tilt className="relative mx-auto w-full max-w-lg">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-2xl">
@@ -381,7 +382,7 @@ export function CategoryShowcase() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="px-5 py-20 sm:px-6 lg:py-28" aria-labelledby="categories-title">
+      <section id="categories" className="px-5 py-20 sm:px-6 lg:py-28" aria-labelledby="categories-title">
         <div className="mx-auto max-w-[90rem]">
           <SectionHeading id="categories-title" eyebrow="30+ categories" title="Whatever you make. There’s a market." />
           <div className="mt-12 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
