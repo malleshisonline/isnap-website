@@ -288,6 +288,10 @@
 @keyframes journey-dash { to { stroke-dashoffset: -14; } }
 .journey-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: journey-draw 2.8s cubic-bezier(0.65, 0, 0.35, 1) var(--d, 0s) both; }
 .journey-dash { animation: journey-dash 1.6s linear infinite; }
+/* Global markets: countdown bar to the next auto-rotated market (duration set inline). */
+@keyframes gm-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.gm-progress { transform-origin: left; animation: gm-progress 3.5s linear both; }
+
 /*
  * Reduced motion (e.g. Windows "Animation effects" off): keep a gentle,
  * fade-only version of the hero entrance. No sliding, scaling, drawing or
