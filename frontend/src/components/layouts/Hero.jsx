@@ -1,183 +1,94 @@
-import { Button } from '../ui/button'
-import { motion, useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { ArrowRight, ChartNoAxesCombined, Handshake, PlayCircle, Star } from 'lucide-react'
-import { HeroStage, HeroTimeline } from './HeroJourney'
+import { Button } from '@/components/ui/button'
+import HeroStageCards from './HeroStageCards'
 
-const ease = [0.22, 1, 0.36, 1];
+/*
+ * PLACEHOLDERS: the stats below are not yet verified. Replace each bracketed
+ * value with an approved number before launch.
+ */
+const stats = [
+    { value: '[00+]', label: 'Brands served' },
+    { value: '[0,000+]', label: 'Products listed' },
+    { value: '[0 + D2C]', label: 'Marketplaces and websites' },
+    { value: '[0+]', label: 'Years of experience' },
+]
+
+// Stagger delay for the load-in animation (see .hero-rise in index.css).
+const delay = (seconds) => ({ '--d': `${seconds}s` })
 
 const Hero = () => {
-    const reducedMotion = useReducedMotion();
     return (
-        <section id="top" className="relative overflow-hidden bg-[#fbf3e4]">
-            <div className="relative lg:aspect-[1376/768]">
-                <HeroStage />
+        <section id="top" aria-labelledby="hero-title" className="relative overflow-hidden bg-background">
+            {/* Soft brand glow and a faint grid, fading out from the headline. */}
+            <div
+                aria-hidden="true"
+                className="hero-glow pointer-events-none absolute inset-x-0 top-0 h-[40rem] bg-[radial-gradient(ellipse_60%_62%_at_50%_26%,rgba(171,227,89,0.42),transparent_72%)]"
+            />
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[44rem] [background-image:linear-gradient(to_right,rgba(11,11,11,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(11,11,11,0.05)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_60%_55%_at_50%_30%,black,transparent)]"
+            />
 
-                {/* <div className="relative z-10 px-5 py-10 sm:px-6 lg:absolute lg:inset-y-0 lg:left-0 lg:flex lg:w-[46%] lg:flex-col lg:justify-start lg:px-0 lg:py-0 lg:pl-[4.3%] lg:pt-[5.5%]">
-                    <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-                        className="inline-flex w-fit items-center rounded-full bg-lime-300 px-4 py-2 text-xs font-bold text-emerald-950 sm:text-sm lg:px-[1.3vw] lg:py-[.6vw] lg:text-[1.15vw]">
-                        For manufacturers and brands
-                    </motion.p>
+            <div className="relative mx-auto max-w-7xl px-5 pt-10 sm:px-8 lg:pt-12">
+                <div className="mx-auto max-w-6xl text-center">
+                    <p
+                        style={delay(0)}
+                        className="hero-rise inline-flex cursor-default items-center gap-2 rounded-full border-[0.1px] border-lime bg-lime-50 px-8 py-2.5 text-xs text-lime-500 backdrop-blur-sm transition-[translate,background-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:bg-lime-100 hover:shadow-[0_6px_14px_-8px_rgba(96,140,30,0.45)] motion-reduce:hover:translate-y-0 sm:text-sm"
+                    >
+                        {/* <Zap aria-hidden="true" className="size-3.5" /> */}
+                        Global eCommerce growth platform
+                    </p>
 
-                    <h1 className="mt-5 text-3xl font-bold leading-[1.08] tracking-tight text-emerald-950 sm:text-4xl lg:mt-[1.6vw] lg:max-w-[38vw] lg:text-[3.3vw]">
-                        <span className="block overflow-hidden pb-1">
-                            <motion.span initial={{ y: '110%' }} animate={{ y: 0 }}
-                                transition={{ duration: 0.95, delay: 1.65, ease: [0.22, 1, 0.36, 1] }} className="block">
-                                We take your products from your shelf to every marketplace.
-                            </motion.span>
-                        </span>
+                    <h1
+                        id="hero-title"
+                        style={delay(0.1)}
+                        className="hero-rise mx-auto mt-5 text-[2rem] font-bold leading-[1.15] tracking-[-0.02em] sm:text-[2.6rem] lg:whitespace-nowrap lg:text-[clamp(2.5rem,4.2vw,3.375rem)]"
+                    >
+                        {/* One line from lg up; the size scales with the viewport so it always fits. */}
+                        Sell oEn every market.{' '}
+                        {/* Owner-approved: brand green text (#ABE359). Low contrast on white (~1.5:1). */}
+                        <span className="text-lime">Grow</span> in every country.
                     </h1>
 
-                    <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.7, delay: 2, ease: [0.22, 1, 0.36, 1] }}>
-                        <p className="mt-4 max-w-md text-sm leading-6 text-emerald-950/80 sm:text-base lg:mt-[1.4vw] lg:max-w-[30vw] lg:text-[1.2vw] lg:leading-[1.55]">
-                            iSnap is a growth partner for manufacturers and brands. We launch, manage and grow your business on marketplaces, quick commerce and your own brand store.
-                        </p>
-                        <div className="mt-6 flex flex-wrap items-center gap-4 lg:mt-[2vw]">
-                            <Button asChild size="lg" className="h-12 bg-lime font-bold text-lime-foreground hover:bg-lime/85 lg:h-[3.6vw] lg:px-[2vw] lg:text-[1.2vw]">
-                                <Link to="/contact">Start selling <ArrowRight /></Link>
-                            </Button>
-                            <Button asChild variant="outline" className="h-12 rounded-full border-emerald-950/40 bg-transparent text-emerald-950 lg:h-[3.6vw] lg:px-[2vw] lg:text-[1.2vw]">
-                                <Link to="/" hash="journey">See how it works</Link>
-                            </Button>
-                        </div>
-                    </motion.div>
-                </div> */}
-                <div
-                    aria-hidden="true"
-                    className="absolute inset-0 -z-10"
-                    style={{
-                        background:
-                            "linear-gradient(90deg, rgba(251,245,232,0.99) 0%, rgba(251,245,232,0.95) 25%, rgba(251,245,232,0.78) 39%, rgba(251,245,232,0.24) 57%, rgba(251,245,232,0.05) 100%)",
-                    }}
-                />
+                    <p
+                        style={delay(0.25)}
+                        className="hero-rise mx-auto mt-5 max-w-3xl text-sm leading-7 text-muted-foreground text-balance sm:text-[15px] lg:leading-7"
+                    >
+                        iSnap is a global eCommerce service platform for brands and manufacturers. We launch,
+                        manage and grow your business on marketplaces, quick commerce and your own brand store,
+                        in India and around the world, with a dedicated key account manager and performance
+                        analytics in one AI-powered dashboard.
+                    </p>
 
-                <div className="relative mx-auto min-h-[720px] max-w-[1720px] px-5 pb-12 pt-12 sm:px-8 lg:min-h-0 lg:aspect-[1376/768] lg:px-0 lg:pb-0 lg:pt-0">
-                    {/* LEFT: headline and CTAs */}
-                    <div className="relative z-20 max-w-xl lg:absolute lg:left-[4.3%] lg:top-[20.5%] lg:w-[37%] lg:max-w-none">
-                        <motion.div
-                            initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6 }}
-                            className="inline-flex items-center gap-2 rounded-full bg-lime-300/95 px-4 py-2.5 text-xs font-bold shadow-sm sm:text-sm lg:px-5 lg:py-3"
-                        >
-                            <ChartNoAxesCombined size={19} />
-                            For manufacturers and brands
-                        </motion.div>
-
-                        <motion.h1
-                            initial={reducedMotion ? false : { opacity: 0, y: 22 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.85, delay: 0.12, ease }}
-                            className="mt-6 max-w-[650px] text-[clamp(36px,4.1vw,64px)] font-extrabold leading-[1.07] tracking-[-0.045em] text-emerald-950"
-                        >
-                            We take your products from your shelf to every{" "}
-                            <span className="relative inline-block whitespace-nowrap text-lime-700">
-                                marketplace.
-                                <svg
-                                    aria-hidden="true"
-                                    viewBox="0 0 300 13"
-                                    preserveAspectRatio="none"
-                                    className="absolute -bottom-1 left-0 h-2.5 w-full"
-                                >
-                                    <path
-                                        d="M3 9 Q150 -3 296 6"
-                                        fill="none"
-                                        stroke="#b9ef4c"
-                                        strokeWidth="6"
-                                        strokeLinecap="round"
-                                    />
-                                </svg>
-                            </span>
-                        </motion.h1>
-
-                        <motion.p
-                            initial={reducedMotion ? false : { opacity: 0, y: 16 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.7, delay: 0.35 }}
-                            className="mt-6 max-w-[480px] text-[15px] leading-7 text-stone-700 sm:text-base lg:max-w-[460px] lg:text-[clamp(15px,1.2vw,19px)]"
-                        >
-                            iSnap is a growth partner for manufacturers and brands. We launch,
-                            manage and grow your business on marketplaces, quick commerce and
-                            your own brand store.
-                        </motion.p>
-
-                        <motion.div
-                            initial={reducedMotion ? false : { opacity: 0, y: 14 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.65, delay: 0.5 }}
-                            className="mt-7 flex flex-wrap items-center gap-3 sm:gap-4"
-                        >
-                            <Button
-                                asChild
-                                size="lg"
-                                className="h-12 rounded-full bg-lime-400 px-6 font-bold text-emerald-950 shadow-sm hover:bg-lime-300 sm:px-8"
-                            >
-                                <Link to="/contact">
-                                    Start selling <ArrowRight className="ml-2 size-5" />
-                                </Link>
-                            </Button>
-
-                            <Button
-                                asChild
-                                size="lg"
-                                variant="outline"
-                                className="h-12 rounded-full border-emerald-950/40 bg-white/35 px-5 font-medium text-emerald-950 backdrop-blur-sm hover:bg-white/70 sm:px-7"
-                            >
-                                <Link to="/#journey">
-                                    <PlayCircle className="mr-2 size-5" />
-                                    See how it works
-                                </Link>
-                            </Button>
-                        </motion.div>
-
-                        {/* Trust strip: no unverified numerical claims */}
-                        <motion.div
-                            initial={reducedMotion ? false : { opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ duration: 0.7, delay: 0.75 }}
-                            className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-4 border-t border-emerald-950/15 pt-5 sm:gap-x-6 lg:mt-12"
-                        >
-                            <div className="flex items-center gap-2.5">
-                                <Handshake size={27} strokeWidth={1.8} />
-                                <span className="text-xs font-semibold leading-5 sm:text-sm">
-                                    Manufacturer-first
-                                    <br />
-                                    approach
-                                </span>
-                            </div>
-
-                            <span className="hidden h-10 w-px bg-emerald-950/20 sm:block" />
-
-                            <div className="flex items-center gap-2.5">
-                                <ChartNoAxesCombined size={27} strokeWidth={1.8} />
-                                <span className="text-xs font-semibold leading-5 sm:text-sm">
-                                    End-to-end
-                                    <br />
-                                    e-commerce
-                                </span>
-                            </div>
-
-                            <span className="hidden h-10 w-px bg-emerald-950/20 sm:block" />
-
-                            <div className="flex items-center gap-2.5">
-                                <Star size={26} strokeWidth={1.8} />
-                                <span className="text-xs font-semibold leading-5 sm:text-sm">
-                                    People + technology
-                                    <br />
-                                    working together
-                                </span>
-                            </div>
-                        </motion.div>
+                    {/* Explore iBOSS: same button as the header CTA; jumps to the iBOSS section (Navbar scrolls to the hash). */}
+                    <div style={delay(0.4)} className="hero-rise mt-6">
+                        <Button asChild variant="brand" size="nav" className="text-white">
+                            <Link to="/#iboss">
+                                Explore iBOSS
+                            </Link>
+                        </Button>
                     </div>
                 </div>
 
-                <HeroTimeline />
+                <div className="mt-10 pb-16 lg:mt-0 lg:pb-10">
+                    <HeroStageCards startDelay={0.5} />
                 </div>
+            </div>
 
-
+            <div className="relative border-y border-border bg-secondary/60">
+                <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-y-10 px-5 py-12 sm:px-8 lg:grid-cols-4 lg:py-14">
+                    {stats.map((stat, index) => (
+                        <div
+                            key={stat.label}
+                            className={`flex flex-col-reverse items-center text-center ${index % 2 === 1 ? 'border-l border-border' : ''} ${index === 2 ? 'border-border lg:border-l' : ''}`}
+                        >
+                            <dt className="mt-2 text-sm text-muted-foreground">{stat.label}</dt>
+                            <dd className="text-3xl font-bold tracking-tight sm:text-[2.75rem]">{stat.value}</dd>
+                        </div>
+                    ))}
+                </dl>
+            </div>
         </section>
-
     )
 }
 

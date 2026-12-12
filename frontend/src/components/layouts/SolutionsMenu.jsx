@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 const serviceIcons = [Store, Globe, Megaphone, Truck, Camera];
 
 function SolutionsMenu({ mobile = false, onNavigate }) {
-  const title = "Solutions";
+  const title = "Services";
   const [open, setOpen] = useState(false);
   const [marketplaceOpen, setMarketplaceOpen] = useState(false);
   const id = useId();
@@ -27,8 +27,8 @@ function SolutionsMenu({ mobile = false, onNavigate }) {
       onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) close(); }}
       onKeyDown={(event) => { if (event.key === "Escape") { setOpen(false); event.stopPropagation(); } }}
     >
-      <Button type="button" variant="ghost" aria-expanded={open} aria-controls={id} onClick={() => setOpen((value) => !value)} className={mobile ? "h-auto w-full justify-between rounded-none px-0 py-4 text-base" : "h-auto gap-1.5 px-0 py-2 hover:bg-transparent hover:text-foreground"}>
-        {title}<ChevronDown aria-hidden="true" className={`size-3.5 transition-transform ${open ? "rotate-180" : ""}`} />
+      <Button type="button" variant="ghost" aria-expanded={open} aria-controls={id} onClick={() => setOpen((value) => !value)} className={mobile ? "h-auto w-full justify-between rounded-none px-0 py-4 text-base" : "h-auto px-0 py-2 text-base font-medium text-foreground/70 hover:bg-transparent hover:text-foreground aria-expanded:text-foreground"}>
+        {title}
       </Button>
       <AnimatePresence>
         {open && (
@@ -67,10 +67,10 @@ function SolutionsMenu({ mobile = false, onNavigate }) {
                 </ul>
               </div>
               {!mobile && (
-                <div className="flex h-fit flex-col gap-4 rounded-md bg-lime p-6 text-lime-foreground">
-                  <p className="font-display text-2xl font-bold leading-tight">One team for your next chapter.</p>
-                  <p className="text-sm leading-6 text-lime-foreground/75">Not sure where to start? Tell us about your products and goals.</p>
-                  <Button asChild className="mt-2 h-auto w-fit bg-ink px-5 py-3 font-bold text-ink-foreground hover:bg-ink/85"><Link to="/contact" onClick={close}>Start selling</Link></Button>
+                <div className="flex h-fit flex-col gap-4 rounded-md border border-border bg-secondary p-6">
+                  <p className="font-display text-xl font-bold leading-tight">One team for your next chapter.</p>
+                  <p className="text-sm leading-6 text-muted-foreground">Not sure where to start? Tell us about your products and goals.</p>
+                  <Button asChild variant="brand" size="nav" className="mt-2 w-fit"><Link to="/contact" onClick={close}>Book a growth call</Link></Button>
                 </div>
               )}
             </div>

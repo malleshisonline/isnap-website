@@ -2,7 +2,6 @@ import { lazy, Suspense } from 'react'
 import Hero from '@/components/layouts/Hero'
 
 
-const Marquee =lazy(()=>import('@/components/layouts/Marquee'))
 const ZoomReveal=lazy(()=>import('@/components/layouts/ZoomReveal'))
 const HowItWorks=lazy(()=>import('@/components/layouts/HowItWorks'))
 const IBossBanner=lazy(()=>import('@/components/layouts/IBossBanner'))
@@ -17,7 +16,6 @@ const Home = () => {
 
       <Hero/>
       <Suspense fallback={<p role="status" className="px-5 py-8 text-center text-muted-foreground">Loading home sections...</p>}>
-        <Marquee/>
         <GlobalReach/>
         <ServicesShowcase/>
         <ZoomReveal/>
