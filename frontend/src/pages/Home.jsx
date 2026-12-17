@@ -4,11 +4,10 @@ import GlobalMarkets from '@/components/layouts/GlobalMarkets'
 import Services from '@/components/layouts/Services'
 import KeyAccountManagement from '@/components/layouts/KeyAccountManagement'
 import SectionDivider from '@/components/layouts/SectionDivider'
+import IBoss from '@/components/layouts/IBoss'
 
 
-const ZoomReveal=lazy(()=>import('@/components/layouts/ZoomReveal'))
 const HowItWorks=lazy(()=>import('@/components/layouts/HowItWorks'))
-const IBossBanner=lazy(()=>import('@/components/layouts/IBossBanner'))
 import { FAQ } from '@/components/layouts/FAQ'
 import { CategoryShowcase,PerformanceRibbon,PartnershipAndResults ,ContactSection} from '@/components/layouts/HomeSections'
 
@@ -26,9 +25,8 @@ const Home = () => {
         <Services/>
         <SectionDivider/>
         <KeyAccountManagement/>
-        <ZoomReveal/>
-
-        <IBossBanner/>
+        <SectionDivider/>
+        <IBoss/>
         <HowItWorks/>
         <CategoryShowcase/>
         <PerformanceRibbon/>
