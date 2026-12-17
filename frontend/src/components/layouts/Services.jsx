@@ -26,7 +26,7 @@ const services = [
 ]
 
 const Services = () => (
-    <section id="services" aria-labelledby="services-title" className="bg-white px-5 py-20 sm:px-8 lg:py-28">
+    <section id="services" aria-labelledby="services-title" className="bg-white px-5 py-16 sm:px-8 lg:py-20">
         <div className="mx-auto max-w-7xl">
             {/* Heading: same style as Global markets. */}
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-link">Services</p>
