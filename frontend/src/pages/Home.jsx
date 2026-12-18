@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react'
 import Hero from '@/components/layouts/Hero'
+import NumbersStrip from '@/components/layouts/NumbersStrip'
 import GlobalMarkets from '@/components/layouts/GlobalMarkets'
 import Services from '@/components/layouts/Services'
 import KeyAccountManagement from '@/components/layouts/KeyAccountManagement'
@@ -19,6 +20,7 @@ const Home = () => {
 
 
       <Hero/>
+      <NumbersStrip/>
       <Suspense fallback={<p role="status" className="px-5 py-8 text-center text-muted-foreground">Loading home sections...</p>}>
         <SectionDivider/>
         <GlobalMarkets/>

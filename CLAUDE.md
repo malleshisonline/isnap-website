@@ -29,7 +29,7 @@ Use the attached website architecture/content reference as the source for the si
 note: Write comments on code only when required any thing which is not understandable. avoid unnecessary comments for every thing.
 
 1. Header/navigation: Services, Global markets, Categories, Account management, iBOSS, Performance, Contact, and a primary growth-call CTA.
-2. Hero: global eCommerce growth platform; “Sell in every market. Grow in every country.”; concise explanation and primary/secondary CTAs; proof points.
+2. Hero: global eCommerce growth platform; “Penetrate the Global Internet Market in 10+ Countries, from one Digital Partner.”; concise explanation and primary/secondary CTAs; proof points.
 3. Global markets: India marketplaces, India quick commerce, North America, Europe & UK, Middle East, Asia-Pacific, Latin America, and the brand's own store.
 4. Services: AI-powered onboarding, marketplace management, quick commerce, global eCommerce selling, brand store & D2C, SEO & GEO optimisation, digital growth & PPC, photography & content, logistics & fulfilment, CRM & customer support, key account management, and B2B & export growth.
 5. Key account management: one expert coordinating growth, business development, daily operations, category analytics, country analytics, monthly reviews, and one point of contact.
