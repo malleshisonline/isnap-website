@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Check, Inbox, RefreshCw, Sparkles } from 'lucide-react'
+import { Check, Inbox, RefreshCw, Sparkles, Store } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { logos } from './Marquee'
 
@@ -20,7 +20,7 @@ import { logos } from './Marquee'
 
 const logo = Object.fromEntries(logos.map((item) => [item.name, item.asset]))
 
-const channels = ['Amazon', 'Flipkart', 'Myntra', 'Blinkit', 'Zepto', 'Your D2C store']
+const channels = ['Amazon', 'Flipkart', 'Myntra', 'Blinkit', 'Zepto', 'D2C store']
 const STEP_MS = 2600
 const loop = { repeat: Infinity, ease: 'easeInOut' }
 
@@ -235,7 +235,7 @@ const IBoss = () => {
                         <div className="mt-8 grid gap-6 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-16">
                             <h2 id="iboss-title" className="text-3xl font-bold leading-[1.15] tracking-tight text-[#0b0b0b] sm:text-4xl">
                                 <span className="sr-only">iBOSS: </span>Run your entire online business from{' '}
-                                <span className="bg-[linear-gradient(transparent_62%,color-mix(in_oklab,var(--lime)_70%,white)_62%)]">one place</span>
+                                <span className="text-lime">one place</span>
                             </h2>
                             <div>
                                 <p className="text-[15px] leading-7 text-muted-foreground">
@@ -271,7 +271,15 @@ const IBoss = () => {
                                         <span className="flex h-12 w-full items-center justify-center rounded-full border border-black/10 bg-white px-4">
                                             {logo[name]
                                                 ? <img src={logo[name]} alt={name} loading="lazy" className="h-4 w-auto max-w-24 object-contain" />
-                                                : <span className="text-xs font-semibold text-[#0b0b0b]">{name}</span>}
+                                                : (
+                                                    // No logo asset: an icon + wordmark lockup sized like the marketplace logos.
+                                                    <span className="flex items-center gap-1.5 text-[#0b0b0b]">
+                                                        <span aria-hidden="true" className="grid size-6 shrink-0 place-items-center rounded-md bg-lime">
+                                                            <Store className="size-3.5 text-[#0b0b0b]" strokeWidth={2.5} />
+                                                        </span>
+                                                        <span className="text-sm font-bold leading-none tracking-tight">{name}</span>
+                                                    </span>
+                                                )}
                                         </span>
                                     </li>
                                 ))}
