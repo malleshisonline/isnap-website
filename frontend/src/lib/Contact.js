@@ -4,6 +4,7 @@ export const contactDetails = {
   phoneHref: "tel:+919052640916",
   whatsappHref: "https://wa.me/919052640916",
   company: "iSnap Online Pvt Ltd",
+  officeAddress: "HiTech City, Plot no. 90/3, Phase 3, Kavurihills, Madhapur, Hyderabad, Telangana 500081",
 };
 
 export const contactInterests = [
