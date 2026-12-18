@@ -5,27 +5,11 @@ import {
 } from 'lucide-react'
 import { logos } from './Marquee'
 
-/*
- * The five "How it works" stages under the hero headline (from the website
- * architecture reference), drawn as a journey path rather than cards.
- *
- * Desktop (lg+): five icon bubbles joined by one wavy line. With motion on, the
- * line fills green from node 1 to node 5; as the fill reaches a
- * stage, the bubble fills lime and pops, sparkles twinkle, and a small floating
- * card shows that stage's visual. One loop takes FLOW_CYCLE seconds.
- * Mobile: a simple vertical timeline that lights up stage by stage.
- *
- * Timings are shared with CSS through --flow-cycle / --flow-start / --fd
- * (see "Stage flow" in index.css). Decorative motion is aria-hidden and
- * switched off for reduced-motion users.
- */
+
 
 const RISE_STAGGER = 0.12
-const FLOW_CYCLE = 9 // seconds per loop
-// The flow covers the path in the first 85% of a loop, then everything stays green
-// for a moment before resetting. Keep in sync with the stage-fill / stage-progress keyframes.
+const FLOW_CYCLE = 9 
 const TRAVEL = 0.85
-// When the flow reaches stage i (as a fraction of the loop): nodes sit at 0/25/50/75/100% of the path.
 const arrival = (index) => TRAVEL * 0.25 * index
 const logoByName = Object.fromEntries(logos.map((logo) => [logo.name, logo.asset]))
 
@@ -36,8 +20,8 @@ const stages = [
     { icon: Tag, short: 'Share your brand', title: 'Share your brand & products', line: 'Send your catalog, brand details and target markets.', Visual: CatalogueVisual },
     { badge: 'AI', short: 'AI mapping', title: 'AI business mapping & catalog design', line: 'AI maps your offering to the right eCommerce and quick commerce categories.', Visual: MappingVisual },
     { icon: Rocket, short: 'Go live', title: 'Go live across key platforms', line: 'Storefronts and listings launch on marketplaces, quick commerce and your D2C store.', Visual: PlatformVisual },
-    { icon: Megaphone, short: 'Launch & grow', title: 'Launch campaigns & drive growth', line: 'Our team runs performance ads and optimises every week.', Visual: GrowthVisual },
-    { icon: BarChart3, short: 'Track in iBOSS', title: 'Track everything in iBOSS', line: 'Sales, fulfilment, returns and customers, in one dashboard.', Visual: DashboardVisual },
+    { icon: Megaphone, short: 'Launch & fulfilment', title: 'Launch campaigns & drive growth', line: 'Our team runs performance ads and optimises every week.', Visual: GrowthVisual },
+    { icon: BarChart3, short: 'Grow in iBOSS', title: 'Track everything in iBOSS', line: 'Sales, fulfilment, returns and customers, in one dashboard.', Visual: DashboardVisual },
 ]
 
 /* Journey geometry in a 1000 x 140 box; nodes alternate low / high on the curve. */
