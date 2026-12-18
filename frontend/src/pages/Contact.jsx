@@ -5,9 +5,11 @@ import { Textarea } from "@/components/ui/textarea";
 import { contactDetails } from "@/lib/Contact";
 
 const API_URL = import.meta.env.VITE_API_URL?.replace(/\/+$/, "");
+const mapQuery = encodeURIComponent(contactDetails.officeAddress);
 
-const labelClass = "mb-1.5 block text-sm font-medium text-[#0b0b0b]";
-const fieldClass = "rounded-xl border-black/10 bg-white px-4 shadow-none focus-visible:border-lime focus-visible:ring-2 focus-visible:ring-lime/40";
+const fieldClass = "peer rounded-xl border-black/10 bg-white px-4 text-[15px] text-[#0b0b0b] shadow-none placeholder:text-transparent focus-visible:border-lime focus-visible:ring-2 focus-visible:ring-lime/40";
+// Floating label: sits inside the empty field and moves up when the field is focused or filled (placeholder=" ").
+const floatingLabel = "pointer-events-none absolute left-4 top-2 text-xs font-medium text-muted-foreground transition-all duration-150 motion-reduce:transition-none peer-placeholder-shown:text-sm peer-focus:top-2 peer-focus:translate-y-0 peer-focus:text-xs peer-focus:text-[#0b0b0b]";
 const linkClass = "text-[#0b0b0b] underline-offset-4 hover:underline";
 
 const fields = [
@@ -83,20 +85,22 @@ export default function Contact() {
             </dl>
           </div>
 
-          <form onSubmit={submit} aria-label="Contact iSnap" className="rounded-[2rem] border border-lime/40 bg-linear-to-br from-[#eef8dc] via-white to-[#e4f4c6] p-6 shadow-[0_30px_60px_-40px_rgba(60,90,20,0.45)] sm:p-8">
-            <div className="grid gap-4 sm:grid-cols-2">
+          <form onSubmit={submit} aria-label="Contact iSnap" className="rounded-[2rem] border border-black/5 bg-[#f4f5f2] p-5 sm:p-8">
+            <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
               {fields.map(({ id, label, type = "text", required, ...rest }) => (
-                <div key={id}>
-                  <label htmlFor={`contact-${id}`} className={labelClass}>
+                <div key={id} className="relative">
+                  <Input id={`contact-${id}`} name={id} type={type} required={required} placeholder=" " className={`h-14 pb-1.5 pt-6 ${fieldClass}`} {...rest} />
+                  <label htmlFor={`contact-${id}`} className={`${floatingLabel} peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2`}>
                     {label}{required && <span aria-hidden="true"> *</span>}
                   </label>
-                  <Input id={`contact-${id}`} name={id} type={type} required={required} className={`h-11 ${fieldClass}`} {...rest} />
                 </div>
               ))}
             </div>
 
-            <label htmlFor="contact-message" className={`${labelClass} mt-4`}>How can we help?</label>
-            <Textarea id="contact-message" name="message" rows={4} maxLength={3000} className={`min-h-28 resize-y py-3 ${fieldClass}`} />
+            <div className="relative mt-3 sm:mt-4">
+              <Textarea id="contact-message" name="message" rows={4} maxLength={3000} placeholder=" " className={`min-h-32 resize-y pb-3 pt-7 ${fieldClass}`} />
+              <label htmlFor="contact-message" className={`${floatingLabel} peer-placeholder-shown:top-4`}>How can we help?</label>
+            </div>
 
             <Button type="submit" variant="brand" size="nav" disabled={submitting} className="mt-5 text-white disabled:cursor-not-allowed disabled:opacity-60">
               {submitting ? "Sending..." : "Send enquiry"}
@@ -110,6 +114,30 @@ export default function Contact() {
               </p>
             )}
           </form>
+        </div>
+
+        <div className="mx-auto mt-12 max-w-6xl lg:mt-16">
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+            <div>
+              <h2 className="text-xl font-bold tracking-tight text-[#0b0b0b]">Our office</h2>
+              <address className="mt-1 text-sm not-italic leading-6 text-muted-foreground">{contactDetails.officeAddress}</address>
+            </div>
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shrink-0 text-sm font-semibold text-[#0b0b0b] underline-offset-4 hover:underline"
+            >
+              Open in Google Maps<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
+          <iframe
+            title="Map of the iSnap office in Madhapur, Hyderabad"
+            src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="mt-4 h-72 w-full rounded-[1.5rem] border border-black/10 sm:h-96 sm:rounded-[2rem]"
+          />
         </div>
       </section>
     </main>
