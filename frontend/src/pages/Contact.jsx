@@ -10,13 +10,19 @@ const mapQuery = encodeURIComponent(contactDetails.officeAddress);
 const fieldClass = "peer rounded-xl border-black/10 bg-white px-4 text-[15px] text-[#0b0b0b] shadow-none placeholder:text-transparent focus-visible:border-lime focus-visible:ring-2 focus-visible:ring-lime/40";
 // Floating label: sits inside the empty field and moves up when the field is focused or filled (placeholder=" ").
 const floatingLabel = "pointer-events-none absolute left-4 top-2 text-xs font-medium text-muted-foreground transition-all duration-150 motion-reduce:transition-none peer-placeholder-shown:text-sm peer-focus:top-2 peer-focus:translate-y-0 peer-focus:text-xs peer-focus:text-[#0b0b0b]";
-const linkClass = "text-[#0b0b0b] underline-offset-4 hover:underline";
 
 const fields = [
   { id: "name", label: "Name", autoComplete: "name", required: true, maxLength: 120 },
   { id: "email", label: "Email", type: "email", autoComplete: "email", required: true, maxLength: 254 },
   { id: "phone", label: "Phone", type: "tel", autoComplete: "tel", maxLength: 40 },
   { id: "business", label: "Brand or company", autoComplete: "organization", maxLength: 160 },
+];
+
+const channels = [
+  { label: "Email", value: contactDetails.email, href: `mailto:${contactDetails.email}` },
+  { label: "Call", value: contactDetails.phoneDisplay, href: contactDetails.phoneHref },
+  { label: "WhatsApp", value: "Chat with our team", href: contactDetails.whatsappHref, external: true },
+  { label: "Office", value: "Madhapur, Hyderabad", href: "#office" },
 ];
 
 export default function Contact() {
@@ -58,35 +64,49 @@ export default function Contact() {
   }
 
   return (
-    <main className="bg-white">
-      <section aria-labelledby="contact-heading" className="px-5 py-12 sm:px-8 lg:py-16">
-        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+    <main className="relative overflow-hidden bg-white">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[34rem] bg-[radial-gradient(ellipse_55%_60%_at_25%_20%,rgba(171,227,89,0.28),transparent_72%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[36rem] [background-image:linear-gradient(to_right,rgba(11,11,11,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(11,11,11,0.04)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_60%_55%_at_30%_25%,black,transparent)]"
+      />
+
+      <section aria-labelledby="contact-heading" className="relative px-5 py-12 sm:px-8 lg:py-20">
+        <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
           <div>
-            <h1 id="contact-heading" className="text-4xl font-bold leading-[1.1] tracking-tight text-[#0b0b0b] sm:text-5xl">
+            <p className="inline-flex rounded-full border border-lime bg-lime-50 px-4 py-1.5 text-xs font-semibold text-[#0b0b0b]">Contact us</p>
+            <h1 id="contact-heading" className="mt-5 text-4xl font-bold leading-[1.05] tracking-tight text-[#0b0b0b] sm:text-5xl lg:text-6xl">
               Let’s talk <span className="text-lime">growth.</span>
             </h1>
-            <p className="mt-3 text-[15px] leading-7 text-muted-foreground">Tell us about your brand. We’ll get back to you.</p>
+            <p className="mt-4 max-w-sm text-[15px] leading-7 text-muted-foreground">Tell us about your brand. We’ll get back to you.</p>
 
-            <dl className="mt-8 space-y-4 text-sm">
-              <div>
-                <dt className="text-muted-foreground">Email</dt>
-                <dd className="mt-0.5 font-semibold"><a href={`mailto:${contactDetails.email}`} className={linkClass}>{contactDetails.email}</a></dd>
-              </div>
-              <div>
-                <dt className="text-muted-foreground">Phone & WhatsApp</dt>
-                <dd className="mt-0.5 font-semibold">
-                  <a href={contactDetails.phoneHref} className={linkClass}>{contactDetails.phoneDisplay}</a>
-                </dd>
-              </div>
-              <div>
-                <dt className="text-muted-foreground">Office</dt>
-                <dd className="mt-0.5 font-semibold text-[#0b0b0b]">Madhapur, Hyderabad</dd>
-              </div>
-            </dl>
+            <ul className="mt-8 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
+              {channels.map(({ label, value, href, external }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    target={external ? "_blank" : undefined}
+                    rel={external ? "noopener noreferrer" : undefined}
+                    className="flex h-full items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3.5 ring-1 ring-black/8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
+                  >
+                    <span className="min-w-0">
+                      <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-stone-500">{label}</span>
+                      <span className="mt-0.5 block break-all text-sm font-semibold text-[#0b0b0b]">{value}</span>
+                    </span>
+                    <span aria-hidden="true" className="h-8 w-1 shrink-0 rounded-full bg-lime/40" />
+                    {external && <span className="sr-only">(opens in a new tab)</span>}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <form onSubmit={submit} aria-label="Contact iSnap" className="rounded-[2rem] border border-black/5 bg-[#f4f5f2] p-5 sm:p-8">
-            <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
+          <form onSubmit={submit} aria-labelledby="form-heading" className="rounded-[2rem] border border-lime/40 border-t-4 border-t-lime bg-linear-to-b from-[#f3f9e8] to-[#fbfdf7] p-5 shadow-[0_30px_60px_-45px_rgba(60,90,20,0.5)] sm:p-8">
+            <h2 id="form-heading" className="text-xl font-bold tracking-tight text-[#0b0b0b] sm:text-2xl">Send us an enquiry</h2>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2 sm:gap-4">
               {fields.map(({ id, label, type = "text", required, ...rest }) => (
                 <div key={id} className="relative">
                   <Input id={`contact-${id}`} name={id} type={type} required={required} placeholder=" " className={`h-14 pb-1.5 pt-6 ${fieldClass}`} {...rest} />
@@ -116,28 +136,24 @@ export default function Contact() {
           </form>
         </div>
 
-        <div className="mx-auto mt-12 max-w-6xl lg:mt-16">
-          <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
-            <div>
-              <h2 className="text-xl font-bold tracking-tight text-[#0b0b0b]">Our office</h2>
-              <address className="mt-1 text-sm not-italic leading-6 text-muted-foreground">{contactDetails.officeAddress}</address>
-            </div>
-            <a
-              href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="shrink-0 text-sm font-semibold text-[#0b0b0b] underline-offset-4 hover:underline"
-            >
-              Open in Google Maps<span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </div>
+        <div id="office" className="relative mx-auto mt-14 max-w-6xl scroll-mt-24 overflow-hidden rounded-[1.5rem] border border-black/10 sm:rounded-[2rem] lg:mt-20">
           <iframe
             title="Map of the iSnap office in Madhapur, Hyderabad"
             src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            className="mt-4 h-72 w-full rounded-[1.5rem] border border-black/10 sm:h-96 sm:rounded-[2rem]"
+            className="block h-72 w-full sm:h-[26rem]"
           />
+          <div className="border-t border-black/10 bg-white p-5 sm:absolute sm:bottom-5 sm:left-5 sm:max-w-sm sm:rounded-2xl sm:border-0 sm:shadow-[0_20px_40px_-20px_rgba(11,11,11,0.45)] sm:ring-1 sm:ring-black/5">
+            <h2 className="text-lg font-bold tracking-tight text-[#0b0b0b]">Our office</h2>
+            <p className="mt-1 text-sm font-semibold text-[#0b0b0b]">{contactDetails.company}</p>
+            <address className="mt-1 text-sm not-italic leading-6 text-muted-foreground">{contactDetails.officeAddress}</address>
+            <Button asChild variant="outline" size="nav" className="mt-4">
+              <a href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} target="_blank" rel="noopener noreferrer">
+                Open in Google Maps<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </Button>
+          </div>
         </div>
       </section>
     </main>
