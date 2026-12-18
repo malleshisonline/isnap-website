@@ -121,18 +121,6 @@ export const solutions = [
 
 export const getSolution = (slug) => solutions.find((s) => s.slug === slug);
 
-export const serviceNavigation = [
-  { name: "Marketplace", children: [
-    { name: "Business Launch", slug: "marketplace-launch" },
-    { name: "Catalogue Listing", slug: "catalogue-listing" },
-    { name: "KAM", slug: "kam" },
-  ] },
-  { name: "D2C Websites", slug: "d2c-websites" },
-  { name: "Digital Marketing", slug: "digital-marketing" },
-  { name: "Logistics", slug: "logistics" },
-  { name: "Photography / Video Creation", slug: "photography-video-creation" },
-] ;
-
 solutions.push({
   slug: "photography-video-creation",
   name: "Photography / Video Creation",
