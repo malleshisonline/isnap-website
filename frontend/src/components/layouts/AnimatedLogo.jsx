@@ -76,10 +76,10 @@ const AnimatedLogo = () => {
             <Link
                 ref={target}
                 to="/"
-                aria-label="isnap home"
+                aria-label="iSnap home"
                 className={`inline-flex h-12 w-32 shrink-0 items-center outline outline-0 ${introduced ? "invisible" : "visible"}`}
             >
-                <img src={theme === 'dark' ? lightLogo : darkLogo} alt="isnap logo" className="h-auto w-full object-contain" />
+                <img src={theme === 'dark' ? lightLogo : darkLogo} alt="iSnap"className="h-auto w-full object-contain" />
 
             </Link>
 
