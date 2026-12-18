@@ -1,6 +1,18 @@
 import { useEffect, useState } from 'react'
 import { Globe2, MapPin, Store, Zap } from 'lucide-react'
 import { logos } from './Marquee'
+import flipkartMinutes from '@/assets/marketplace-logos/flipkart-minutes-logo.svg'
+import lazada from '@/assets/marketplace-logos/lazada-logo.svg'
+import mercadoLibre from '@/assets/marketplace-logos/mercado-libre-logo.svg'
+import namshi from '@/assets/marketplace-logos/namshi-logo.svg'
+import noon from '@/assets/marketplace-logos/noon-logo.svg'
+import rakuten from '@/assets/marketplace-logos/rakuten-logo.svg'
+import shopee from '@/assets/marketplace-logos/shopee-logo.svg'
+import shopify from '@/assets/marketplace-logos/shopify-logo.svg'
+import facebook from '@/assets/social-media-logos/facebook-logo.svg'
+import instagram from '@/assets/social-media-logos/instagram-logo.svg'
+import whatsapp from '@/assets/social-media-logos/whatsapp-logo.svg'
+import woocommerce from '@/assets/social-media-logos/woocommerce-logo.svg'
 
 /*
  * Global markets (website architecture reference, page 1) as a "market orbit":
@@ -15,8 +27,12 @@ import { logos } from './Marquee'
  */
 
 const logoByName = Object.fromEntries(logos.map((logo) => [logo.name, logo.asset]))
-// A marketplace tile: display name, optional logo key (from Marquee), optional note.
-const mp = (name, logo, note) => ({ name, logo: logo ? logoByName[logo] : undefined, note })
+// A marketplace tile: display name, logo (Marquee key, imported asset, or a list of square icons), optional note.
+const mp = (name, logo, note) => ({
+    name,
+    logo: typeof logo === 'string' && logoByName[logo] ? logoByName[logo] : logo,
+    note,
+})
 
 const markets = [
     {
@@ -25,7 +41,7 @@ const markets = [
     },
     {
         short: 'Quick commerce', region: 'India · Quick commerce', icon: Zap,
-        platforms: [mp('Blinkit', 'Blinkit'), mp('Zepto', 'Zepto'), mp('Swiggy Instamart', 'Instamart'), mp('Flipkart Minutes')],
+        platforms: [mp('Blinkit', 'Blinkit'), mp('Zepto', 'Zepto'), mp('Swiggy Instamart', 'Instamart'), mp('Flipkart Minutes', flipkartMinutes)],
     },
     {
         short: 'North America', region: 'North America', icon: Globe2,
@@ -37,19 +53,19 @@ const markets = [
     },
     {
         short: 'Middle East', region: 'Middle East', icon: Globe2,
-        platforms: [mp('Amazon UAE & Saudi Arabia', 'Amazon', 'UAE & Saudi Arabia'), mp('noon'), mp('Namshi')],
+        platforms: [mp('Amazon UAE & Saudi Arabia', 'Amazon', 'UAE & Saudi Arabia'), mp('noon', noon), mp('Namshi', namshi)],
     },
     {
         short: 'Asia-Pacific', region: 'Asia-Pacific', icon: Globe2,
-        platforms: [mp('Amazon Australia & Japan', 'Amazon', 'Australia & Japan'), mp('Shopee'), mp('Lazada'), mp('Rakuten')],
+        platforms: [mp('Amazon Australia & Japan', 'Amazon', 'Australia & Japan'), mp('Shopee', [shopee]), mp('Lazada', lazada), mp('Rakuten', rakuten)],
     },
     {
         short: 'Latin America', region: 'Latin America', icon: Globe2,
-        platforms: [mp('Mercado Libre'), mp('Amazon Mexico & Brazil', 'Amazon', 'Mexico & Brazil')],
+        platforms: [mp('Mercado Libre', mercadoLibre), mp('Amazon Mexico & Brazil', 'Amazon', 'Mexico & Brazil')],
     },
     {
         short: 'Brand store', region: 'Your own brand store', icon: Store,
-        platforms: [mp('Shopify & WooCommerce stores'), mp('Instagram & Facebook Shops'), mp('WhatsApp commerce'), mp('Your custom developed store')],
+        platforms: [mp('Shopify stores', shopify), mp('WooCommerce stores', woocommerce), mp('Instagram & Facebook Shops', [instagram, facebook]), mp('WhatsApp commerce', [whatsapp]), { name: 'Your custom developed store', icon: Store }],
     },
 ]
 
@@ -132,9 +148,25 @@ const GlobalMarkets = () => {
                                 <li key={platform.name} className="flex h-16 flex-col items-center justify-center rounded-xl bg-white px-3 text-center ring-1 ring-black/5">
                                     {platform.logo ? (
                                         <>
-                                            <img src={platform.logo} alt={platform.name} width={96} height={24} className="max-h-6 max-w-full object-contain" loading="lazy" />
+                                            {Array.isArray(platform.logo) ? (
+                                                <span role="img" aria-label={platform.name} className="flex items-center gap-1.5">
+                                                    {platform.logo.map((icon) => (
+                                                        <img key={icon} src={icon} alt="" width={28} height={28} className="size-7 object-contain" loading="lazy" />
+                                                    ))}
+                                                </span>
+                                            ) : (
+                                                <img src={platform.logo} alt={platform.name} width={96} height={24} className="max-h-6 max-w-full object-contain" loading="lazy" />
+                                            )}
                                             {platform.note && <span className="mt-1 text-[10px] font-medium leading-none text-stone-500">{platform.note}</span>}
                                         </>
+                                    ) : platform.icon ? (
+                                        <span className="flex items-center gap-1.5 text-[#0b0b0b]">
+                                            <span aria-hidden="true" className="grid size-6 shrink-0 place-items-center rounded-md bg-lime">
+                                                <platform.icon className="size-3.5" strokeWidth={2.5} />
+                                            </span>
+                                            <span className="text-left text-[12px] font-bold leading-tight tracking-tight">Custom store</span>
+                                            <span className="sr-only">{platform.name}</span>
+                                        </span>
                                     ) : (
                                         <span className="text-[13px] font-semibold leading-tight text-[#0b0b0b]/85">{platform.name}</span>
                                     )}
