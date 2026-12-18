@@ -143,14 +143,14 @@ const IDot = () => (
 )
 
 const Core = ({ task }) => (
-    <div className="relative mx-auto grid size-72 place-items-center">
+    <div className="relative mx-auto grid size-60 place-items-center sm:size-72">
         <span aria-hidden="true" className="absolute inset-0 rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--lime)_35%,white)_0%,transparent_70%)]" />
         <motion.span aria-hidden="true" className="absolute inset-3 rounded-full border border-dashed border-[#0b0b0b]/20"
             animate={{ rotate: 360 }} transition={{ repeat: Infinity, ease: 'linear', duration: 40 }} />
 
-        <div className="relative grid size-52 place-items-center rounded-full border border-lime bg-white shadow-[0_30px_60px_-30px_rgba(60,90,20,0.6)]">
+        <div className="relative grid size-44 place-items-center rounded-full sm:size-52 border border-lime bg-white shadow-[0_30px_60px_-30px_rgba(60,90,20,0.6)]">
             <div className="px-6 text-center">
-                <span aria-hidden="true" className="inline-flex items-end text-5xl font-extrabold leading-none tracking-tighter text-[#0b0b0b]">
+                <span aria-hidden="true" className="inline-flex items-end text-4xl font-extrabold sm:text-5xl leading-none tracking-tighter text-[#0b0b0b]">
                     <IDot />BOSS
                 </span>
                 <span className="sr-only">iBOSS</span>
@@ -202,17 +202,17 @@ const IBoss = () => {
         <section id="iboss" aria-labelledby="iboss-title" className="scroll-mt-24 bg-white px-5 py-16 sm:px-8 lg:py-24">
             <div className="mx-auto max-w-7xl">
                 {/* One window: heading bar on top, flow below. */}
-                <div className="relative overflow-hidden rounded-[2rem] border border-lime/60 bg-[#fafbf7] p-5 sm:p-8 lg:p-10">
+                <div className="relative overflow-hidden rounded-[1.5rem] border border-lime/60 bg-[#fafbf7] p-4 sm:rounded-[2rem] sm:p-8 lg:p-10">
                     {/* Faint lime glow behind the product icon. */}
                     <span aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 size-72 rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--lime)_45%,transparent)_0%,transparent_70%)]" />
                     <div className="relative">
                     {/* Intro: a product-style header, so a new featured tool is obvious. */}
-                    <div className="border-b border-black/10 pb-8">
+                    <div className="border-b border-black/10 pb-6 sm:pb-8">
                         {/* Product identity row */}
                         <div className="flex flex-wrap items-center justify-between gap-5">
                             <div className="flex items-center gap-4">
                                 {/* App-style icon */}
-                                <span aria-hidden="true" className="relative grid size-16 shrink-0 place-items-center rounded-2xl border border-lime bg-white shadow-[0_12px_28px_-16px_rgba(60,90,20,0.7)]">
+                                <span aria-hidden="true" className="relative grid size-12 shrink-0 sm:size-16 place-items-center rounded-2xl border border-lime bg-white shadow-[0_12px_28px_-16px_rgba(60,90,20,0.7)]">
                                     <span className="text-2xl font-extrabold leading-none tracking-tighter text-[#0b0b0b]"><IDot />B</span>
                                     <span className="absolute -right-1.5 -top-1.5 grid size-6 place-items-center rounded-full bg-lime ring-2 ring-white">
                                         <Sparkles className="size-3 text-[#0b0b0b]" />
@@ -232,7 +232,7 @@ const IBoss = () => {
                         </div>
 
                         {/* Title and line (reference wording) */}
-                        <div className="mt-8 grid gap-6 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-16">
+                        <div className="mt-6 grid gap-5 sm:mt-8 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-16">
                             <h2 id="iboss-title" className="text-3xl font-bold leading-[1.15] tracking-tight text-[#0b0b0b] sm:text-4xl">
                                 <span className="sr-only">iBOSS: </span>Run your entire online business from{' '}
                                 <span className="text-lime">one place</span>
@@ -261,14 +261,14 @@ const IBoss = () => {
                     </div>
 
                     {/* Flow: channels -> iBOSS -> what you get */}
-                    <div className="mt-8 grid gap-10 lg:grid-cols-[11rem_1fr_auto_1fr_minmax(0,23rem)] lg:gap-0">
+                    <div className="mt-8 grid gap-10 xl:grid-cols-[11rem_1fr_auto_1fr_minmax(0,23rem)] xl:gap-0">
                         {/* 01 Your channels */}
                         <div>
                             <Step number="01">Your channels</Step>
-                            <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:h-120 lg:grid-cols-1 lg:grid-rows-6 lg:gap-0">
+                            <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6 xl:h-120 xl:grid-cols-1 xl:grid-rows-6 xl:gap-0">
                                 {channels.map((name) => (
-                                    <li key={name} className="flex items-center lg:py-1.5">
-                                        <span className="flex h-12 w-full items-center justify-center rounded-full border border-black/10 bg-white px-4">
+                                    <li key={name} className="flex items-center xl:py-1.5">
+                                        <span className="flex h-11 w-full items-center justify-center rounded-full border border-black/10 bg-white px-3 sm:h-12 sm:px-4">
                                             {logo[name]
                                                 ? <img src={logo[name]} alt={name} loading="lazy" className="h-4 w-auto max-w-24 object-contain" />
                                                 : (
@@ -286,24 +286,24 @@ const IBoss = () => {
                             </ul>
                         </div>
 
-                        <div className="hidden pt-10 lg:block"><div className="h-120"><Connector fromLeft active={active} /></div></div>
+                        <div className="hidden pt-10 xl:block"><div className="h-120"><Connector fromLeft active={active} /></div></div>
 
                         {/* 02 iBOSS */}
                         <div className="flex flex-col items-center">
-                            <Step number="02" className="lg:justify-center">iBOSS works</Step>
+                            <Step number="02" className="xl:justify-center">iBOSS works</Step>
                             <div className="flex flex-1 items-center">
                                 <Core task={features[active].title} />
                             </div>
                         </div>
 
-                        <div className="hidden pt-10 lg:block"><div className="h-120"><Connector active={active} /></div></div>
+                        <div className="hidden pt-10 xl:block"><div className="h-120"><Connector active={active} /></div></div>
 
                         {/* 03 What you get */}
                         <div>
                             <Step number="03">What you get</Step>
-                            <ul className="grid gap-2 sm:grid-cols-2 lg:h-120 lg:grid-cols-1 lg:grid-rows-6 lg:gap-0">
+                            <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:h-120 xl:grid-cols-1 xl:grid-rows-6 xl:gap-0">
                                 {features.map((feature, index) => (
-                                    <li key={feature.title} className="flex items-center lg:py-1">
+                                    <li key={feature.title} className="flex items-center xl:py-1">
                                         <FeatureCard feature={feature} index={index} on={index === active} />
                                     </li>
                                 ))}

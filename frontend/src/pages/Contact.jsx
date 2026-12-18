@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { contactDetails } from "@/lib/Contact";
 
-const sellerEnquiryWebhook = "https://yogieshwar.app.n8n.cloud/webhook/isnap-seller-enquiry";
+const API_URL = import.meta.env.VITE_API_URL?.replace(/\/+$/, "");
 
 const labelClass = "mb-1.5 block text-sm font-medium text-[#0b0b0b]";
 const fieldClass = "rounded-xl border-black/10 bg-white px-4 shadow-none focus-visible:border-lime focus-visible:ring-2 focus-visible:ring-lime/40";
@@ -24,13 +24,19 @@ export default function Contact() {
   async function submit(event) {
     event.preventDefault();
     const form = event.currentTarget;
-    const enquiry = Object.fromEntries(new FormData(form).entries());
+    const enquiry = Object.fromEntries(
+      [...new FormData(form).entries()].map(([key, value]) => [key, String(value).trim()]),
+    );
 
-    setSubmitting(true);
     setSubmissionStatus("");
+    if (!API_URL) {
+      setSubmissionStatus("error");
+      return;
+    }
+    setSubmitting(true);
 
     try {
-      const response = await fetch(sellerEnquiryWebhook, {
+      const response = await fetch(`${API_URL}/api/contacts`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(enquiry),
@@ -98,7 +104,9 @@ export default function Contact() {
             {submissionStatus === "success" && <p role="status" className="mt-3 text-sm font-medium text-[#0b0b0b]">Thanks. Your enquiry has been submitted.</p>}
             {submissionStatus === "error" && (
               <p role="alert" className="mt-3 text-sm text-destructive">
-                Couldn’t send your enquiry. Please try again or email <a className="underline" href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a>.
+                {API_URL ? "Couldn’t send your enquiry. Please try again or email" : "Online enquiries are not available yet. Please email"}{" "}
+                <a className="underline" href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a> or call{" "}
+                <a className="underline" href={contactDetails.phoneHref}>{contactDetails.phoneDisplay}</a>.
               </p>
             )}
           </form>

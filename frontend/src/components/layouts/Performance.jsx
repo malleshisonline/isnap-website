@@ -59,13 +59,13 @@ const Performance = () => (
                 <ul className="grid gap-2.5 sm:grid-cols-2">
                     {metrics.map(({ title, area, icon: Icon }) => (
                         <li key={title}
-                            className="group flex items-center gap-3.5 rounded-2xl bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_10px_24px_-18px_rgba(60,90,20,0.45)] ring-1 ring-black/5 transition duration-200 hover:-translate-y-0.5 hover:ring-lime motion-reduce:hover:translate-y-0">
-                            <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-xl bg-lime/25 transition-colors duration-200 group-hover:bg-lime">
+                            className="group flex items-center gap-3 rounded-2xl bg-white p-3 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_10px_24px_-18px_rgba(60,90,20,0.45)] ring-1 ring-black/5 transition duration-200 hover:-translate-y-0.5 hover:ring-lime motion-reduce:hover:translate-y-0 sm:gap-3.5 sm:p-4">
+                            <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-xl bg-lime/25 sm:size-11 transition-colors duration-200 group-hover:bg-lime">
                                 <Icon className="size-5 text-[#0b0b0b]" strokeWidth={2} />
                             </span>
                             <div className="min-w-0">
                                 <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-stone-400">{area}</p>
-                                <h3 className="mt-0.5 text-[15px] font-semibold leading-snug text-[#0b0b0b]">{title}</h3>
+                                <h3 className="mt-0.5 text-sm font-semibold leading-snug text-[#0b0b0b] sm:text-[15px]">{title}</h3>
                             </div>
                         </li>
                     ))}
