@@ -5,11 +5,12 @@ import Services from '@/components/layouts/Services'
 import KeyAccountManagement from '@/components/layouts/KeyAccountManagement'
 import SectionDivider from '@/components/layouts/SectionDivider'
 import IBoss from '@/components/layouts/IBoss'
+import Performance from '@/components/layouts/Performance'
 
 
 const HowItWorks=lazy(()=>import('@/components/layouts/HowItWorks'))
 import { FAQ } from '@/components/layouts/FAQ'
-import { CategoryShowcase,PerformanceRibbon,PartnershipAndResults ,ContactSection} from '@/components/layouts/HomeSections'
+import { CategoryShowcase,PartnershipAndResults ,ContactSection} from '@/components/layouts/HomeSections'
 
 
 const Home = () => {
@@ -27,9 +28,10 @@ const Home = () => {
         <KeyAccountManagement/>
         <SectionDivider/>
         <IBoss/>
+        <SectionDivider/>
+        <Performance/>
         <HowItWorks/>
         <CategoryShowcase/>
-        <PerformanceRibbon/>
         <PartnershipAndResults/>
 
         <FAQ/>

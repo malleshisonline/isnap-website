@@ -26,6 +26,7 @@ Write from the seller/brand owner's point of view. Emphasise business growth, ma
 ### Content accuracy
 
 Use the attached website architecture/content reference as the source for the site's information architecture and business topics. It defines the following page sections:
+note: Write comments on code only when required any thing which is not understandable. avoid unnecessary comments for every thing.
 
 1. Header/navigation: Services, Global markets, Categories, Account management, iBOSS, Performance, Contact, and a primary growth-call CTA.
 2. Hero: global eCommerce growth platform; “Sell in every market. Grow in every country.”; concise explanation and primary/secondary CTAs; proof points.
