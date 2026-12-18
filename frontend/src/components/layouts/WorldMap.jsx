@@ -66,8 +66,8 @@ const WorldMap = () => {
                     </p>
                 </div>
 
-                <div className="mt-10 rounded-[2rem] border border-lime/40 bg-[linear-gradient(180deg,#f4faea_0%,#ffffff_70%)] p-4 sm:p-8">
-                    <ul className="flex flex-wrap justify-center gap-2">
+                <div className="mt-8 rounded-[1.5rem] border border-lime/40 sm:mt-10 sm:rounded-[2rem] bg-[linear-gradient(180deg,#f4faea_0%,#ffffff_70%)] p-4 sm:p-8">
+                    <ul className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
                         {countries.map((country) => (
                             <li key={country.name}>
                                 <button
@@ -77,7 +77,7 @@ const WorldMap = () => {
                                     onFocus={() => setActive(country.name)}
                                     onBlur={() => setActive(null)}
                                     onClick={() => setActive(country.name)}
-                                    className={`flex h-10 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors ${
+                                    className={`flex h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-colors sm:h-10 sm:gap-2 sm:px-4 sm:text-sm ${
                                         active === country.name
                                             ? 'border-[#0b0b0b] bg-[#0b0b0b] text-white'
                                             : 'border-black/10 bg-white text-[#0b0b0b] hover:border-lime'

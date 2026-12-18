@@ -38,17 +38,19 @@ const Services = () => (
             </p>
 
             {/* Green cards */}
-            <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+            <ul className="mt-8 grid gap-3 sm:mt-12 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4 xl:gap-5">
                 {services.map(({ title, icon: Icon, text }) => (
                     <li
                         key={title}
-                        className="group rounded-[1.75rem] border border-lime/60 bg-white p-2.5 shadow-[0_18px_36px_-28px_rgba(96,140,30,0.9)] transition-[border-color,box-shadow] duration-200 hover:border-lime hover:shadow-[0_24px_44px_-26px_rgba(96,140,30,1)]"
+                        className="group rounded-[1.5rem] border border-lime/60 bg-white p-1.5 sm:rounded-[1.75rem] sm:p-2.5 shadow-[0_18px_36px_-28px_rgba(96,140,30,0.9)] transition-[border-color,box-shadow] duration-200 hover:border-lime hover:shadow-[0_24px_44px_-26px_rgba(96,140,30,1)]"
                     >
-                        <div className="flex h-full flex-col rounded-[1.35rem] bg-[linear-gradient(150deg,color-mix(in_oklab,var(--lime)_60%,white)_0%,color-mix(in_oklab,var(--lime)_28%,white)_100%)] p-5">
-                            <span aria-hidden="true" className="grid size-11 place-items-center rounded-2xl bg-white text-[#0b0b0b] shadow-[0_6px_14px_-8px_rgba(96,140,30,0.8)] transition-colors duration-200 group-hover:bg-lime">
-                                <Icon className="size-5" />
-                            </span>
-                            <h3 className="mt-5 text-base font-bold leading-snug text-[#0b0b0b]">{title}</h3>
+                        <div className="flex h-full flex-col rounded-[1.2rem] bg-[linear-gradient(150deg,color-mix(in_oklab,var(--lime)_60%,white)_0%,color-mix(in_oklab,var(--lime)_28%,white)_100%)] p-4 sm:rounded-[1.35rem] sm:p-5">
+                            <div className="flex items-center gap-3 sm:block">
+                                <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-2xl bg-white text-[#0b0b0b] shadow-[0_6px_14px_-8px_rgba(96,140,30,0.8)] transition-colors duration-200 group-hover:bg-lime sm:size-11">
+                                    <Icon className="size-5" />
+                                </span>
+                                <h3 className="text-base font-bold leading-snug text-[#0b0b0b] sm:mt-5">{title}</h3>
+                            </div>
                             <p className="mt-2 text-sm leading-6 text-[#0b0b0b]/70">{text}</p>
                         </div>
                     </li>

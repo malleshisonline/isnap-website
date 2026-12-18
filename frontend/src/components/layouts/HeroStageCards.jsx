@@ -49,12 +49,12 @@ const HeroStageCards = ({ startDelay = 0 }) => {
     )
 }
 
-/* Desktop: nodes joined by a wavy line, with pop-up visuals. */
+/* 768px and up: nodes joined by a wavy line, with pop-up visuals. */
 function JourneyPath({ stages, at, flowDelay }) {
     // Start drawing the line once the first node has risen in.
     const drawDelay = at(0) + 0.4
     return (
-        <div className="mx-auto hidden max-w-6xl pt-32 pb-10 lg:block">
+        <div className="mx-auto hidden max-w-6xl pt-32 pb-10 min-[769px]:block">
             <div className="relative" style={{ aspectRatio: `${VIEW_W} / ${VIEW_H}` }}>
                 <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} aria-hidden="true" className="absolute inset-0 size-full overflow-visible">
                     {/* The line draws itself from node 1 to node 5 on load (mask), then its dashes keep flowing along it. */}
@@ -99,9 +99,9 @@ function JourneyNode({ x, y, number, index, delay, flowDelay, icon: Icon, badge,
             className="absolute size-0"
         >
             {/* Pop-up visual above the node while it is the active stage. */}
-            <div aria-hidden="true" className="absolute bottom-11 left-1/2 w-48 -translate-x-1/2">
+            <div aria-hidden="true" className="absolute bottom-11 left-1/2 w-40 -translate-x-1/2 min-[1069px]:w-48">
                 <div className="stage-popcard rounded-2xl border border-lime/60 bg-[#f1f9e3] p-2 shadow-[0_12px_24px_-16px_rgba(96,140,30,0.45)]">
-                    <div className="h-24 rounded-xl bg-white p-2">{children}</div>
+                    <div className="h-20 rounded-xl bg-white p-2 min-[1069px]:h-24">{children}</div>
                     <span className="absolute -bottom-1.5 left-1/2 size-3 -translate-x-1/2 rotate-45 border-b border-r border-lime/60 bg-[#f1f9e3]" />
                 </div>
             </div>
@@ -129,8 +129,8 @@ function JourneyNode({ x, y, number, index, delay, flowDelay, icon: Icon, badge,
             </div>
 
             {/* Label */}
-            <p className="hero-rise absolute left-0 top-11 w-40 -translate-x-1/2 text-center">
-                <span aria-hidden="true" className="relative inline-block overflow-hidden rounded-full border border-lime/60 bg-[#f1f9e3] px-3 py-1 text-[13px] font-semibold text-[#0b0b0b]">
+            <p className="hero-rise absolute left-0 top-11 w-32 -translate-x-1/2 text-center min-[1069px]:w-40">
+                <span aria-hidden="true" className="relative inline-block overflow-hidden rounded-full border border-lime/60 bg-[#f1f9e3] px-2.5 py-1 text-xs font-semibold text-[#0b0b0b] min-[1069px]:px-3 min-[1069px]:text-[13px]">
                     <span className={`stage-fill-${index} absolute inset-0 bg-lime/70`} />
                     <span className="relative">{short}</span>
                 </span>
@@ -140,10 +140,10 @@ function JourneyNode({ x, y, number, index, delay, flowDelay, icon: Icon, badge,
     )
 }
 
-/* Mobile / tablet: vertical timeline. */
+/* Phones and small tablets (below 768px): vertical timeline. */
 function JourneyList({ stages, at, flowDelay }) {
     return (
-        <ol aria-label="How iSnap takes your products to market, in five steps" className="relative mx-auto max-w-md space-y-5 lg:hidden">
+        <ol aria-label="How iSnap takes your products to market, in five steps" className="relative mx-auto max-w-md space-y-5 min-[769px]:hidden">
             <span aria-hidden="true" className="absolute bottom-5 left-5 top-5 w-0.5 -translate-x-1/2 rounded-full bg-lime/40" />
             {/* Progress: the line fills green from the top as the flow moves down. */}
             <span aria-hidden="true" className="stage-progress-y absolute bottom-5 left-5 top-5 w-1 -translate-x-1/2 rounded-full bg-lime" />

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Globe2, MapPin, Store, Zap } from 'lucide-react'
 import { logos } from './Marquee'
 import flipkartMinutes from '@/assets/marketplace-logos/flipkart-minutes-logo.svg'
@@ -87,6 +87,21 @@ const GlobalMarkets = () => {
         return () => clearTimeout(timer)
     }, [active])
 
+    // Keep the active market centred in the sideways-scrolling picker on phones.
+    const pickerRef = useRef(null)
+    useEffect(() => {
+        const picker = pickerRef.current
+        const button = picker?.children[active]
+        if (!button || picker.scrollWidth <= picker.clientWidth) return
+        const pickerBox = picker.getBoundingClientRect()
+        const buttonBox = button.getBoundingClientRect()
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        picker.scrollBy({
+            left: buttonBox.left - pickerBox.left - (pickerBox.width - buttonBox.width) / 2,
+            behavior: reduceMotion ? 'auto' : 'smooth',
+        })
+    }, [active])
+
     const market = markets[active]
     const MarketIcon = market.icon
 
@@ -97,11 +112,11 @@ const GlobalMarkets = () => {
             className="relative overflow-hidden bg-white px-5 py-16 sm:px-8 lg:py-20"
         >
             {/* Soft brand wash behind the orbit. */}
-            <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-1/2 size-184 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,var(--lime),transparent_65%)] opacity-25" />
+            <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-1/2 size-184 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,var(--lime),transparent_65%)] opacity-10 md:opacity-25" />
 
-            <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+            <div className="relative mx-auto grid max-w-7xl items-center gap-12 xl:grid-cols-[0.95fr_1.05fr] xl:gap-16">
                 {/* Copy + selected market */}
-                <div>
+                <div className="min-w-0">
                     <p className="text-xs font-bold uppercase tracking-[0.2em] text-link">Global markets</p>
                     <h2 id="global-title" className="mt-3 text-3xl font-bold leading-[1.1] tracking-tight text-[#0b0b0b] sm:text-4xl lg:text-5xl">
                         One platform. Every <span className="text-lime">marketplace</span> that matters.
@@ -111,7 +126,7 @@ const GlobalMarkets = () => {
                     </p>
 
                     {/* Market picker for phones and tablets (the orbit takes over on desktop). */}
-                    <div className="-mx-5 mt-7 flex gap-2 overflow-x-auto px-5 pb-1 lg:hidden" role="group" aria-label="Choose a market">
+                    <div ref={pickerRef} className="-mx-5 mt-7 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-mx-8 sm:px-8 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 xl:hidden" role="group" aria-label="Choose a market">
                         {markets.map((item, index) => (
                             <button
                                 key={item.region}
@@ -126,7 +141,7 @@ const GlobalMarkets = () => {
                     </div>
 
                     {/* Selected market panel */}
-                    <div className="mt-7 rounded-3xl border border-lime/60 bg-lime/15 p-5 sm:p-6">
+                    <div className="mt-7 rounded-3xl border border-lime/60 bg-lime/10 p-4 md:bg-lime/15 sm:p-6 lg:max-w-3xl xl:max-w-none">
                         <div className="flex items-center gap-3">
                             <span aria-hidden="true" className="grid size-10 place-items-center rounded-xl bg-lime text-[#0b0b0b]">
                                 <MarketIcon className="size-5" />
@@ -143,9 +158,9 @@ const GlobalMarkets = () => {
                         </div>
 
                         {/* Fixed height: always room for 3 rows of 3 tiles (the largest market has 9), so the panel never resizes. */}
-                        <ul className="mt-5 grid h-53 grid-cols-3 content-start gap-2.5">
+                        <ul className="mt-5 grid h-53 grid-cols-3 content-start gap-2 sm:gap-2.5">
                             {market.platforms.map((platform) => (
-                                <li key={platform.name} className="flex h-16 flex-col items-center justify-center rounded-xl bg-white px-3 text-center ring-1 ring-black/5">
+                                <li key={platform.name} className="flex h-16 min-w-0 flex-col items-center justify-center rounded-xl bg-white px-1.5 text-center ring-1 ring-black/5 sm:px-3">
                                     {platform.logo ? (
                                         <>
                                             {Array.isArray(platform.logo) ? (
@@ -157,14 +172,14 @@ const GlobalMarkets = () => {
                                             ) : (
                                                 <img src={platform.logo} alt={platform.name} width={96} height={24} className="max-h-6 max-w-full object-contain" loading="lazy" />
                                             )}
-                                            {platform.note && <span className="mt-1 text-[10px] font-medium leading-none text-stone-500">{platform.note}</span>}
+                                            {platform.note && <span className="mt-1 line-clamp-2 text-[9px] font-medium leading-tight text-stone-500 sm:text-[10px]">{platform.note}</span>}
                                         </>
                                     ) : platform.icon ? (
-                                        <span className="flex items-center gap-1.5 text-[#0b0b0b]">
+                                        <span className="flex flex-col items-center gap-1 text-[#0b0b0b] sm:flex-row sm:gap-1.5">
                                             <span aria-hidden="true" className="grid size-6 shrink-0 place-items-center rounded-md bg-lime">
                                                 <platform.icon className="size-3.5" strokeWidth={2.5} />
                                             </span>
-                                            <span className="text-left text-[12px] font-bold leading-tight tracking-tight">Custom store</span>
+                                            <span className="text-[11px] font-bold leading-tight tracking-tight sm:text-left sm:text-[12px]">Custom store</span>
                                             <span className="sr-only">{platform.name}</span>
                                         </span>
                                     ) : (
@@ -182,7 +197,7 @@ const GlobalMarkets = () => {
                 </div>
 
                 {/* Market orbit (desktop) */}
-                <div className="relative mx-auto hidden aspect-square w-full max-w-xl lg:block">
+                <div className="relative mx-auto hidden aspect-square w-full max-w-xl xl:block">
                     <svg viewBox="0 0 100 100" aria-hidden="true" className="absolute inset-0 size-full overflow-visible">
                         <circle cx="50" cy="50" r="46" fill="none" stroke="var(--lime)" strokeOpacity="0.45" strokeWidth="0.25" strokeDasharray="1 1.4" />
                         <circle cx="50" cy="50" r={RING} fill="none" stroke="var(--lime)" strokeOpacity="0.55" strokeWidth="0.3" />
