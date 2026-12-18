@@ -78,7 +78,7 @@ const GlobalMarkets = () => {
         <section
             id="global-markets"
             aria-labelledby="global-title"
-            className="relative overflow-hidden bg-white px-5 py-20 sm:px-8 lg:py-28"
+            className="relative overflow-hidden bg-white px-5 py-16 sm:px-8 lg:py-20"
         >
             {/* Soft brand wash behind the orbit. */}
             <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-1/2 size-184 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,var(--lime),transparent_65%)] opacity-25" />

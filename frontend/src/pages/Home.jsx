@@ -2,13 +2,14 @@ import { lazy, Suspense } from 'react'
 import Hero from '@/components/layouts/Hero'
 import GlobalMarkets from '@/components/layouts/GlobalMarkets'
 import Services from '@/components/layouts/Services'
+import KeyAccountManagement from '@/components/layouts/KeyAccountManagement'
+import SectionDivider from '@/components/layouts/SectionDivider'
+import IBoss from '@/components/layouts/IBoss'
 
 
-const ZoomReveal=lazy(()=>import('@/components/layouts/ZoomReveal'))
 const HowItWorks=lazy(()=>import('@/components/layouts/HowItWorks'))
-const IBossBanner=lazy(()=>import('@/components/layouts/IBossBanner'))
 import { FAQ } from '@/components/layouts/FAQ'
-import { AccountManager,CategoryShowcase,PerformanceRibbon,PartnershipAndResults ,ContactSection} from '@/components/layouts/HomeSections'
+import { CategoryShowcase,PerformanceRibbon,PartnershipAndResults ,ContactSection} from '@/components/layouts/HomeSections'
 
 
 const Home = () => {
@@ -18,12 +19,14 @@ const Home = () => {
 
       <Hero/>
       <Suspense fallback={<p role="status" className="px-5 py-8 text-center text-muted-foreground">Loading home sections...</p>}>
+        <SectionDivider/>
         <GlobalMarkets/>
+        <SectionDivider/>
         <Services/>
-        <ZoomReveal/>
-
-        <IBossBanner/>
-        <AccountManager/>
+        <SectionDivider/>
+        <KeyAccountManagement/>
+        <SectionDivider/>
+        <IBoss/>
         <HowItWorks/>
         <CategoryShowcase/>
         <PerformanceRibbon/>

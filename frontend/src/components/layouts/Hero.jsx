@@ -59,7 +59,7 @@ const Hero = () => {
                     </div>
                 </div>
 
-                <div className="mt-10 pb-16 lg:mt-0 lg:pb-10">
+                <div className="mt-10 pb-14 lg:mt-0 lg:pb-12">
                     <HeroStageCards startDelay={0.5} />
                 </div>
             </div>
