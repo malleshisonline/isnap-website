@@ -1,30 +1,30 @@
 import { useState } from "react";
-import { MotionConfig, motion } from "framer-motion";
-import { ArrowRight, Check, Mail, MapPin, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import warehouse from "@/assets/global-fulfilment.jpg";
-import { contactInterests } from "@/lib/Contact";
+import { contactDetails } from "@/lib/Contact";
 
 const sellerEnquiryWebhook = "https://yogieshwar.app.n8n.cloud/webhook/isnap-seller-enquiry";
-const reveal = {
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.15 },
-  transition: { duration: 0.65 },
-};
+
+const labelClass = "mb-1.5 block text-sm font-medium text-[#0b0b0b]";
+const fieldClass = "rounded-xl border-black/10 bg-white px-4 shadow-none focus-visible:border-lime focus-visible:ring-2 focus-visible:ring-lime/40";
+const linkClass = "text-[#0b0b0b] underline-offset-4 hover:underline";
+
+const fields = [
+  { id: "name", label: "Name", autoComplete: "name", required: true, maxLength: 120 },
+  { id: "email", label: "Email", type: "email", autoComplete: "email", required: true, maxLength: 254 },
+  { id: "phone", label: "Phone", type: "tel", autoComplete: "tel", maxLength: 40 },
+  { id: "business", label: "Brand or company", autoComplete: "organization", maxLength: 160 },
+];
 
 export default function Contact() {
-  const [interests, setInterests] = useState([]);
   const [submitting, setSubmitting] = useState(false);
   const [submissionStatus, setSubmissionStatus] = useState("");
 
   async function submit(event) {
     event.preventDefault();
     const form = event.currentTarget;
-    const formData = new FormData(form);
-    const enquiry = Object.fromEntries(formData.entries());
+    const enquiry = Object.fromEntries(new FormData(form).entries());
 
     setSubmitting(true);
     setSubmissionStatus("");
@@ -33,10 +33,7 @@ export default function Contact() {
       const response = await fetch(sellerEnquiryWebhook, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...enquiry,
-          interests,
-        }),
+        body: JSON.stringify(enquiry),
       });
 
       if (!response.ok) {
@@ -45,8 +42,7 @@ export default function Contact() {
 
       setSubmissionStatus("success");
       form.reset();
-      setInterests([]);
-    } catch (error) {
+    } catch {
       setSubmissionStatus("error");
     } finally {
       setSubmitting(false);
@@ -54,56 +50,60 @@ export default function Contact() {
   }
 
   return (
-    <MotionConfig reducedMotion="user">
+    <main className="bg-white">
+      <section aria-labelledby="contact-heading" className="px-5 py-12 sm:px-8 lg:py-16">
+        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div>
+            <h1 id="contact-heading" className="text-4xl font-bold leading-[1.1] tracking-tight text-[#0b0b0b] sm:text-5xl">
+              Let’s talk <span className="text-lime">growth.</span>
+            </h1>
+            <p className="mt-3 text-[15px] leading-7 text-muted-foreground">Tell us about your brand. We’ll get back to you.</p>
 
-      <main>
-        <section className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-6 sm:py-16 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 lg:py-20" aria-labelledby="contact-heading">
-          <motion.div {...reveal} className="min-w-0">
-            <p className="text-sm font-semibold text-link">Company · Contact</p>
-            <h1 id="contact-heading" className="mt-6 max-w-lg font-display text-5xl font-bold leading-[1.08] sm:text-6xl">Let’s put your shop on every <span className="text-link">screen.</span></h1>
-            <p className="mt-6 max-w-md text-base leading-7 text-muted-foreground">Tell us about your products and goals. Let’s plan your next step.</p>
-            <motion.figure {...reveal} className="relative mt-9 overflow-hidden rounded-md">
-              <img src={warehouse} alt="Products packed and ready for dispatch in a fulfilment warehouse" className="aspect-[4/3] w-full object-cover" />
-              <figcaption className="absolute inset-x-0 bottom-0 bg-ink/90 px-5 py-4 text-sm font-medium text-ink-foreground">From your business to the world.</figcaption>
-            </motion.figure>
-          </motion.div>
-
-          <motion.form {...reveal} onSubmit={submit} className="min-w-0 rounded-md border border-border bg-card p-5 sm:p-8" aria-label="Contact iSnap">
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div><label htmlFor="contact-name" className="mb-2 block text-sm text-muted-foreground">Name <span aria-hidden="true">*</span></label><Input id="contact-name" name="name" autoComplete="name" required maxLength={120} className="h-12 bg-background" /></div>
-              <div><label htmlFor="contact-email" className="mb-2 block text-sm text-muted-foreground">Email <span aria-hidden="true">*</span></label><Input id="contact-email" name="email" type="email" autoComplete="email" required maxLength={254} className="h-12 bg-background" /></div>
-              <div><label htmlFor="contact-phone" className="mb-2 block text-sm text-muted-foreground">Phone</label><Input id="contact-phone" name="phone" type="tel" autoComplete="tel" maxLength={40} className="h-12 bg-background" /></div>
-              <div><label htmlFor="contact-business" className="mb-2 block text-sm text-muted-foreground">Business name</label><Input id="contact-business" name="business" autoComplete="organization" maxLength={160} className="h-12 bg-background" /></div>
-            </div>
-            <fieldset className="mt-6">
-              <legend className="mb-3 text-sm text-muted-foreground">I’m interested in</legend>
-              <div className="flex flex-wrap gap-2">
-                {contactInterests.map((interest) => {
-                  const selected = interests.includes(interest);
-                  return <Button key={interest} type="button" variant="outline" aria-pressed={selected} onClick={() => setInterests((current) => selected ? current.filter((item) => item !== interest) : [...current, interest])} className={`h-auto min-h-10 whitespace-normal rounded-full px-4 py-2 text-left text-sm shadow-none ${selected ? "border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground" : "bg-background"}`}>{selected && <Check aria-hidden="true" />}{interest}</Button>;
-                })}
+            <dl className="mt-8 space-y-4 text-sm">
+              <div>
+                <dt className="text-muted-foreground">Email</dt>
+                <dd className="mt-0.5 font-semibold"><a href={`mailto:${contactDetails.email}`} className={linkClass}>{contactDetails.email}</a></dd>
               </div>
-            </fieldset>
-            <label htmlFor="contact-message" className="mb-2 mt-6 block text-sm text-muted-foreground">Message</label>
-            <Textarea id="contact-message" name="message" rows={5} maxLength={3000} className="min-h-36 resize-y bg-background" />
-            <Button type="submit" size="lg" disabled={submitting} className="mt-6 h-12 w-full bg-lime font-bold text-lime-foreground hover:bg-lime/85 disabled:cursor-not-allowed disabled:opacity-60">{submitting ? "Sending..." : "Start selling"} {!submitting && <ArrowRight aria-hidden="true" />}</Button>
-            {submissionStatus === "success" && <p role="status" className="mt-3 text-sm text-link">Thanks for reaching out. Your enquiry has been submitted.</p>}
-            {submissionStatus === "error" && <p role="alert" className="mt-3 text-sm text-destructive">We couldn’t submit your enquiry. Please try again or email <a className="underline" href="mailto:support@isnap.in">support@isnap.in</a>.</p>}
-          </motion.form>
-        </section>
-
-        <section className="border-t border-border bg-secondary px-5 py-12 sm:px-6 sm:py-16" aria-labelledby="office-heading">
-          <div className="mx-auto max-w-7xl">
-            <motion.div {...reveal}><p className="text-sm font-semibold text-link">Get in touch</p><h2 id="office-heading" className="mt-2 font-display text-3xl font-bold">iSnap Online Pvt Ltd</h2></motion.div>
-            <div className="mt-8 grid gap-8 md:grid-cols-3">
-              <motion.div {...reveal} className="flex items-start gap-4"><MapPin className="mt-1 size-6 shrink-0 text-link" aria-hidden="true" /><div><h3 className="text-base font-semibold">Our office</h3><address className="mt-2 text-sm not-italic leading-6 text-muted-foreground">HiTech City, Plot no. 90/3, Phase 3,<br />Kavurihills, Madhapur, Hyderabad,<br />Telangana 500081</address></div></motion.div>
-              <motion.div {...reveal} className="flex items-start gap-4"><Phone className="mt-1 size-6 shrink-0 text-link" aria-hidden="true" /><div><h3 className="text-base font-semibold">Call us</h3><a href="tel:+919052640916" className="mt-2 inline-block text-sm text-muted-foreground underline-offset-4 hover:text-link hover:underline">+91 90526 40916</a></div></motion.div>
-              <motion.div {...reveal} className="flex items-start gap-4"><Mail className="mt-1 size-6 shrink-0 text-link" aria-hidden="true" /><div className="min-w-0"><h3 className="text-base font-semibold">Email us</h3><a href="mailto:support@isnap.in" className="mt-2 inline-block break-all text-sm text-muted-foreground underline-offset-4 hover:text-link hover:underline">support@isnap.in</a></div></motion.div>
-            </div>
+              <div>
+                <dt className="text-muted-foreground">Phone & WhatsApp</dt>
+                <dd className="mt-0.5 font-semibold">
+                  <a href={contactDetails.phoneHref} className={linkClass}>{contactDetails.phoneDisplay}</a>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-muted-foreground">Office</dt>
+                <dd className="mt-0.5 font-semibold text-[#0b0b0b]">Madhapur, Hyderabad</dd>
+              </div>
+            </dl>
           </div>
-        </section>
-      </main>
 
-    </MotionConfig>
+          <form onSubmit={submit} aria-label="Contact iSnap" className="rounded-[2rem] border border-lime/40 bg-linear-to-br from-[#eef8dc] via-white to-[#e4f4c6] p-6 shadow-[0_30px_60px_-40px_rgba(60,90,20,0.45)] sm:p-8">
+            <div className="grid gap-4 sm:grid-cols-2">
+              {fields.map(({ id, label, type = "text", required, ...rest }) => (
+                <div key={id}>
+                  <label htmlFor={`contact-${id}`} className={labelClass}>
+                    {label}{required && <span aria-hidden="true"> *</span>}
+                  </label>
+                  <Input id={`contact-${id}`} name={id} type={type} required={required} className={`h-11 ${fieldClass}`} {...rest} />
+                </div>
+              ))}
+            </div>
+
+            <label htmlFor="contact-message" className={`${labelClass} mt-4`}>How can we help?</label>
+            <Textarea id="contact-message" name="message" rows={4} maxLength={3000} className={`min-h-28 resize-y py-3 ${fieldClass}`} />
+
+            <Button type="submit" variant="brand" size="nav" disabled={submitting} className="mt-5 text-white disabled:cursor-not-allowed disabled:opacity-60">
+              {submitting ? "Sending..." : "Send enquiry"}
+            </Button>
+            {submissionStatus === "success" && <p role="status" className="mt-3 text-sm font-medium text-[#0b0b0b]">Thanks. Your enquiry has been submitted.</p>}
+            {submissionStatus === "error" && (
+              <p role="alert" className="mt-3 text-sm text-destructive">
+                Couldn’t send your enquiry. Please try again or email <a className="underline" href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a>.
+              </p>
+            )}
+          </form>
+        </div>
+      </section>
+    </main>
   );
 }
