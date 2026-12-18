@@ -1,3 +1,11 @@
+export const contactDetails = {
+  email: "support@isnap.in",
+  phoneDisplay: "+91 90526 40916",
+  phoneHref: "tel:+919052640916",
+  whatsappHref: "https://wa.me/919052640916",
+  company: "iSnap Online Pvt Ltd",
+};
+
 export const contactInterests = [
   "Marketplace launch",
   "Catalogue & listing",
