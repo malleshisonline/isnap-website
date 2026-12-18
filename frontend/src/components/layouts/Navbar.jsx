@@ -2,8 +2,9 @@ import { Link, useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import BrandLogo from './BrandLogo';
-import SolutionsMenu from './SolutionsMenu';
-import { Button } from '@/components/ui/button';
+import NavDropdown from './NavDropdown';
+import AuditButton from './AuditButton';
+import { mainLinks, services } from '@/lib/navigation';
 
 const HEADER_OFFSET = 80;
 
@@ -17,33 +18,12 @@ const scrollToSection = (id) => {
     });
 };
 
-// Navigation from the website architecture reference ("iSnap Website Redesign").
-// "Services" is the SolutionsMenu dropdown; the rest jump to Home sections.
-const navLinks = [
-    { label: "Global markets", to: "/#global-markets", section: "global-markets" },
-    { label: "Categories", to: "/#categories", section: "categories" },
-    { label: "Account management", to: "/#account-management", section: "account-management" },
-    { label: "iBOSS", to: "/#iboss", section: "iboss" },
-    { label: "Performance", to: "/#performance", section: "performance" },
-    { label: "Contact", to: "/contact" },
-];
-
-// Google Calendar booking page; falls back to the Contact page until VITE_BOOKING_URL is set.
-const BOOKING_URL = import.meta.env.VITE_BOOKING_URL;
-
-const AuditButton = ({ className, onClick }) => (
-    <Button asChild variant="brand" size="nav" className={className}>
-        {BOOKING_URL ? (
-            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" onClick={onClick}>
-                Book a free marketplace audit
-                <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-        ) : (
-            <Link to="/contact" onClick={onClick}>
-                Book a free marketplace audit
-            </Link>
-        )}
-    </Button>
+const servicesAside = (close) => (
+    <div className="flex h-fit flex-col gap-3 rounded-xl bg-[#f1f9e3] p-5">
+        <p className="text-lg font-bold leading-tight">One team for your next chapter.</p>
+        <p className="text-sm leading-6 text-muted-foreground">Not sure where to start? Tell us about your products and goals.</p>
+        <AuditButton className="mt-1 w-fit text-white" onClick={close} />
+    </div>
 );
 
 const Navbar = () => {
@@ -74,9 +54,9 @@ const Navbar = () => {
                     <div className="flex items-center gap-8 2xl:gap-10">
                         <BrandLogo />
 
-                        <nav aria-label="Main navigation" className="hidden items-center gap-6 text-base font-medium xl:flex 2xl:gap-8">
-                            <SolutionsMenu />
-                            {navLinks.map((link) => (
+                        <nav aria-label="Main navigation" className="hidden items-center gap-5 text-[15px] font-medium xl:flex 2xl:gap-7 2xl:text-base">
+                            <NavDropdown title="Services" items={services} aside={servicesAside} panelClassName="w-[680px]" />
+                            {mainLinks.map((link) => (
                                 <Link
                                     key={link.label}
                                     to={link.to}
@@ -107,8 +87,8 @@ const Navbar = () => {
                 {mobileOpen && (
                     <nav id="mobile-navigation" aria-label="Mobile navigation" className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-background xl:hidden">
                         <div className="mx-auto flex max-w-7xl flex-col px-5 py-2 font-medium sm:px-8">
-                            <SolutionsMenu mobile onNavigate={close} />
-                            {navLinks.map((link) => (
+                            <NavDropdown title="Services" items={services} mobile onNavigate={close} />
+                            {mainLinks.map((link) => (
                                 <Link
                                     key={link.label}
                                     to={link.to}

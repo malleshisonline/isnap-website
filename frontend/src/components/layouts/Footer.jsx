@@ -3,6 +3,7 @@ import { FaFacebook, FaInstagram, FaLinkedin } from 'react-icons/fa';
 import { useTheme } from './theme-context';
 import darkLogo from '@/assets/isnap logo.png';
 import lightLogo from '@/assets/isnap-logo-light.png';
+import { companyLinks } from '@/lib/navigation';
 const linkClass = "w-fit text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-link hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary";
 
 const socialLinks = [
@@ -43,7 +44,9 @@ const Footer = () => {
                 {/* Company */}
                 <nav aria-label="Footer company" className=" min-w-0 flex-col gap-2.5 sm:gap-4 hidden sm:flex">
                     <h2 className="mb-1 font-sans text-sm font-bold text-foreground sm:mb-2">Company</h2>
-                    <Link to="/contact" className={linkClass}>Contact</Link>
+                    {companyLinks.map((link) => (
+                        <Link key={link.name} to={link.to} className={linkClass}>{link.name}</Link>
+                    ))}
                     <Link to="/" hash="iboss" className={linkClass}>iBoss</Link>
                     <Link to="/contact" className={linkClass}>Start selling</Link>
                 </nav>
