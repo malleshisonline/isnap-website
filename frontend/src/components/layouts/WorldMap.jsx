@@ -11,14 +11,6 @@ const project = (lat, lon) => ({
     y: ((MAP_LAT_TOP - lat) / MAP_STEP) * CELL,
 })
 
-// Land dots grouped by type: 1 land, 2 key market, 3 India.
-const dots = { 1: [], 2: [], 3: [] }
-LAND_ROWS.forEach((row, r) => {
-    ;[...row].forEach((cell, c) => {
-        if (cell !== '0') dots[cell].push({ x: c * CELL + CELL / 2, y: r * CELL + CELL / 2 })
-    })
-})
-
 const dotStyle = {
     1: { fill: '#d4d8cb', r: 3.3 },
     2: { fill: '#abe359', r: 3.9 },
@@ -37,6 +29,21 @@ const countries = [
 ].map((country) => ({ ...country, ...project(country.lat, country.lon) }))
 
 const home = countries.find((country) => country.home)
+
+// Small markets such as Singapore fall between 2° grid cells, so the cell under each pin is always coloured.
+const pinCells = new Map(countries.map((country) => [
+    `${Math.floor(country.y / CELL)}-${Math.floor(country.x / CELL)}`,
+    country.home ? '3' : '2',
+]))
+
+// Land dots grouped by type: 1 land, 2 key market, 3 India.
+const dots = { 1: [], 2: [], 3: [] }
+LAND_ROWS.forEach((row, r) => {
+    ;[...row].forEach((cell, c) => {
+        const type = pinCells.get(`${r}-${c}`) ?? cell
+        if (type !== '0') dots[type].push({ x: c * CELL + CELL / 2, y: r * CELL + CELL / 2 })
+    })
+})
 
 // A curved route from India to a country, bowing upwards.
 const route = ({ x, y }) => {
