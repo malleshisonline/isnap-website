@@ -31,12 +31,11 @@ const Hero = () => {
                     <h1
                         id="hero-title"
                         style={delay(0.1)}
-                        className="hero-rise mx-auto mt-5 text-[2rem] font-bold leading-[1.15] tracking-[-0.02em] sm:text-[2.6rem] lg:whitespace-nowrap lg:text-[clamp(2.5rem,4.2vw,3.375rem)]"
+                        className="hero-rise mx-auto mt-5 max-w-5xl text-balance text-[2rem] font-bold leading-[1.15] tracking-[-0.02em] sm:text-[2.6rem] lg:text-[clamp(2.5rem,4.2vw,3.375rem)]"
                     >
-                        {/* One line from lg up; the size scales with the viewport so it always fits. */}
-                        Sell in every market.{' '}
+                        Penetrate the Global Internet Market in{' '}
                         {/* Owner-approved: brand green text (#ABE359). Low contrast on white (~1.5:1). */}
-                        <span className="text-lime">Grow</span> in every country.
+                        <span className="text-lime">10+ Countries</span>, from one Digital Partner.
                     </h1>
 
                     <p
@@ -49,7 +48,7 @@ const Hero = () => {
                         analytics in one AI-powered dashboard.
                     </p>
 
-                    {/* Explore iBOSS: same button as the header CTA; jumps to the iBOSS section (Navbar scrolls to the hash). */}
+                    {/* Explore iBOSS jumps to the iBOSS section (Navbar scrolls to the hash). */}
                     <div style={delay(0.4)} className="hero-rise mt-6">
                         <Button asChild variant="brand" size="nav" className="text-white">
                             <Link to="/#iboss">

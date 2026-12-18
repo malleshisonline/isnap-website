@@ -28,6 +28,24 @@ const navLinks = [
     { label: "Contact", to: "/contact" },
 ];
 
+// Google Calendar booking page; falls back to the Contact page until VITE_BOOKING_URL is set.
+const BOOKING_URL = import.meta.env.VITE_BOOKING_URL;
+
+const AuditButton = ({ className, onClick }) => (
+    <Button asChild variant="brand" size="nav" className={className}>
+        {BOOKING_URL ? (
+            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" onClick={onClick}>
+                Book a free marketplace audit
+                <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+        ) : (
+            <Link to="/contact" onClick={onClick}>
+                Book a free marketplace audit
+            </Link>
+        )}
+    </Button>
+);
+
 const Navbar = () => {
     const location = useLocation();
     const [mobileOpen, setMobileOpen] = useState(false);
@@ -72,11 +90,7 @@ const Navbar = () => {
                     </div>
 
                     <div className="flex items-center gap-2">
-                        <Button asChild variant="brand" size="nav" className="hidden text-white sm:inline-flex">
-                            <Link to="/contact">
-                                Book a growth call
-                            </Link>
-                        </Button>
+                        <AuditButton className="hidden text-white sm:inline-flex" />
                         <button
                             type="button"
                             aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
@@ -104,11 +118,7 @@ const Navbar = () => {
                                     {link.label}
                                 </Link>
                             ))}
-                            <Button asChild variant="brand" size="nav" className="my-4 w-full text-white">
-                                <Link to="/contact" onClick={close}>
-                                    Book a growth call
-                                </Link>
-                            </Button>
+                            <AuditButton className="my-4 w-full text-white" onClick={close} />
                         </div>
                     </nav>
                 )}
