@@ -23,14 +23,9 @@ const ComingSoonPage = () => {
                 <p className="mt-4 max-w-md text-[15px] leading-7 text-muted-foreground">
                     We are building this page. Until then, our team is happy to answer your questions.
                 </p>
-                <div className="mt-8 flex flex-wrap justify-center gap-3">
-                    <Button asChild variant="brand" size="nav" className="text-white">
-                        <Link to="/contact">Contact us</Link>
-                    </Button>
-                    <Button asChild variant="outline" size="nav">
-                        <Link to="/">Back to home</Link>
-                    </Button>
-                </div>
+                <Button asChild variant="outline" size="nav" className="mt-8">
+                    <Link to="/">Back to home</Link>
+                </Button>
             </div>
         </section>
     )

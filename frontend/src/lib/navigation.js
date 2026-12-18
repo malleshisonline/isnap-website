@@ -27,5 +27,14 @@ export const mainLinks = [
 export const companyLinks = [
     { name: 'About us', to: '/about' },
     { name: 'Careers', to: '/careers' },
+    { name: 'News & updates', to: '/news' },
     { name: 'Contact', to: '/contact' },
+]
+
+export const exploreLinks = [
+    { name: 'Home', to: '/' },
+    { name: 'Marketplaces', to: '/marketplaces' },
+    { name: 'iBOSS', to: '/#iboss' },
+    { name: 'How we work', to: '/how-we-work' },
+    { name: 'Case studies', to: '/case-studies' },
 ]

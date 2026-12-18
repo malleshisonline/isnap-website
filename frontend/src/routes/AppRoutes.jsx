@@ -25,6 +25,7 @@ const AppRoutes = () => {
       <Route path="/about" element={<ComingSoonPage />} />
       <Route path="/careers" element={<ComingSoonPage />} />
       <Route path="/how-we-work" element={<ComingSoonPage />} />
+      <Route path="/news" element={<ComingSoonPage />} />
 
       <Route path='*' element={<PageNotFound/>}/>
     </Routes>

@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { FaFacebook, FaInstagram, FaLinkedin } from 'react-icons/fa';
 import { useTheme } from './theme-context';
+import { Button } from '@/components/ui/button';
 import darkLogo from '@/assets/isnap logo.png';
 import lightLogo from '@/assets/isnap-logo-light.png';
-import { companyLinks } from '@/lib/navigation';
+import { companyLinks, exploreLinks } from '@/lib/navigation';
 const linkClass = "w-fit text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-link hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary";
 
 const socialLinks = [
@@ -13,16 +14,32 @@ const socialLinks = [
 ];
 const Footer = () => {
     const { theme } = useTheme();
+    const { pathname } = useLocation();
     return (
         <footer className="border-t border-border bg-background">
+            {pathname !== '/contact' && (
+                <div className="border-b border-border">
+                    <div className="mx-auto flex max-w-7xl flex-col items-start gap-4 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-10">
+                        <div>
+                            <h2 className="text-xl font-bold tracking-tight text-[#0b0b0b] sm:text-2xl">
+                                Have a question about selling <span className="text-lime">online?</span>
+                            </h2>
+                            <p className="mt-1.5 text-sm text-muted-foreground">Tell us about your brand and the markets you want to reach.</p>
+                        </div>
+                        <Button asChild variant="brand" size="nav" className="shrink-0 text-white">
+                            <Link to="/contact">Contact us</Link>
+                        </Button>
+                    </div>
+                </div>
+            )}
             <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-8 px-5 py-10 sm:gap-x-12 sm:px-6 sm:py-14 lg:grid-cols-[minmax(0,2fr)_1fr_1fr_minmax(0,1.3fr)] lg:py-16">
 
                 {/* Brand */}
                 <div className="col-span-2 min-w-0 lg:col-span-1">
-                    <Link to="/" className="inline-block" aria-label="isnap home ">
+                    <Link to="/" className="inline-block" aria-label="iSnap home">
                         <img
                             src={theme === 'dark' ? lightLogo : darkLogo}
-                            alt="isnap logo"
+                            alt="iSnap"
                             className="h-12 w-auto object-contain md:h-16"
                         />
                     </Link>
@@ -31,24 +48,18 @@ const Footer = () => {
                     </p>
                 </div>
 
-                {/* Explore */}
                 <nav aria-label="Footer explore" className=" min-w-0 flex-col gap-2.5 sm:gap-4 hidden sm:flex">
                     <h2 className="mb-1 font-sans text-sm font-bold text-foreground sm:mb-2">Explore</h2>
-                    <Link to="/" className={linkClass}>Home</Link>
-                    <Link to="/" hash="solutions" className={linkClass}>Solutions</Link>
-                    <Link to="/marketplaces" className={linkClass}>Marketplaces</Link>
-                    <Link to="/" hash="journey" className={linkClass}>How it works</Link>
-                    <Link to="/case-studies" className={linkClass}>Case studies</Link>
+                    {exploreLinks.map((link) => (
+                        <Link key={link.name} to={link.to} className={linkClass}>{link.name}</Link>
+                    ))}
                 </nav>
 
-                {/* Company */}
                 <nav aria-label="Footer company" className=" min-w-0 flex-col gap-2.5 sm:gap-4 hidden sm:flex">
                     <h2 className="mb-1 font-sans text-sm font-bold text-foreground sm:mb-2">Company</h2>
                     {companyLinks.map((link) => (
                         <Link key={link.name} to={link.to} className={linkClass}>{link.name}</Link>
                     ))}
-                    <Link to="/" hash="iboss" className={linkClass}>iBoss</Link>
-                    <Link to="/contact" className={linkClass}>Start selling</Link>
                 </nav>
 
                 {/* Get in touch */}
@@ -58,7 +69,7 @@ const Footer = () => {
                     <div className="flex items-center justify-between gap-4 lg:flex-col lg:items-start lg:gap-4">
                         <div className=" min-w-0 flex-col gap-2.5 sm:gap-4 hidden sm:flex">
                             <a href="mailto:support@isnap.in" className={`${linkClass} break-all`}>support@isnap.in</a>
-                            <Link to="/contact" className={linkClass}>Talk to our team</Link>
+                            <a href="tel:+919052640916" className={linkClass}>+91 90526 40916</a>
                         </div>
 
                         <div className="flex shrink-0 items-center gap-3 lg:mt-2" aria-label="Social media">
