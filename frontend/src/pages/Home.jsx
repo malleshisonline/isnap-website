@@ -1,6 +1,7 @@
 import Hero from '@/components/layouts/Hero'
 import NumbersStrip from '@/components/layouts/NumbersStrip'
 import GlobalMarkets from '@/components/layouts/GlobalMarkets'
+import WorldMap from '@/components/layouts/WorldMap'
 import Services from '@/components/layouts/Services'
 import KeyAccountManagement from '@/components/layouts/KeyAccountManagement'
 import SectionDivider from '@/components/layouts/SectionDivider'
@@ -25,6 +26,8 @@ const Home = () => {
       <IBoss/>
       <SectionDivider/>
       <Performance/>
+      <SectionDivider/>
+      <WorldMap/>
 
 
     </div>
