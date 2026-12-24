@@ -12,7 +12,7 @@ const brands = [
 ]
 
 const TrustedBrands = () => (
-    <section aria-labelledby="trusted-title" className="mb-12 px-5 sm:mb-14 sm:px-8 lg:mb-16">
+    <section aria-labelledby="trusted-title" className="bg-white px-5 py-12 sm:px-8 lg:py-16">
         <h2 id="trusted-title" className="text-center text-base font-semibold text-[#0b0b0b]/70 sm:text-lg">
             Trusted by <span className="font-bold text-[#0b0b0b]">200+</span> manufacturers
         </h2>
