@@ -1,7 +1,7 @@
 const stats = [
     { value: '200+', label: 'Brands & manufacturers' },
     { value: '10+', label: 'Countries' },
-    { value: '30+', label: 'Categories supported' },
+    { value: '15+', label: 'Categories supported' },
     { value: '6', label: 'Global regions' },
     // Placeholder: replace with the owner-approved SKU count before going live.
     { value: '10,000+', label: 'SKUs managed' },

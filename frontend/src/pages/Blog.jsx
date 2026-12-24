@@ -43,7 +43,7 @@ const Card = ({ tone, cover, icon: Icon, label, tag, title, action, meta }) => (
                 </span>
                 {tag}
             </p>
-            <h2 className="mb-5 mt-4 text-[17px] font-bold leading-snug tracking-tight text-[#808080] sm:text-xl md:text-lg lg:mt-6 lg:text-2xl">{title}</h2>
+            <h2 className="mb-5 mt-4 text-[17px] font-semibold leading-snug tracking-tight text-[#949494] sm:text-xl md:text-lg lg:mt-6 lg:text-2xl">{title}</h2>
             <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 text-xs text-[#0b0b0b]/65 sm:text-[13px]">
                 <span aria-hidden="true" className="font-semibold text-[#0b0b0b]/85">{action}</span>
                 {meta && <span>{meta}</span>}

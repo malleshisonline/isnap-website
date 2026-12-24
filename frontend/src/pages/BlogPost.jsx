@@ -50,7 +50,7 @@ const Faq = ({ blocks }) => (
         {blocks.filter(({ type }) => type === 'h3').map((question) => (
             <details key={question.text} name="blog-faq" className="group">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b0b0b] [&::-webkit-details-marker]:hidden">
-                    <h3 className="text-[15px] font-semibold leading-snug text-[#0b0b0b] sm:text-base">{question.text}</h3>
+                    <h3 className="text-[15px] font-semibold leading-snug text-[#666666] sm:text-base">{question.text}</h3>
                     <ChevronDown aria-hidden="true" className="size-5 shrink-0 text-[#0b0b0b]/60 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" />
                 </summary>
                 <p className="pb-4 pr-9">{blocks[blocks.indexOf(question) + 1].text}</p>
@@ -59,7 +59,7 @@ const Faq = ({ blocks }) => (
     </div>
 )
 
-const headingStyle = 'text-lg font-bold leading-snug tracking-tight text-[#0b0b0b] sm:text-xl'
+const headingStyle = 'text-lg font-bold leading-snug tracking-tight text-[#666666] sm:text-xl'
 const contactLink = 'font-semibold text-[#0b0b0b] transition-colors hover:text-[#0b0b0b]/65'
 
 const Article = ({ post }) => {
