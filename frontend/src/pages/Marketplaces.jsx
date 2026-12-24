@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 
 import { logos } from "@/components/layouts/Marquee";
 import { MarketplaceExplorer, MarketplacesCta } from "@/components/layouts/MarketPlaces";
-import photo from "@/assets/product-categories.jpg";
+import photo from "@/assets/product-categories.webp";
 
 const ease = [0.22, 1, 0.36, 1] ;
 

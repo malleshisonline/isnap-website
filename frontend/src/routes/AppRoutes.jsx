@@ -1,22 +1,26 @@
+import { lazy, Suspense } from 'react'
 import { Route,Routes } from 'react-router-dom'
 import Home from '@/pages/Home'
-import Blog from '@/pages/Blog'
-import BlogPost from '@/pages/BlogPost'
-import Contact from '@/pages/Contact'
-import SolutionPage from '@/pages/SolutionPage'
-import MarketplacesPage from '@/pages/Marketplaces'
-import PageNotFound from '@/pages/PageNotFound'
-import ComingSoonPage from '@/pages/ComingSoonPage'
 import ChatWidget from '@/components/layouts/ChatWidget'
+import ScrollToTop from '@/components/layouts/ScrollToTop'
 import Navbar from '@/components/layouts/Navbar'
 import Footer from '@/components/layouts/Footer'
 
-
+// Home stays in the main bundle: header links scroll to its sections right after navigation.
+const Blog = lazy(() => import('@/pages/Blog'))
+const BlogPost = lazy(() => import('@/pages/BlogPost'))
+const Contact = lazy(() => import('@/pages/Contact'))
+const SolutionPage = lazy(() => import('@/pages/SolutionPage'))
+const MarketplacesPage = lazy(() => import('@/pages/Marketplaces'))
+const PageNotFound = lazy(() => import('@/pages/PageNotFound'))
+const ComingSoonPage = lazy(() => import('@/pages/ComingSoonPage'))
 
 const AppRoutes = () => {
   return (
     <>
+    <ScrollToTop/>
     <Navbar/>
+    <Suspense fallback={<div className="min-h-screen" />}>
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/solutions/:slug" element={<SolutionPage />} />
@@ -33,6 +37,7 @@ const AppRoutes = () => {
 
       <Route path='*' element={<PageNotFound/>}/>
     </Routes>
+    </Suspense>
     <ChatWidget/>
     <Footer/>
     </>
