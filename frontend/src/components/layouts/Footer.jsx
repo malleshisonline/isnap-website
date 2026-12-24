@@ -47,7 +47,7 @@ const Footer = () => {
 
     return (
         <footer className="bg-white">
-            {pathname !== '/contact' && <ContactBand />}
+            {pathname !== '/contact' && !pathname.startsWith('/blog/') && <ContactBand />}
 
             <div className="mt-12 rounded-t-[2rem] border-t border-black/10 bg-[#f4f5f2] lg:mt-16">
                 <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-9 px-5 py-10 sm:grid-cols-3 sm:gap-y-10 sm:px-8 sm:py-12 lg:grid-cols-[minmax(0,1.5fr)_1fr_1.2fr_1fr_minmax(0,1.3fr)] lg:gap-x-10 lg:py-16">

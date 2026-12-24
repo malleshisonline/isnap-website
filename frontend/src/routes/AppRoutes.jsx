@@ -1,5 +1,7 @@
 import { Route,Routes } from 'react-router-dom'
 import Home from '@/pages/Home'
+import Blog from '@/pages/Blog'
+import BlogPost from '@/pages/BlogPost'
 import Contact from '@/pages/Contact'
 import SolutionPage from '@/pages/SolutionPage'
 import MarketplacesPage from '@/pages/Marketplaces'
@@ -20,6 +22,8 @@ const AppRoutes = () => {
       <Route path="/solutions/:slug" element={<SolutionPage />} />
       <Route path="/marketplaces" element={<MarketplacesPage />} />
       <Route path="/case-studies" element={<ComingSoonPage />} />
+      <Route path="/blog" element={<Blog />} />
+      <Route path="/blog/:slug" element={<BlogPost />} />
       <Route path="/contact" element={<Contact />} />
       <Route path="/services/:slug" element={<ComingSoonPage />} />
       <Route path="/about" element={<ComingSoonPage />} />

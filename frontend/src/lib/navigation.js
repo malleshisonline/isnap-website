@@ -19,9 +19,9 @@ export const mainLinks = [
     { label: 'Global markets', to: '/#global-markets', section: 'global-markets' },
     { label: 'Categories', to: '/#categories', section: 'categories' },
     { label: 'iBOSS', to: '/#iboss', section: 'iboss' },
-    { label: 'Performance', to: '/#performance', section: 'performance' },
     { label: 'How we work', to: '/how-we-work' },
     { label: 'Case studies', to: '/case-studies' },
+    { label: 'Blogs', to: '/blog' },
 ]
 
 export const companyLinks = [
@@ -37,4 +37,5 @@ export const exploreLinks = [
     { name: 'iBOSS', to: '/#iboss' },
     { name: 'How we work', to: '/how-we-work' },
     { name: 'Case studies', to: '/case-studies' },
+    { name: 'Blogs', to: '/blog' },
 ]
