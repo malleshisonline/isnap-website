@@ -1,10 +1,7 @@
 import { useEffect } from 'react'
-import { useNavigationType } from 'react-router-dom'
 
-// Sets the tab title and meta description, and starts the page at the top (except on browser back/forward).
+// Sets the tab title and meta description.
 export const useBlogPage = (title, description) => {
-    const navigationType = useNavigationType()
-
     useEffect(() => {
         const meta = document.querySelector('meta[name="description"]')
         const previousTitle = document.title
@@ -16,8 +13,4 @@ export const useBlogPage = (title, description) => {
             if (meta) meta.content = previousDescription
         }
     }, [title, description])
-
-    useEffect(() => {
-        if (navigationType !== 'POP') window.scrollTo({ top: 0, behavior: 'instant' })
-    }, [title, navigationType])
 }

@@ -3,8 +3,8 @@ import { FaFacebook, FaInstagram, FaLinkedin, FaWhatsapp } from 'react-icons/fa'
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { useTheme } from './theme-context';
 import { Button } from '@/components/ui/button';
-import darkLogo from '@/assets/isnap logo.png';
-import lightLogo from '@/assets/isnap-logo-light.png';
+import darkLogo from '@/assets/isnap-logo.webp';
+import lightLogo from '@/assets/isnap-logo-light.webp';
 import { companyLinks, exploreLinks, services } from '@/lib/navigation';
 import { contactDetails } from '@/lib/Contact';
 
@@ -12,7 +12,7 @@ const linkClass = "w-fit text-sm text-[#0b0b0b]/65 underline-offset-4 transition
 
 const socialLinks = [
     { name: "Instagram", href: "https://www.instagram.com/isnaponline?avpt=dmdob3QyM2Zyazcw", Icon: FaInstagram },
-    { name: "LinkedIn", href: "https://www.linkedin.com/company/isnap-online-private-limited/", Icon: FaLinkedin },
+    { name: "LinkedIn", href: contactDetails.linkedinHref, Icon: FaLinkedin },
     { name: "Facebook", href: "https://www.facebook.com/share/1EP2PEMxE4/", Icon: FaFacebook },
 ];
 
@@ -53,7 +53,7 @@ const Footer = () => {
                 <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-9 px-5 py-10 sm:grid-cols-3 sm:gap-y-10 sm:px-8 sm:py-12 lg:grid-cols-[minmax(0,1.5fr)_1fr_1.2fr_1fr_minmax(0,1.3fr)] lg:gap-x-10 lg:py-16">
                     <div className="col-span-2 min-w-0 sm:col-span-3 lg:col-span-1">
                         <Link to="/" className="inline-block" aria-label="iSnap home">
-                            <img src={theme === 'dark' ? lightLogo : darkLogo} alt="iSnap" className="h-12 w-auto object-contain md:h-14" />
+                            <img src={theme === 'dark' ? lightLogo : darkLogo} alt="iSnap" width={480} height={177} loading="lazy" className="h-12 w-auto object-contain md:h-14" />
                         </Link>
                         <p className="mt-4 max-w-xs text-sm leading-6 text-[#0b0b0b]/65">
                             Global eCommerce growth platform for brands and manufacturers, from India to the world.

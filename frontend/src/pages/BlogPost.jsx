@@ -27,7 +27,7 @@ const Block = ({ block }) => {
             <ul className="mt-3 list-disc space-y-1.5 pl-5 marker:text-lime">
                 {block.items.map(({ lead, text }) => (
                     <li key={text} className="pl-1">
-                        {lead && <strong className="font-semibold">{lead} </strong>}
+                        {lead && <strong className="font-semibold text-[#0b0b0b]">{lead} </strong>}
                         {text}
                     </li>
                 ))}
@@ -36,7 +36,7 @@ const Block = ({ block }) => {
     }
     if (block.type === 'quote') {
         return (
-            <blockquote className="mt-5 text-lg font-medium italic leading-snug text-[#737373] sm:text-xl">
+            <blockquote className="mt-5 text-lg font-medium italic leading-snug text-[#0b0b0b] sm:text-xl">
                 <p className="border-l-2 border-lime pl-4">{block.text}</p>
             </blockquote>
         )
@@ -50,8 +50,8 @@ const Faq = ({ blocks }) => (
         {blocks.filter(({ type }) => type === 'h3').map((question) => (
             <details key={question.text} name="blog-faq" className="group">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b0b0b] [&::-webkit-details-marker]:hidden">
-                    <h3 className="text-[15px] font-medium leading-snug">{question.text}</h3>
-                    <ChevronDown aria-hidden="true" className="size-5 shrink-0 text-[#737373] transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" />
+                    <h3 className="text-[15px] font-semibold leading-snug text-[#666666] sm:text-base">{question.text}</h3>
+                    <ChevronDown aria-hidden="true" className="size-5 shrink-0 text-[#0b0b0b]/60 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" />
                 </summary>
                 <p className="pb-4 pr-9">{blocks[blocks.indexOf(question) + 1].text}</p>
             </details>
@@ -59,8 +59,8 @@ const Faq = ({ blocks }) => (
     </div>
 )
 
-const headingStyle = 'text-lg font-semibold leading-snug tracking-tight text-[#737373] sm:text-xl'
-const contactLink = 'font-medium underline decoration-lime decoration-2 underline-offset-4'
+const headingStyle = 'text-lg font-bold leading-snug tracking-tight text-[#666666] sm:text-xl'
+const contactLink = 'font-semibold text-[#0b0b0b] transition-colors hover:text-[#0b0b0b]/65'
 
 const Article = ({ post }) => {
     useBlogPage(post.seoTitle, post.description)

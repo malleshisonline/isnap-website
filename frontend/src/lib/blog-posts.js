@@ -1,7 +1,7 @@
-import isnapLogistics from '@/assets/blog/isnap-logistics.jpg'
+import isnapLogistics from '@/assets/blog/isnap-logistics.webp'
 import marketplaceLaunch from '@/assets/blog/marketplace-launch.jpg'
 import nationalFarmersDay from '@/assets/blog/national-farmers-day.jpg'
-import resultAsAService from '@/assets/blog/result-as-a-service.jpg'
+import resultAsAService from '@/assets/blog/result-as-a-service.webp'
 
 export const blogPosts = [
     {

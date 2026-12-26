@@ -129,8 +129,8 @@ export default function Contact() {
             {submissionStatus === "error" && (
               <p role="alert" className="mt-3 text-sm text-destructive">
                 {API_URL ? "Couldn’t send your enquiry. Please try again or email" : "Online enquiries are not available yet. Please email"}{" "}
-                <a className="underline" href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a> or call{" "}
-                <a className="underline" href={contactDetails.phoneHref}>{contactDetails.phoneDisplay}</a>.
+                <a className="font-semibold" href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a> or call{" "}
+                <a className="font-semibold" href={contactDetails.phoneHref}>{contactDetails.phoneDisplay}</a>.
               </p>
             )}
           </form>
