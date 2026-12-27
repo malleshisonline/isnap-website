@@ -1,4 +1,5 @@
 import { useState } from "react";
+import EnquirySuccess from "@/components/layouts/EnquirySuccess";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -11,10 +12,12 @@ const fieldClass = "peer rounded-xl border-black/10 bg-white px-4 text-[15px] te
 // Floating label: sits inside the empty field and moves up when the field is focused or filled (placeholder=" ").
 const floatingLabel = "pointer-events-none absolute left-4 top-2 text-xs font-medium text-muted-foreground transition-all duration-150 motion-reduce:transition-none peer-placeholder-shown:text-sm peer-focus:top-2 peer-focus:translate-y-0 peer-focus:text-xs peer-focus:text-[#0b0b0b]";
 
+const cardClass = "rounded-[2rem] border border-lime/40 border-t-4 border-t-lime bg-linear-to-b from-[#f3f9e8] to-[#fbfdf7] p-5 shadow-[0_30px_60px_-45px_rgba(60,90,20,0.5)] sm:p-8";
+
 const fields = [
   { id: "name", label: "Name", autoComplete: "name", required: true, maxLength: 120 },
   { id: "email", label: "Email", type: "email", autoComplete: "email", required: true, maxLength: 254 },
-  { id: "phone", label: "Phone", type: "tel", autoComplete: "tel", maxLength: 40 },
+  { id: "phone", label: "Phone", type: "tel", autoComplete: "tel", required: true, maxLength: 40 },
   { id: "business", label: "Brand or company", autoComplete: "organization", maxLength: 160 },
 ];
 
@@ -28,12 +31,12 @@ const channels = [
 export default function Contact() {
   const [submitting, setSubmitting] = useState(false);
   const [submissionStatus, setSubmissionStatus] = useState("");
+  const [sentName, setSentName] = useState("");
 
   async function submit(event) {
     event.preventDefault();
-    const form = event.currentTarget;
     const enquiry = Object.fromEntries(
-      [...new FormData(form).entries()].map(([key, value]) => [key, String(value).trim()]),
+      [...new FormData(event.currentTarget).entries()].map(([key, value]) => [key, String(value).trim()]),
     );
 
     setSubmissionStatus("");
@@ -54,8 +57,8 @@ export default function Contact() {
         throw new Error(`Enquiry submission failed with status ${response.status}`);
       }
 
+      setSentName(enquiry.name);
       setSubmissionStatus("success");
-      form.reset();
     } catch {
       setSubmissionStatus("error");
     } finally {
@@ -104,36 +107,37 @@ export default function Contact() {
             </ul>
           </div>
 
-          <form onSubmit={submit} aria-labelledby="form-heading" className="rounded-[2rem] border border-lime/40 border-t-4 border-t-lime bg-linear-to-b from-[#f3f9e8] to-[#fbfdf7] p-5 shadow-[0_30px_60px_-45px_rgba(60,90,20,0.5)] sm:p-8">
-            <h2 id="form-heading" className="text-xl font-bold tracking-tight text-[#0b0b0b] sm:text-2xl">Send us an enquiry</h2>
-            <div className="mt-5 grid gap-3 sm:grid-cols-2 sm:gap-4">
-              {fields.map(({ id, label, type = "text", required, ...rest }) => (
-                <div key={id} className="relative">
-                  <Input id={`contact-${id}`} name={id} type={type} required={required} placeholder=" " className={`h-14 pb-1.5 pt-6 ${fieldClass}`} {...rest} />
-                  <label htmlFor={`contact-${id}`} className={`${floatingLabel} peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2`}>
-                    {label}{required && <span aria-hidden="true"> *</span>}
-                  </label>
-                </div>
-              ))}
-            </div>
-
-            <div className="relative mt-3 sm:mt-4">
-              <Textarea id="contact-message" name="message" rows={4} maxLength={3000} placeholder=" " className={`min-h-32 resize-y pb-3 pt-7 ${fieldClass}`} />
-              <label htmlFor="contact-message" className={`${floatingLabel} peer-placeholder-shown:top-4`}>How can we help?</label>
-            </div>
-
-            <Button type="submit" variant="brand" size="nav" disabled={submitting} className="mt-5 text-white disabled:cursor-not-allowed disabled:opacity-60">
-              {submitting ? "Sending..." : "Send enquiry"}
-            </Button>
-            {submissionStatus === "success" && <p role="status" className="mt-3 text-sm font-medium text-[#0b0b0b]">Thanks. Your enquiry has been submitted.</p>}
-            {submissionStatus === "error" && (
-              <p role="alert" className="mt-3 text-sm text-destructive">
-                {API_URL ? "Couldn’t send your enquiry. Please try again or email" : "Online enquiries are not available yet. Please email"}{" "}
-                <a className="font-semibold" href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a> or call{" "}
-                <a className="font-semibold" href={contactDetails.phoneHref}>{contactDetails.phoneDisplay}</a>.
-              </p>
-            )}
-          </form>
+          {submissionStatus === "success" ? (
+            <EnquirySuccess name={sentName} onReset={() => setSubmissionStatus("")} className={`${cardClass} min-h-[24rem] lg:min-h-[29rem]`} />
+          ) : (
+            <form onSubmit={submit} aria-labelledby="form-heading" className={cardClass}>
+              <h2 id="form-heading" className="text-xl font-bold tracking-tight text-[#0b0b0b] sm:text-2xl">Send us an enquiry</h2>
+              <div className="mt-5 grid gap-3 sm:grid-cols-2 sm:gap-4">
+                {fields.map(({ id, label, type = "text", required, ...rest }) => (
+                  <div key={id} className="relative">
+                    <Input id={`contact-${id}`} name={id} type={type} required={required} placeholder=" " className={`h-14 pb-1.5 pt-6 ${fieldClass}`} {...rest} />
+                    <label htmlFor={`contact-${id}`} className={`${floatingLabel} peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2`}>
+                      {label}{required && <span aria-hidden="true"> *</span>}
+                    </label>
+                  </div>
+                ))}
+              </div>
+              <div className="relative mt-3 sm:mt-4">
+                <Textarea id="contact-message" name="message" required rows={4} maxLength={3000} placeholder=" " className={`min-h-32 resize-y pb-3 pt-7 ${fieldClass}`} />
+                <label htmlFor="contact-message" className={`${floatingLabel} peer-placeholder-shown:top-4`}>How can we help?<span aria-hidden="true"> *</span></label>
+              </div>
+              <Button type="submit" variant="brand" size="nav" disabled={submitting} className="mt-5 text-white disabled:cursor-not-allowed disabled:opacity-60">
+                {submitting ? "Sending..." : "Send enquiry"}
+              </Button>
+              {submissionStatus === "error" && (
+                <p role="alert" className="mt-3 text-sm text-destructive">
+                  {API_URL ? "Couldn’t send your enquiry. Please try again or email" : "Online enquiries are not available yet. Please email"}{" "}
+                  <a className="font-semibold" href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a> or call{" "}
+                  <a className="font-semibold" href={contactDetails.phoneHref}>{contactDetails.phoneDisplay}</a>.
+                </p>
+              )}
+            </form>
+          )}
         </div>
 
         <div id="office" className="relative mx-auto mt-14 max-w-6xl scroll-mt-24 overflow-hidden rounded-[1.5rem] border border-black/10 sm:rounded-[2rem] lg:mt-20">
