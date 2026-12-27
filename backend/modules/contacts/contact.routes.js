@@ -1,8 +1,9 @@
 import { Router } from "express";
 import rateLimit from "express-rate-limit";
 import validate from "../../middlewares/validate.js";
-import { createContact } from "./contact.controller.js";
-import { createContactSchema } from "./contact.validation.js";
+import { authenticateWMT } from "../../middlewares/wmtAuth.js";
+import { createContact, getLeadsForWmt } from "./contact.controller.js";
+import { createContactSchema, listLeadsSchema } from "./contact.validation.js";
 
 const router = Router();
 
@@ -16,5 +17,9 @@ const submitLimiter = rateLimit({
 });
 
 router.post("/", submitLimiter, validate({ body: createContactSchema }), createContact);
+
+// Express answers HEAD with the GET handler, which would mark leads as sent without delivering them
+router.head("/", (req, res) => res.sendStatus(405));
+router.get("/", authenticateWMT, validate({ query: listLeadsSchema }), getLeadsForWmt);
 
 export default router;

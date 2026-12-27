@@ -16,3 +16,7 @@ export const createContactSchema = z.object({
   referredBy: optional(160),
   message: required("Message", 3000),
 });
+
+export const listLeadsSchema = z.object({
+  limit: z.coerce.number().int().min(1).max(100).default(100),
+});
