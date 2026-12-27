@@ -37,11 +37,12 @@ const pinCells = new Map(countries.map((country) => [
 ]))
 
 // Land dots grouped by type: 1 land, 2 key market, 3 India.
-const dots = { 1: [], 2: [], 3: [] }
+// Each type is one path of zero-length round strokes, because thousands of <circle>s slow down page load.
+const dots = { 1: '', 2: '', 3: '' }
 LAND_ROWS.forEach((row, r) => {
     ;[...row].forEach((cell, c) => {
         const type = pinCells.get(`${r}-${c}`) ?? cell
-        if (type !== '0') dots[type].push({ x: c * CELL + CELL / 2, y: r * CELL + CELL / 2 })
+        if (type !== '0') dots[type] += `M${c * CELL + CELL / 2} ${r * CELL + CELL / 2}h0`
     })
 })
 
@@ -100,12 +101,8 @@ const WorldMap = () => {
 
                     <div className="relative mt-6 sm:mt-8" style={{ aspectRatio: `${VIEW_W} / ${VIEW_H}` }}>
                         <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} aria-hidden="true" className="absolute inset-0 h-full w-full">
-                            {Object.entries(dots).map(([type, list]) => (
-                                <g key={type} fill={dotStyle[type].fill}>
-                                    {list.map(({ x, y }) => (
-                                        <circle key={`${x}-${y}`} cx={x} cy={y} r={dotStyle[type].r} />
-                                    ))}
-                                </g>
+                            {Object.entries(dots).map(([type, d]) => (
+                                <path key={type} d={d} fill="none" stroke={dotStyle[type].fill} strokeWidth={dotStyle[type].r * 2} strokeLinecap="round" />
                             ))}
                             <g fill="none" strokeLinecap="round">
                                 {countries.filter((country) => !country.home).map((country) => {
