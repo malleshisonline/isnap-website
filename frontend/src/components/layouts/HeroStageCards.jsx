@@ -107,7 +107,7 @@ function JourneyNode({ x, y, number, index, delay, flowDelay, icon: Icon, badge,
             </div>
 
             {/* Bubble */}
-            <div className="hero-rise absolute left-0 top-0">
+            <div className="absolute left-0 top-0">
                 <div className="stage-node relative -ml-7 -mt-7 grid size-14 place-items-center rounded-full border-2 border-lime/70 bg-[#f1f9e3] text-[#0b0b0b]/80">
                     <span aria-hidden="true" className="stage-ping-now absolute inset-0 rounded-full bg-lime" />
                     {/* Turns green when the spark arrives and stays green for the rest of the loop. */}
@@ -129,7 +129,7 @@ function JourneyNode({ x, y, number, index, delay, flowDelay, icon: Icon, badge,
             </div>
 
             {/* Label */}
-            <p className="hero-rise absolute left-0 top-11 w-32 -translate-x-1/2 text-center min-[1069px]:w-40">
+            <p className="absolute left-0 top-11 w-32 -translate-x-1/2 text-center min-[1069px]:w-40">
                 <span aria-hidden="true" className="relative inline-block overflow-hidden rounded-full border border-lime/60 bg-[#f1f9e3] px-2.5 py-1 text-xs font-semibold text-[#0b0b0b] min-[1069px]:px-3 min-[1069px]:text-[13px]">
                     <span className={`stage-fill-${index} absolute inset-0 bg-lime/70`} />
                     <span className="relative">{short}</span>
@@ -148,7 +148,7 @@ function JourneyList({ stages, at, flowDelay }) {
             {/* Progress: the line fills green from the top as the flow moves down. */}
             <span aria-hidden="true" className="stage-progress-y absolute bottom-5 left-5 top-5 w-1 -translate-x-1/2 rounded-full bg-lime" />
             {stages.map(({ icon: Icon, badge, title, line }, index) => (
-                <li key={title} style={{ '--d': `${at(index)}s`, '--fd': `${flowDelay(index)}s` }} className="hero-rise relative flex gap-4">
+                <li key={title} style={{ '--d': `${at(index)}s`, '--fd': `${flowDelay(index)}s` }} className="relative flex gap-4">
                     <span aria-hidden="true" className="stage-node relative grid size-10 shrink-0 place-items-center rounded-full border-2 border-lime/70 bg-[#f1f9e3] text-[#0b0b0b]/80">
                         <span className={`stage-fill-${index} absolute -inset-0.5 rounded-full bg-lime`} />
                         <span className={`relative ${badge ? 'text-xs font-bold' : ''}`}>{badge ?? <Icon className="size-4" />}</span>

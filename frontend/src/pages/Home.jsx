@@ -1,3 +1,5 @@
+import { useDeferredValue } from 'react'
+import { useLocation } from 'react-router-dom'
 import Hero from '@/components/layouts/Hero'
 import NumbersStrip from '@/components/layouts/NumbersStrip'
 import TrustedBrands from '@/components/layouts/TrustedBrands'
@@ -13,12 +15,17 @@ import Performance from '@/components/layouts/Performance'
 
 
 const Home = () => {
+  const { hash } = useLocation()
+  // Paint the hero first, then the rest. A #section link needs every section straight away to scroll to it.
+  const showRest = useDeferredValue(true, Boolean(hash))
+
   return (
     <div>
 
 
       <Hero/>
       <NumbersStrip/>
+      {showRest ? <>
       <SectionDivider/>
       <GlobalMarkets/>
       <SectionDivider/>
@@ -37,6 +44,7 @@ const Home = () => {
       <WorldMap/>
       <SectionDivider/>
       <Faq/>
+      </> : <div className="min-h-screen" />}
 
 
     </div>
