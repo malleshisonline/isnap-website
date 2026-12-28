@@ -12,7 +12,7 @@ const stats = [
 const NumbersStrip = () => (
     <section
         aria-label="iSnap in numbers"
-        className="relative mt-6 mb-10 overflow-hidden border-y sm:mt-8 sm:mb-14 lg:mt-10 lg:mb-20 border-black/5 bg-[linear-gradient(90deg,#ffffff_0%,#f4f5f2_30%,#f4f5f2_70%,#ffffff_100%)] md:border-lime/40 md:bg-[linear-gradient(90deg,#ffffff_0%,#eef8dc_18%,#e4f4c6_50%,#eef8dc_82%,#ffffff_100%)] px-4 text-[#0b0b0b] sm:px-8"
+        className="relative my-10 overflow-hidden border-y sm:my-14 lg:my-16 border-black/5 bg-[linear-gradient(90deg,#ffffff_0%,#f4f5f2_30%,#f4f5f2_70%,#ffffff_100%)] md:border-lime/40 md:bg-[linear-gradient(90deg,#ffffff_0%,#eef8dc_18%,#e4f4c6_50%,#eef8dc_82%,#ffffff_100%)] px-4 text-[#0b0b0b] sm:px-8"
     >
         {/* Soft sheen across the top half for the glossy look. */}
         <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-linear-to-b from-white/70 to-transparent" />

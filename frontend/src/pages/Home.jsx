@@ -24,7 +24,7 @@ const Home = () => {
 
 
       <Hero/>
-      <NumbersStrip/>
+      <TrustedBrands/>
       {showRest ? <>
       <SectionDivider/>
       <GlobalMarkets/>
@@ -39,7 +39,7 @@ const Home = () => {
       <SectionDivider/>
       <Performance/>
       <SectionDivider/>
-      <TrustedBrands/>
+      <NumbersStrip/>
       <SectionDivider/>
       <WorldMap/>
       <SectionDivider/>
