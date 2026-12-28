@@ -17,14 +17,14 @@ export const solutions = [
     name: "Marketplace Launch",
     tagline: "Go live on India's biggest marketplaces — fast.",
     intro: "We take your brand from zero to live on Amazon, Flipkart, Meesho, JioMart and more, handling registration, compliance and the first listings for you.",
-    problem: "Seller registration, GST, brand approvals and category gating slow most brands down for weeks. We remove every blocker.",
+    problem: "Seller registration, GST, brand approvals and category gating slow most brands down for weeks. We prepare the paperwork and follow up on each application.",
     steps: [
       { title: "Discovery call", text: "We understand your products, margins and target channels." },
-      { title: "Account setup", text: "Seller accounts, GST, bank and brand registry — done for you." },
+      { title: "Account setup", text: "We help you set up seller accounts, GST and bank details, and apply for brand registry." },
       { title: "First listings", text: "Optimised titles, images and pricing for your hero products." },
       { title: "Go live", text: "Your store opens with ads and inventory ready on day one." },
     ],
-    includes: ["Seller account registration", "Brand registry & approvals", "Category ungating", "Launch pricing strategy", "Initial ad setup"],
+    includes: ["Seller account registration", "Brand registry & approval support", "Category approval support", "Launch pricing strategy", "Initial ad setup"],
     stats: [{ value: "48h", label: "to kick-off" }, { value: "8+", label: "channels" }, { value: "1", label: "team for all" }],
   },
   {

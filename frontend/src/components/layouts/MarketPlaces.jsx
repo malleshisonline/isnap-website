@@ -16,7 +16,7 @@ export function marketplaceAsPage(m) {
     problem: m.problem,
     steps: [
       { title: "Audit & plan", text: `We review your catalogue, margins and fit for ${m.name}.` },
-      { title: "Account setup", text: "Registration, compliance and approvals handled end to end." },
+      { title: "Account setup", text: "Support with registration, compliance and approval applications." },
       { title: "Catalogue live", text: "Optimised listings, images and pricing go live." },
       { title: "Grow & report", text: "Ads, stock and weekly reports to keep sales climbing." },
     ],
@@ -34,7 +34,7 @@ export const marketplaces = [
     name: "Amazon",
     tag: "India's largest marketplace",
     blurb: "Full Seller Central management — from registration to A+ content and ads that pay back.",
-    helps: ["Account setup & category approval", "FBA / FBM fulfilment planning", "A+ content & sponsored ads"],
+    helps: ["Account setup & category approval support", "FBA / FBM fulfilment planning", "A+ content & sponsored ads"],
     stat: "40Cr+",
     statLabel: "monthly shoppers reached",
     problem: "Gated categories, brand registry and ad costs make Amazon hard to crack without a playbook.",

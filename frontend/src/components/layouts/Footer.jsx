@@ -119,6 +119,9 @@ const Footer = () => {
                 </div>
 
                 <div className="border-t border-black/10">
+                    <p className="mx-auto max-w-7xl px-5 pt-5 text-xs leading-5 text-[#0b0b0b]/60 sm:pl-8 sm:pr-28 lg:pr-40">
+                        Marketplace names and logos, where displayed, are used only to indicate platform coverage and service capabilities. Their use does not imply any official partnership, endorsement or authorisation unless expressly stated.
+                    </p>
                     <div className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-5 text-xs text-[#0b0b0b]/60 sm:flex-row sm:items-center sm:justify-between sm:px-8">
                         <span>© {new Date().getFullYear()} {contactDetails.company}. All rights reserved.</span>
                         <span>Hyderabad, Telangana, India</span>

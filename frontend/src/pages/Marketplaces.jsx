@@ -94,7 +94,7 @@ export default function MarketplacesPage() {
           <div className="mx-auto max-w-7xl">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-link">Our network</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-link">Platform coverage</p>
                 <h2 id="network-title" className="mt-3 font-display text-4xl font-semibold md:text-5xl">20+ marketplaces, one dashboard</h2>
               </div>
               <div role="group" aria-label="Filter marketplaces" className="flex flex-wrap gap-2">
