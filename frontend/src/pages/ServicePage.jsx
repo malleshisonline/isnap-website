@@ -1,19 +1,18 @@
-import { useEffect, useId, useState } from 'react'
+import { useId } from 'react'
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ChevronDown, X } from 'lucide-react'
-import { FaWhatsapp } from 'react-icons/fa'
-import { Button } from '@/components/ui/button'
-import AuditButton from '@/components/layouts/AuditButton'
+import { X } from 'lucide-react'
+import { Actions, Backdrop, Faqs, Heading } from '@/components/layouts/PageParts'
 import Reveal from '@/components/layouts/Reveal'
 import SectionDivider from '@/components/layouts/SectionDivider'
 import ServiceVisual, { MarketVisual, RouteChoices } from '@/components/layouts/ServiceVisuals'
 import PageNotFound from '@/pages/PageNotFound'
-import { contactDetails } from '@/lib/Contact'
 import { services } from '@/lib/navigation'
 import { marketPages, modelComparison, oldServiceSlugs, servicePages } from '@/lib/service-pages'
 import { challengePhotos } from '@/lib/service-photos'
 import { useBlogPage } from '@/lib/use-blog-page'
+import { blockClass, cardClass } from '@/lib/page-styles'
+import { useStep } from '@/lib/use-step'
 
 /*
  * Service pages: the parts required by reference/website-content.md, section 4, each as its own section and in that
@@ -21,45 +20,7 @@ import { useBlogPage } from '@/lib/use-blog-page'
  * Styling follows the Home page: glow and grid hero, one lime word per heading, dividers between sections.
  */
 
-const blockClass = 'mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:py-16'
-const cardClass = 'rounded-[1.75rem] border border-lime/50 shadow-[inset_0_1px_0_#fff,0_0_24px_-4px_rgba(171,227,89,0.35),0_24px_48px_-24px_rgba(130,190,50,0.45)]'
-const STEP_MS = 1800
-
-const Heading = ({ text: [plain, lime], ...props }) => (
-    <h2 className="text-balance text-2xl font-bold leading-[1.15] tracking-tight text-[#0b0b0b] sm:text-3xl lg:text-4xl" {...props}>{plain} <span className="text-lime">{lime}</span></h2>
-)
-
 const Text = ({ children }) => <p className="mt-3 max-w-md text-[15px] leading-7 text-muted-foreground">{children}</p>
-
-const Actions = ({ name, ctaLabel, className = '' }) => {
-    const message = encodeURIComponent(`Hi iSnap, I would like to know more about ${name}.`)
-    return (
-        <div className={`flex flex-wrap gap-3 ${className}`}>
-            {ctaLabel ? (
-                <Button asChild variant="brand" size="nav" className="text-white"><Link to="/contact">{ctaLabel}</Link></Button>
-            ) : (
-                <AuditButton className="text-white">Book a Business Audit Call</AuditButton>
-            )}
-            <Button asChild variant="brandOutline" size="nav" className="bg-white">
-                <a href={`${contactDetails.whatsappHref}?text=${message}`} target="_blank" rel="noopener noreferrer">
-                    <FaWhatsapp aria-hidden="true" />
-                    Enquire on WhatsApp
-                    <span className="sr-only">(opens in a new tab)</span>
-                </a>
-            </Button>
-        </div>
-    )
-}
-
-// Moves a highlight through the steps.
-const useStep = (count) => {
-    const [active, setActive] = useState(0)
-    useEffect(() => {
-        const timer = setInterval(() => setActive((index) => (index + 1) % count), STEP_MS)
-        return () => clearInterval(timer)
-    }, [count])
-    return active
-}
 
 const TrackProcess = ({ steps }) => {
     const id = useId()
@@ -127,13 +88,6 @@ const CycleProcess = ({ steps }) => {
 const processes = { track: TrackProcess, line: LineProcess, cycle: CycleProcess }
 
 /* 1. Hero */
-const Backdrop = () => (
-    <>
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_62%_at_50%_26%,rgba(171,227,89,0.2),transparent_72%)]" />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 mask-[radial-gradient(ellipse_60%_55%_at_50%_30%,black,transparent)] bg-[linear-gradient(to_right,rgba(11,11,11,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(11,11,11,0.05)_1px,transparent_1px)] bg-size-[56px_56px]" />
-    </>
-)
-
 const Headline = ({ text, highlight }) => {
     const [before, after] = text.split(highlight)
     return <>{before}<span className="text-lime">{highlight}</span>{after}</>
@@ -368,26 +322,6 @@ const Benefits = ({ page }) => (
     </section>
 )
 
-/* 8. FAQs, as on Home */
-const Faqs = ({ page }) => (
-    <section aria-labelledby="service-faq" className="bg-[#fafaf9]">
-        <div className="mx-auto max-w-4xl px-5 py-12 sm:px-8 lg:py-16">
-            <Heading id="service-faq" text={['Frequently asked', 'questions']} />
-            <div className="mt-5 divide-y divide-black/10 sm:mt-7">
-                {page.faqs.map(([question, answer]) => (
-                    <details key={question} name="service-faq" className="group">
-                        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 [&::-webkit-details-marker]:hidden">
-                            <h3 className="text-base font-semibold leading-snug text-[#0b0b0b] sm:text-lg">{question}</h3>
-                            <ChevronDown aria-hidden="true" className="size-5 shrink-0 text-[#0b0b0b]/60 transition-transform duration-200 group-open:rotate-180" />
-                        </summary>
-                        <p className="pb-5 pr-9 text-[15px] leading-7 text-[#0b0b0b]/70">{answer}</p>
-                    </details>
-                ))}
-            </div>
-        </div>
-    </section>
-)
-
 /* 9 and 10. Audit call and WhatsApp */
 const CallToAction = ({ name, page }) => (
     <section aria-labelledby="cta">
@@ -434,7 +368,7 @@ const Service = ({ service, page, photo }) => {
             <Reveal effect="sides"><Deliverables page={page} /></Reveal>
             <SectionDivider />
             <Reveal><Benefits page={page} /></Reveal>
-            <Reveal><Faqs page={page} /></Reveal>
+            <Reveal><Faqs items={page.faqs} /></Reveal>
             <Reveal effect="zoom"><CallToAction name={name} page={page} /></Reveal>
             <SectionDivider />
             <Reveal><Related slugs={page.related} /></Reveal>
