@@ -8,7 +8,7 @@ import lightLogo from '@/assets/isnap-logo-light.webp';
 import { companyLinks, exploreLinks, serviceGroups } from '@/lib/navigation';
 import { contactDetails } from '@/lib/Contact';
 
-const linkClass = "text-sm leading-5 text-[#0b0b0b]/65 underline-offset-4 transition-colors hover:text-[#0b0b0b] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime";
+const linkClass = "text-sm leading-5 text-[#0b0b0b]/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime";
 const contactLinkClass = `${linkClass} inline-flex items-center gap-2.5`;
 
 const socialLinks = [
@@ -96,7 +96,7 @@ const Footer = () => {
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         aria-label={`${name} (opens in a new tab)`}
-                                        className="grid size-9 place-items-center rounded-full border border-black/10 bg-white text-[#0b0b0b]/70 transition-colors hover:border-lime hover:bg-lime/15 hover:text-[#0b0b0b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
+                                        className="grid size-9 place-items-center rounded-full border border-black/10 bg-white text-[#0b0b0b]/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
                                     >
                                         <Icon aria-hidden="true" className="size-4" />
                                     </a>

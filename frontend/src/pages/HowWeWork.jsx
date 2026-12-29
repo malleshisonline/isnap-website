@@ -165,7 +165,7 @@ const HowWeWork = () => {
                 </section>
             </Reveal>
 
-            <Reveal><Faqs items={faqs} Title={Heading} /></Reveal>
+            <Reveal><Faqs items={faqs} /></Reveal>
 
             <Reveal effect="zoom">
                 <section aria-labelledby="how-cta">

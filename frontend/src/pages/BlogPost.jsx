@@ -46,14 +46,14 @@ const Block = ({ block }) => {
 
 // Question and answer pairs, as in the Home page FAQ.
 const Faq = ({ blocks }) => (
-    <div className="mt-1 divide-y divide-black/10">
+    <div className="mt-2 divide-y divide-black/[0.07]">
         {blocks.filter(({ type }) => type === 'h3').map((question) => (
             <details key={question.text} name="blog-faq" className="group">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b0b0b] [&::-webkit-details-marker]:hidden">
-                    <h3 className="text-[15px] font-semibold leading-snug text-[#666666] sm:text-base">{question.text}</h3>
-                    <ChevronDown aria-hidden="true" className="size-5 shrink-0 text-[#0b0b0b]/60 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" />
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-3.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b0b0b] sm:py-4 [&::-webkit-details-marker]:hidden">
+                    <h3 className="text-[15px] font-medium leading-snug text-[#666666] sm:text-base">{question.text}</h3>
+                    <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-[#0b0b0b]/60 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" />
                 </summary>
-                <p className="pb-4 pr-9">{blocks[blocks.indexOf(question) + 1].text}</p>
+                <p className="pb-4 pr-8 text-sm leading-6 sm:pb-5">{blocks[blocks.indexOf(question) + 1].text}</p>
             </details>
         ))}
     </div>
