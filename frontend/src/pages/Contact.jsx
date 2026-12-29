@@ -26,7 +26,7 @@ const channels = [
   { label: "Email", value: contactDetails.email, href: `mailto:${contactDetails.email}` },
   { label: "Call", value: contactDetails.phoneDisplay, href: contactDetails.phoneHref },
   { label: "WhatsApp", value: "Chat with our team", href: contactDetails.whatsappHref, external: true },
-  { label: "Office", value: "Madhapur, Hyderabad", href: "#office" },
+  { label: "Office", value: "See address and map", href: "#office" },
 ];
 
 export default function Contact() {

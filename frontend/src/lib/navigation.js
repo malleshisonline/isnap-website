@@ -58,6 +58,7 @@ export const mainLinks = [
     { label: 'Categories', to: '/categories' },
     { label: 'iBOSS', to: '/#iboss', section: 'iboss' },
     { label: 'How we work', to: '/how-we-work' },
+    { label: 'About us', to: '/about' },
     { label: 'Blogs', to: '/blog' },
 ]
 

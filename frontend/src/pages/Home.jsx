@@ -11,6 +11,7 @@ import KeyAccountManagement from '@/components/layouts/KeyAccountManagement'
 import SectionDivider from '@/components/layouts/SectionDivider'
 import IBoss from '@/components/layouts/IBoss'
 import Performance from '@/components/layouts/Performance'
+import Reveal from '@/components/layouts/Reveal'
 
 
 const Home = () => {
@@ -26,21 +27,21 @@ const Home = () => {
       <TrustedBrands/>
       {showRest ? <>
       <SectionDivider/>
-      <GlobalMarkets/>
+      <Reveal effect="sides"><GlobalMarkets/></Reveal>
       <SectionDivider/>
-      <Services/>
+      <Reveal effect="rise"><Services/></Reveal>
       <SectionDivider/>
-      <KeyAccountManagement/>
+      <Reveal effect="nested-sides"><KeyAccountManagement/></Reveal>
       <SectionDivider/>
-      <IBoss/>
+      <Reveal effect="zoom"><IBoss/></Reveal>
       <SectionDivider/>
-      <Performance/>
+      <Reveal effect="sides"><Performance/></Reveal>
       <SectionDivider/>
-      <NumbersStrip/>
+      <Reveal effect="items"><NumbersStrip/></Reveal>
       <SectionDivider/>
-      <WorldMap/>
+      <Reveal effect="rise"><WorldMap/></Reveal>
       <SectionDivider/>
-      <Faq/>
+      <Reveal effect="rise"><Faq/></Reveal>
       </> : <div className="min-h-screen" />}
 
 
