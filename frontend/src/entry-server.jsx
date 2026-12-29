@@ -15,7 +15,7 @@ const marketplace = services.find((service) => service.markets)
 
 // Pages listed in the sitemap.
 export const routes = [
-    '/', '/about', '/how-we-work', '/categories', '/marketplaces', '/blog', '/contact',
+    '/', '/about', '/how-we-work', '/categories', '/marketplaces', '/blog', '/contact', '/privacy-policy',
     ...services.map((service) => service.to),
     ...Object.keys(marketPages).map((path) => `${marketplace.to}/${path}`),
     ...blogPosts.map((post) => `/blog/${post.slug}`),
@@ -63,6 +63,7 @@ ${services.map((service) => `- [${service.name}](${SITE_URL}${service.to}): ${se
 - [Categories](${SITE_URL}/categories)
 - [Marketplaces](${SITE_URL}/marketplaces)
 - [Contact](${SITE_URL}/contact)
+- [Privacy Policy](${SITE_URL}/privacy-policy)
 
 ## Articles
 ${blogPosts.map((post) => `- [${post.title}](${SITE_URL}/blog/${post.slug}): ${post.description}`).join('\n')}
