@@ -7,6 +7,7 @@ import Navbar from '@/components/layouts/Navbar'
 import Footer from '@/components/layouts/Footer'
 
 // Home stays in the main bundle: header links scroll to its sections right after navigation.
+const About = lazy(() => import('@/pages/About'))
 const Blog = lazy(() => import('@/pages/Blog'))
 const BlogPost = lazy(() => import('@/pages/BlogPost'))
 const Contact = lazy(() => import('@/pages/Contact'))
@@ -30,7 +31,7 @@ const AppRoutes = () => {
       <Route path="/contact" element={<Contact />} />
       <Route path="/services/:slug" element={<ComingSoonPage />} />
       <Route path="/services/:slug/:market/:model" element={<ComingSoonPage />} />
-      <Route path="/about" element={<ComingSoonPage />} />
+      <Route path="/about" element={<About />} />
       <Route path="/careers" element={<ComingSoonPage />} />
       <Route path="/how-we-work" element={<ComingSoonPage />} />
       <Route path="/news" element={<ComingSoonPage />} />
