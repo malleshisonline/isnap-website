@@ -354,7 +354,7 @@ const Related = ({ slugs }) => (
 
 const Service = ({ service, page, photo }) => {
     const name = page.name ?? service.name
-    useBlogPage(`${name} | iSnap`, `${page.headline ?? name}. ${page.intro}`.replace('..', '.'))
+    useBlogPage(`${name} | iSnap`, `${page.headline ?? name}. ${page.intro}`.replace('..', '.'), { type: 'service', name })
     return (
         <main className="bg-white">
             {page.market ? <MarketHero service={service} page={page} /> : <Hero service={service} page={page} />}

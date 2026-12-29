@@ -4,6 +4,7 @@ import PageHero from '@/components/layouts/PageHero'
 import { Button } from '@/components/ui/button'
 import { blogPosts } from '@/lib/blog-posts'
 import { contactDetails } from '@/lib/Contact'
+import { collectHead } from '@/lib/page-head'
 import { useBlogPage } from '@/lib/use-blog-page'
 import PageNotFound from '@/pages/PageNotFound'
 
@@ -45,6 +46,8 @@ const Block = ({ block }) => {
 }
 
 // Question and answer pairs, as in the Home page FAQ.
+const faqPairs = (blocks) => blocks.flatMap((block, index) => (block.type === 'h3' ? [[block.text, blocks[index + 1].text]] : []))
+
 const Faq = ({ blocks }) => (
     <div className="mt-2 divide-y divide-black/[0.07]">
         {blocks.filter(({ type }) => type === 'h3').map((question) => (
@@ -63,8 +66,9 @@ const headingStyle = 'text-lg font-bold leading-snug tracking-tight text-[#66666
 const contactLink = 'font-semibold text-[#0b0b0b] transition-colors hover:text-[#0b0b0b]/65'
 
 const Article = ({ post }) => {
-    useBlogPage(post.seoTitle, post.description)
+    useBlogPage(post.seoTitle, post.description, { type: 'article', name: post.title, image: post.image })
     const [intro, ...sections] = toSections(post.body)
+    collectHead({ faqs: faqPairs(sections.find(({ heading }) => heading === FAQ_HEADING)?.blocks ?? []) })
 
     return (
         <main className="bg-white">

@@ -2,10 +2,10 @@ import { Link } from 'react-router-dom'
 import { useBlogPage } from '@/lib/use-blog-page'
 
 const PageNotFound = () => {
-  useBlogPage('Page not found | iSnap', 'This page does not exist or has been moved.')
+  useBlogPage('Page not found | iSnap', 'This page does not exist or has been moved.', { noindex: true })
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <main className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
@@ -21,7 +21,7 @@ const PageNotFound = () => {
           </Link>
         </div>
       </div>
-    </div>
+    </main>
   )
 }
 

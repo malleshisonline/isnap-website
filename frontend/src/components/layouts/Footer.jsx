@@ -112,7 +112,7 @@ const Footer = () => {
                     <p className="mx-auto max-w-7xl px-5 pt-5 text-xs leading-5 text-[#0b0b0b]/60 sm:pl-8 sm:pr-28 lg:pr-40">
                         Marketplace names and logos, where displayed, are used only to indicate platform coverage and service capabilities. Their use does not imply any official partnership, endorsement or authorisation unless expressly stated.
                     </p>
-                    <p className="mx-auto max-w-7xl px-5 py-5 text-xs text-[#0b0b0b]/60 sm:px-8">
+                    <p suppressHydrationWarning className="mx-auto max-w-7xl px-5 py-5 text-xs text-[#0b0b0b]/60 sm:px-8">
                         © {new Date().getFullYear()} {contactDetails.company}. All rights reserved.
                     </p>
                 </div>

@@ -16,10 +16,10 @@ const titles = Object.fromEntries([
 const ComingSoonPage = () => {
     const { pathname } = useLocation()
     const title = titles[pathname] ?? 'This page'
-    useBlogPage(`${title} | iSnap`, `${title}: this iSnap page is coming soon. Contact our team with any questions.`)
+    useBlogPage(`${title} | iSnap`, `${title}: this iSnap page is coming soon. Contact our team with any questions.`, { noindex: true })
 
     return (
-        <section className="bg-white px-5 py-24 sm:px-8 lg:py-32">
+        <main className="bg-white px-5 py-24 sm:px-8 lg:py-32">
             <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
                 <ComingSoon />
                 <h1 className="mt-6 text-4xl font-bold leading-[1.1] tracking-tight text-[#0b0b0b] sm:text-5xl">{title}</h1>
@@ -30,7 +30,7 @@ const ComingSoonPage = () => {
                     <Link to="/">Back to home</Link>
                 </Button>
             </div>
-        </section>
+        </main>
     )
 }
 
