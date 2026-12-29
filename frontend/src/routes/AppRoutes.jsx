@@ -10,6 +10,7 @@ import Footer from '@/components/layouts/Footer'
 const About = lazy(() => import('@/pages/About'))
 const Blog = lazy(() => import('@/pages/Blog'))
 const BlogPost = lazy(() => import('@/pages/BlogPost'))
+const Categories = lazy(() => import('@/pages/Categories'))
 const Contact = lazy(() => import('@/pages/Contact'))
 const HowWeWork = lazy(() => import('@/pages/HowWeWork'))
 const MarketplacesPage = lazy(() => import('@/pages/Marketplaces'))
@@ -26,7 +27,7 @@ const AppRoutes = () => {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/marketplaces" element={<MarketplacesPage />} />
-      <Route path="/categories" element={<ComingSoonPage />} />
+      <Route path="/categories" element={<Categories />} />
       <Route path="/case-studies" element={<ComingSoonPage />} />
       <Route path="/blog" element={<Blog />} />
       <Route path="/blog/:slug" element={<BlogPost />} />
