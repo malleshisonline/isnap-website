@@ -1,21 +1,18 @@
-import { Link, useLocation, useParams } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import ComingSoon from '@/components/layouts/ComingSoon'
-import { companyLinks, mainLinks, services } from '@/lib/navigation'
+import { companyLinks, mainLinks } from '@/lib/navigation'
 import { useBlogPage } from '@/lib/use-blog-page'
 
 // Placeholder for pages in the navigation that are not built yet.
 const titles = Object.fromEntries([
-    ...services.map((service) => [service.to, service.name]),
-    ...services.flatMap(({ markets = [] }) => markets.flatMap((market) => market.links.map((link) => [link.to, link.title]))),
     ...companyLinks.map((link) => [link.to, link.name]),
     ...mainLinks.map((link) => [link.to, link.label]),
 ])
 
 const ComingSoonPage = () => {
     const { pathname } = useLocation()
-    const { slug } = useParams()
-    const title = titles[pathname] ?? (slug ? slug.charAt(0).toUpperCase() + slug.slice(1).replace(/-/g, ' ') : 'This page')
+    const title = titles[pathname] ?? 'This page'
     useBlogPage(`${title} | iSnap`, `${title}: this iSnap page is coming soon. Contact our team with any questions.`)
 
     return (
