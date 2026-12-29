@@ -37,7 +37,7 @@ export const logos = [
     { name: "Ajio", asset: ajio },
     { name: "Allegro", asset: allegro },
     { name: "Bol", asset: bol },
-    { name: "Ebay", asset: ebay },
+    { name: "eBay", asset: ebay },
     { name: "Etsy", asset: etsy },
     { name: "FirstCry", asset: firstcry },
     { name: "Instamart", asset: instamart },

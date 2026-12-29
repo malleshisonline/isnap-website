@@ -45,11 +45,11 @@ const markets = [
     },
     {
         short: 'North America', region: 'North America', icon: Globe2,
-        platforms: [mp('Amazon US & Canada', 'Amazon', 'US & Canada'), mp('Walmart', 'Walmart'), mp('eBay', 'Ebay'), mp('Etsy', 'Etsy')],
+        platforms: [mp('Amazon US & Canada', 'Amazon', 'US & Canada'), mp('Walmart', 'Walmart'), mp('eBay', 'eBay'), mp('Etsy', 'Etsy')],
     },
     {
         short: 'Europe & UK', region: 'Europe & UK', icon: Globe2,
-        platforms: [mp('Amazon UK & EU', 'Amazon', 'UK & EU'), mp('eBay', 'Ebay'), mp('Zalando', 'Zalando'), mp('Etsy', 'Etsy'), mp('Otto', 'Otto'), mp('Bol', 'Bol'), mp('Cdiscount', 'CDiscount'), mp('Allegro', 'Allegro')],
+        platforms: [mp('Amazon UK & EU', 'Amazon', 'UK & EU'), mp('eBay', 'eBay'), mp('Zalando', 'Zalando'), mp('Etsy', 'Etsy'), mp('Otto', 'Otto'), mp('Bol', 'Bol'), mp('Cdiscount', 'CDiscount'), mp('Allegro', 'Allegro')],
     },
     {
         short: 'Middle East', region: 'Middle East', icon: Globe2,

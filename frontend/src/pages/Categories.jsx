@@ -68,7 +68,7 @@ const Categories = () => {
                         <div>
                             <p className="text-xs font-bold uppercase leading-5 tracking-[0.2em] text-link">Categories</p>
                             <h1 id="categories-title" className="mt-3 text-balance text-3xl font-bold leading-[1.12] tracking-tight text-[#0b0b0b] sm:text-4xl lg:text-5xl">Every category, <span className="text-lime">every country</span></h1>
-                            <p className="mt-4 max-w-xl text-[15px] leading-7 text-muted-foreground">We sell across all major eCommerce categories on marketplaces worldwide, managing each platform’s category approvals for you.</p>
+                            <p className="mt-4 max-w-xl text-[15px] leading-7 text-muted-foreground">We sell across all major eCommerce categories on marketplaces worldwide, and help you with each platform’s category approvals.</p>
                         </div>
                         <Actions name="selling my product category" className="shrink-0" />
                     </div>

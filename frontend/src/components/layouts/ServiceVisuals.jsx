@@ -107,7 +107,7 @@ export const MarketVisual = ({ market, model }) => {
 }
 
 /* Main marketplace page: the four routes, each a link to its own page. */
-const routeLogos = { National: ['Amazon', 'Flipkart', 'Meesho', 'Blinkit', 'Zepto', 'Instamart'], International: ['Amazon', 'Walmart', 'Ebay', 'Allegro', 'Etsy', 'Bol'] }
+const routeLogos = { National: ['Amazon', 'Flipkart', 'Meesho', 'Blinkit', 'Zepto', 'Instamart'], International: ['Amazon', 'Walmart', 'eBay', 'Allegro', 'Etsy', 'Bol'] }
 export const RouteChoices = ({ markets }) => (
     <nav aria-label="Marketplace options" className="grid gap-5 lg:grid-cols-2 lg:gap-7">
         {markets.map(({ name, links }) => (
@@ -276,9 +276,9 @@ const Logistics = () => (
     </Frame>
 )
 
-const systems = [['Payments', 'left-[4%] top-[8%]', 18, 16], ['Shipping', 'right-[4%] top-[8%]', 82, 16], ['POS', 'bottom-[8%] left-[4%]', 18, 84], ['Analytics', 'bottom-[8%] right-[4%]', 82, 84]]
+const systems = [['Payments', 'left-[4%] top-[8%]', 18, 16], ['Shipping', 'right-[4%] top-[8%]', 82, 16], ['Analytics', 'bottom-[8%] left-[34%]', 50, 84]]
 const Integrations = () => (
-    <Frame label="An online store connected to payments, shipping, POS and analytics" className="h-80 sm:h-96">
+    <Frame label="An online store connected to payments, shipping and analytics" className="h-80 sm:h-96">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full" fill="none">
             {systems.map(([name, , x, y], index) => (
                 <g key={name}>

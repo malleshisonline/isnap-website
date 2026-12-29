@@ -196,20 +196,20 @@ export const servicePages = {
     },
 
     // The reference has no section for this service; only its name was agreed. The scope below uses integrations
-    // already mentioned elsewhere in the approved content (payments, shipping, analytics, POS).
+    // already mentioned elsewhere in the approved content (payments, shipping, analytics).
     'ecommerce-technology-integrations': {
         layout: { hero: 'split', challenges: 'tiles', does: 'tiles', process: 'line' },
         highlight: 'Systems',
         headline: 'Connect the Systems Behind Your Online Business.',
-        intro: 'Payments, shipping, analytics and POS, connected to your online sales.',
-        audience: ['Brands using separate tools', 'Stores with an existing POS', 'Teams entering the same data twice'],
+        intro: 'Payments, shipping and analytics, connected to your online sales.',
+        audience: ['Brands using separate tools', 'D2C stores adding payments or shipping', 'Teams entering the same data twice'],
         challenges: ['Stock and sales out of sync', 'Repeated manual data entry', 'Tools that do not work together', 'No clear view of store data'],
-        does: ['Current system review', 'Payment gateway integration', 'Shipping integration', 'Analytics integration', 'POS integration support', 'Testing and team handover'],
+        does: ['Current system review', 'Payment gateway integration', 'Shipping integration', 'Analytics integration', 'Go-live checks', 'Testing and team handover'],
         steps: ['Review', 'Plan', 'Connect', 'Test', 'Go-live', 'Support'],
         deliverables: [['Integration plan', 'Systems and data to connect'], ['Tested integrations', 'Checked before go-live'], ['Handover notes', 'For your team']],
-        benefits: ['Less manual work', 'Inventory and sales in step', 'One team for setup and testing'],
+        benefits: ['Less manual work', 'Fewer disconnected tools', 'One team for setup and testing'],
         faqs: [
-            ['Can you integrate our existing POS?', 'We support many popular POS systems. For a custom POS, our tech team first checks what is possible.'],
+            ['Which integrations do you set up?', 'Payment gateways, shipping and analytics for your online store. We confirm what you need in the first review.'],
             ['Do we need to replace our current tools?', 'Not always. We review what you use and connect it where the tool allows it.'],
             ['Is this the same as iBOSS?', 'No. This service connects the tools you use today. iBOSS is our own platform, now in development.'],
             ['Who provides the third-party accounts?', 'The accounts stay in your name. Each provider’s fees and approval rules apply.'],

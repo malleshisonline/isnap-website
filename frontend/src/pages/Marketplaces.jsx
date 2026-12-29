@@ -15,7 +15,7 @@ const regionOf = {
   FirstCry: "India", Meesho: "India", JioMart: "India",
   Blinkit: "Quick commerce", Zepto: "Quick commerce", Instamart: "Quick commerce",
   Walmart: "Global", Etsy: "Global", CDiscount: "Global", Otto: "Global", Zalando: "Global",
-  Allegro: "Global", Bol: "Global", Ebay: "Global",
+  Allegro: "Global", Bol: "Global", eBay: "Global",
 };
 const filters = ["All", "India", "Quick commerce", "Global"];
 const stats = [

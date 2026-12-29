@@ -6,6 +6,9 @@ import { useBlogPage } from '@/lib/use-blog-page'
 
 // Placeholder for pages in the navigation that are not built yet.
 const titles = Object.fromEntries([
+    // Not linked until they are ready.
+    ['/careers', 'Careers'],
+    ['/news', 'News & updates'],
     ...companyLinks.map((link) => [link.to, link.name]),
     ...mainLinks.map((link) => [link.to, link.label]),
 ])
