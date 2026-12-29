@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 
 import { logos } from "@/components/layouts/Marquee";
 import { MarketplaceExplorer, MarketplacesCta } from "@/components/layouts/MarketPlaces";
+import { useBlogPage } from "@/lib/use-blog-page";
 import photo from "@/assets/product-categories.webp";
 
 const ease = [0.22, 1, 0.36, 1] ;
@@ -19,7 +20,7 @@ const regionOf = {
 const filters = ["All", "India", "Quick commerce", "Global"];
 const stats = [
   { value: "20+", label: "marketplaces" },
-  { value: "18+", label: "countries" },
+  { value: "15+", label: "specialised categories" },
   { value: "1", label: "account manager" },
 ];
 
@@ -58,6 +59,10 @@ function HeroPhoto() {
 }
 
 export default function MarketplacesPage() {
+  useBlogPage(
+    "Marketplaces | iSnap",
+    "See the Indian, quick commerce and global marketplaces where iSnap helps brands and manufacturers launch and grow.",
+  );
   const [filter, setFilter] = useState("All");
   const shown = logos.filter((l) => filter === "All" || regionOf[l.name] === filter);
   return (
@@ -75,7 +80,7 @@ export default function MarketplacesPage() {
                 Every shelf. <span className="text-link">Every screen.</span>
               </motion.h1>
               <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }} className="mt-6 max-w-md text-lg text-muted-foreground">
-                One team to launch and grow your brand on 20+ marketplaces in India and abroad.
+                One team to launch and grow your brand in India and abroad.
               </motion.p>
               <div className="mt-10 grid max-w-md grid-cols-3 gap-3">
                 {stats.map((s, i) => (
@@ -95,7 +100,7 @@ export default function MarketplacesPage() {
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.3em] text-link">Platform coverage</p>
-                <h2 id="network-title" className="mt-3 font-display text-4xl font-semibold md:text-5xl">20+ marketplaces, one dashboard</h2>
+                <h2 id="network-title" className="mt-3 font-display text-4xl font-semibold md:text-5xl">Find the right channels for your brand</h2>
               </div>
               <div role="group" aria-label="Filter marketplaces" className="flex flex-wrap gap-2">
                 {filters.map((f) => (

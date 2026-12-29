@@ -122,7 +122,7 @@ const GlobalMarkets = () => {
                         One platform. Every <span className="text-lime">marketplace</span> that matters.
                     </h2>
                     <p className="mt-4 max-w-lg text-[15px] leading-7 text-muted-foreground">
-                        We take your brand to the marketplaces your customers use, in India and across every major region of the world.
+                        Choose a market to see the platforms we can launch and manage for you.
                     </p>
 
                     {/* Market picker for phones and tablets (the orbit takes over on desktop). */}

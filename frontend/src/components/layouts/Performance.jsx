@@ -6,9 +6,9 @@ import {
  * Performance (website architecture reference, page 3).
  * One unit, side by side:
  *   Left:  heading in the site style (eyebrow + h2 with a lime word), the
- *          reference line, and how it is reported (in iBOSS, by category, by
- *          country: from that line).
- *   Right: the "monthly growth review" panel listing the eight reference
+ *          reference line, and how it is reported (weekly, monthly, by
+ *          category, by country).
+ *   Right: the "performance report" panel listing the eight reference
  *          metrics as minimal cards (icon, area, metric name).
  * Light theme, no entrance animations.
  */
@@ -34,11 +34,11 @@ const Performance = () => (
                     Growth you can <span className="text-lime">measure</span>, in every market
                 </h2>
                 <p className="mt-4 max-w-md text-[15px] leading-7 text-muted-foreground">
-                    Every account runs on clear targets. Your key account manager reports these metrics every month in
-                    iBOSS, by category and by country, with the actions that move them.
+                    Every account runs on clear targets. Your key account manager emails you these metrics
+                    with the actions that move them.
                 </p>
                 <ul className="mt-6 flex flex-wrap gap-2">
-                    {['Every month', 'In iBOSS', 'By category', 'By country'].map((tag) => (
+                    {['Weekly', 'Monthly', 'By category', 'By country'].map((tag) => (
                         <li key={tag} className="rounded-full border border-lime/60 bg-[color-mix(in_oklab,var(--lime)_12%,white)] px-3 py-1 text-xs font-semibold text-[#0b0b0b]">
                             {tag}
                         </li>
@@ -46,12 +46,12 @@ const Performance = () => (
                 </ul>
             </div>
 
-            {/* Right: the metrics, as one monthly review */}
+            {/* Right: the metrics in the report */}
             <div className="rounded-[1.75rem] border border-black/5 bg-[#f7f9f2] p-3 sm:p-4">
                 <div className="flex items-center justify-between gap-3 px-2 pb-4 pt-1 sm:px-3">
                     <p className="flex items-center gap-2 text-sm font-bold text-[#0b0b0b]">
                         <span className="size-2 rounded-full bg-lime ring-4 ring-lime/25" />
-                        Your monthly growth review
+                        Your performance report
                     </p>
                     <span className="text-xs font-semibold text-stone-500">{metrics.length} metrics</span>
                 </div>

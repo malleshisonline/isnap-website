@@ -41,13 +41,17 @@ const ContactBand = () => (
     </div>
 );
 
+// These pages already end with their own contact call to action.
+const hasOwnCta = (pathname) =>
+    ['/contact', '/marketplaces'].includes(pathname) || pathname.startsWith('/blog/');
+
 const Footer = () => {
     const { theme } = useTheme();
     const { pathname } = useLocation();
 
     return (
         <footer className="bg-white">
-            {pathname !== '/contact' && !pathname.startsWith('/blog/') && <ContactBand />}
+            {!hasOwnCta(pathname) && <ContactBand />}
 
             <div className="mt-12 rounded-t-[2rem] border-t border-black/10 bg-[#f4f5f2] lg:mt-16">
                 <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-9 px-5 py-10 sm:grid-cols-3 sm:gap-y-10 sm:px-8 sm:py-12 lg:grid-cols-[minmax(0,1.5fr)_1fr_1.2fr_1fr_minmax(0,1.3fr)] lg:gap-x-10 lg:py-16">
@@ -122,10 +126,9 @@ const Footer = () => {
                     <p className="mx-auto max-w-7xl px-5 pt-5 text-xs leading-5 text-[#0b0b0b]/60 sm:pl-8 sm:pr-28 lg:pr-40">
                         Marketplace names and logos, where displayed, are used only to indicate platform coverage and service capabilities. Their use does not imply any official partnership, endorsement or authorisation unless expressly stated.
                     </p>
-                    <div className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-5 text-xs text-[#0b0b0b]/60 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-                        <span>© {new Date().getFullYear()} {contactDetails.company}. All rights reserved.</span>
-                        <span>Hyderabad, Telangana, India</span>
-                    </div>
+                    <p className="mx-auto max-w-7xl px-5 py-5 text-xs text-[#0b0b0b]/60 sm:px-8">
+                        © {new Date().getFullYear()} {contactDetails.company}. All rights reserved.
+                    </p>
                 </div>
             </div>
         </footer>

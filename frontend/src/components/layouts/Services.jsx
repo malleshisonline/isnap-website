@@ -1,26 +1,25 @@
 import {
     Building2, Camera, Globe2, Headphones, Megaphone, MonitorSmartphone,
-    Search, Store, Truck, UserRoundCheck, WandSparkles, Zap,
+    Store, Truck, UserRoundCheck, WandSparkles, Zap,
 } from 'lucide-react'
 
 /*
  * Services (website architecture reference, page 2).
- * Heading styled exactly like Global markets. Twelve green cards, each with an
- * icon, the service name and the reference's description (wording unchanged).
+ * Heading styled exactly like Global markets. Eleven green cards (the approved
+ * service count, also shown in NumbersStrip), each with an icon, name and description.
  * Light theme, brand lime token, no entrance animations.
  */
 
 const services = [
-    { title: 'AI-powered onboarding', icon: WandSparkles, text: 'One setup to launch on every marketplace, with automated catalog creation, image optimisation and data mapping.' },
+    { title: 'AI-powered onboarding', icon: WandSparkles, text: 'Share your product data once. AI-assisted setup prepares your listings and images for launch.' },
     { title: 'Marketplace management', icon: Store, text: 'Uploads, catalog updates, pricing, inventory sync, returns, reconciliation and sales analytics, handled daily.' },
     { title: 'Quick commerce', icon: Zap, text: 'Get listed and stocked on Blinkit, Zepto and Swiggy Instamart for 10-minute delivery demand.' },
-    { title: 'Global eCommerce selling', icon: Globe2, text: 'Launch on global marketplaces across North America, Europe, the Middle East, Asia-Pacific and Latin America, with compliant listings, pricing and logistics.' },
+    { title: 'Global eCommerce selling', icon: Globe2, text: 'Compliant listings, pricing and logistics for selling on marketplaces outside India.' },
     { title: 'Brand store & D2C', icon: MonitorSmartphone, text: 'Fast, mobile-first Shopify stores built for conversions, payments and COD.' },
-    { title: 'SEO & GEO optimisation', icon: Search, text: 'Be found on Google and in AI answers from ChatGPT, Gemini and Perplexity.' },
-    { title: 'Digital growth & PPC', icon: Megaphone, text: 'Google, Meta, YouTube and marketplace ads with targeting, remarketing and full-funnel reporting.' },
+    { title: 'Digital growth, SEO & GEO', icon: Megaphone, text: 'Google, Meta, YouTube and marketplace ads (PPC), plus SEO & GEO to be found on Google and in AI answers.' },
     { title: 'Photography & content', icon: Camera, text: 'Studio and lifestyle shoots, A+ content, reels and banners that lift click-through and conversion.' },
     { title: 'Logistics & fulfilment', icon: Truck, text: 'Pan-India pickup, last-mile delivery and cross-border shipping coordinated with leading logistics partners.' },
-    { title: 'CRM & customer support', icon: Headphones, text: 'Order tracking, returns, buyer queries and analytics, in one dashboard.' },
+    { title: 'CRM & customer support', icon: Headphones, text: 'Order tracking, returns and buyer queries, handled for you.' },
     { title: 'Key account management', icon: UserRoundCheck, text: 'One dedicated expert across every vertical, every category and every country you sell in.' },
     { title: 'B2B & export growth', icon: Building2, text: 'B2B marketplaces, wholesale platforms and export lead generation for manufacturers worldwide.' },
 ]
@@ -34,7 +33,7 @@ const Services = () => (
                 Everything your brand needs to <span className="text-lime">grow</span> online
             </h2>
             <p className="mt-4 max-w-lg text-[15px] leading-7 text-muted-foreground">
-                One partner, end to end: from your first listing to predictable monthly sales across every channel.
+                One partner, end to end: from your first listing to ongoing growth across every channel.
             </p>
 
             {/* Green cards */}

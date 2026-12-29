@@ -208,7 +208,47 @@
 
 .hero-bar { transform-origin: bottom; animation: hero-bar 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both; }
 .hero-glow { animation: hero-glow 6s ease-in-out infinite; }
+/* Page load: the top of the hero is revealed from left to right. Owner-approved with reduced motion.
+   Negative insets keep shadows and descenders from being clipped. */
+@keyframes hero-reveal { from { clip-path: inset(-3rem 100% -3rem -3rem); } to { clip-path: inset(-3rem); } }
+.hero-reveal { animation: hero-reveal 0.9s cubic-bezier(0.65, 0, 0.35, 1) var(--d, 0s) backwards; }
+/* Hero technology boxes: the whole box leaves to the left, then the next one arrives from the right. */
+@keyframes hero-slide-out { to { transform: translateX(-108%); visibility: hidden; } }
+@keyframes hero-slide-in { from { transform: translateX(108%); } to { transform: none; } }
+.hero-slide-out { animation: hero-slide-out 0.35s cubic-bezier(0.55, 0, 0.8, 0.4) both; }
+.hero-slide-in { animation: hero-slide-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
 
+/* First technology box: scrolls through its three screens (1.25rem = the gap between them). Owner-approved with reduced motion. */
+@keyframes hero-scroll {
+  0%, 28% { transform: none; }
+  33%, 61% { transform: translateY(calc(-100% - 1.25rem)); }
+  66%, 95% { transform: translateY(calc(-200% - 2.5rem)); }
+  100% { transform: none; }
+}
+.hero-scroll-track { animation: hero-scroll 9s cubic-bezier(0.65, 0, 0.35, 1) 1.2s infinite; }
+.hero-scroll:hover .hero-scroll-track { animation-play-state: paused; }
+/* Backgrounds of the three screens: a curved layer one shade lighter, soft rings around the product card, a green fade. */
+.hero-screen-before { background: linear-gradient(to bottom, #eceeea, #dfe2dc); }
+.hero-screen-before::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 46% -12% 0;
+  background: rgba(255, 255, 255, 0.42);
+  border-radius: 50% 50% 0 0 / 24% 24% 0 0;
+}
+.hero-screen-engine {
+  background:
+    radial-gradient(circle at 26% 62%, rgba(255, 255, 255, 0.55) 0 9rem, transparent 9.05rem),
+    radial-gradient(circle at 26% 62%, rgba(255, 255, 255, 0.4) 0 15rem, transparent 15.05rem),
+    linear-gradient(120deg, #eefadb, #cdf096);
+}
+.hero-screen-after { background: linear-gradient(to bottom, #ffffff, #eaf8d0); }
+/* Glossy card on the screens. */
+.hero-glass {
+  background: linear-gradient(to bottom, #ffffff, rgba(255, 255, 255, 0.78));
+  box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(11, 11, 11, 0.06), 0 12px 22px -12px rgba(40, 60, 10, 0.35);
+}
 
 /* Stage card visuals: chart line draws in, route dashes flow, live dot pings. */
 @keyframes hero-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
@@ -225,18 +265,13 @@
  * Stage flow (HeroStageCards journey). One loop of --flow-cycle, starting at
  * --flow-start: the line fills over the first 85%, and the stages turn green
  * one by one as it arrives (at 1 / 21.25 / 42.5 / 63.75 / 85% of the loop). Everything stays green until 95%, then resets. Each stage also
- * sets --fd, which opens its short highlight window (halo, pop, visual card)
+ * sets --fd, which opens its short highlight window (halo, pop, card lift)
  * just before the spark arrives. Keep in sync with TRAVEL / arrival() in JSX.
  */
 @keyframes stage-glow {
   0% { opacity: 0; }
   3%, 14% { opacity: 1; }
   17%, 100% { opacity: 0; }
-}
-@keyframes stage-twinkle {
-  0% { opacity: 0; transform: scale(0) rotate(0deg); }
-  5% { opacity: 1; transform: scale(1) rotate(45deg); }
-  11%, 100% { opacity: 0; transform: scale(0) rotate(90deg); }
 }
 @keyframes stage-ping {
   0% { opacity: 0.75; transform: scale(1); }
@@ -248,9 +283,9 @@
   17%, 100% { transform: scale(1); }
 }
 @keyframes stage-popcard {
-  0% { opacity: 0; transform: translateY(10px) scale(0.94); }
-  3%, 14% { opacity: 1; transform: none; }
-  17%, 100% { opacity: 0; transform: translateY(10px) scale(0.94); }
+  0% { transform: none; }
+  3%, 14% { transform: translateY(-6px); }
+  17%, 100% { transform: none; }
 }
 @keyframes stage-progress {
   0% { stroke-dashoffset: 1; opacity: 1; }
@@ -271,10 +306,9 @@
 
 .stage-glow { opacity: 0; animation: stage-glow var(--flow-cycle, 9s) ease-in-out var(--fd, 0s) infinite both; }
 .stage-node { animation: stage-node var(--flow-cycle, 9s) cubic-bezier(0.22, 1, 0.36, 1) var(--fd, 0s) infinite both; }
-.stage-popcard { opacity: 0; animation: stage-popcard var(--flow-cycle, 9s) cubic-bezier(0.22, 1, 0.36, 1) var(--fd, 0s) infinite both; }
-/* Ping and sparkles fire on arrival, a little after the window opens. */
+.stage-popcard { animation: stage-popcard var(--flow-cycle, 9s) cubic-bezier(0.22, 1, 0.36, 1) var(--fd, 0s) infinite both; }
+/* The ping fires on arrival, a little after the window opens. */
 .stage-ping-now { opacity: 0; animation: stage-ping var(--flow-cycle, 9s) ease-out calc(var(--fd, 0s) + var(--flow-cycle, 9s) * 0.03) infinite both; }
-.stage-twinkle { opacity: 0; transform-origin: center; animation: stage-twinkle var(--flow-cycle, 9s) ease-out calc(var(--fd, 0s) + var(--flow-cycle, 9s) * 0.03 + var(--tw, 0s)) infinite both; }
 .stage-progress { stroke-dasharray: 1; stroke-dashoffset: 1; animation: stage-progress var(--flow-cycle, 9s) linear var(--flow-start, 0s) infinite both; }
 .stage-progress-y { transform-origin: top; transform: scaleY(0); animation: stage-progress-y var(--flow-cycle, 9s) linear var(--flow-start, 0s) infinite both; }
 .stage-fill-0, .stage-fill-1, .stage-fill-2, .stage-fill-3, .stage-fill-4 { opacity: 0; }
@@ -284,13 +318,10 @@
 .stage-fill-3 { animation: stage-fill-3 var(--flow-cycle, 9s) linear var(--flow-start, 0s) infinite both; }
 .stage-fill-4 { animation: stage-fill-4 var(--flow-cycle, 9s) linear var(--flow-start, 0s) infinite both; }
 /*
- * Journey line: draws in once from node 1 to node 5, then the dashes flow
- * along it (one dash period of the 6/8 pattern per loop, so no jump).
+ * Journey line: the dashes flow along it (one dash period of the 6/8 pattern per loop, so no jump).
  * Owner-approved to keep running with reduced motion.
  */
-@keyframes journey-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes journey-dash { to { stroke-dashoffset: -14; } }
-.journey-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: journey-draw 2.8s cubic-bezier(0.65, 0, 0.35, 1) var(--d, 0s) both; }
 .journey-dash { animation: journey-dash 1.6s linear infinite; }
 /* Global markets: countdown bar to the next auto-rotated market (duration set inline). */
 @keyframes gm-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -308,11 +339,10 @@
   .hero-glow, .hero-flow, .hero-ping { animation: none; }
   .hero-draw { animation: none; stroke-dashoffset: 0; }
   .hero-ping { display: none; }
-  .stage-glow, .stage-twinkle, .stage-ping-now, .stage-progress, .stage-progress-y,
+  .stage-glow, .stage-ping-now, .stage-progress, .stage-progress-y,
   .stage-fill-0, .stage-fill-1, .stage-fill-2, .stage-fill-3, .stage-fill-4 { animation: none; display: none; }
   .stage-node { animation: none; }
-  /* Without the loop, show every stage's visual card at once. */
-  .stage-popcard { animation: none; opacity: 1; }
+  .stage-popcard { animation: none; }
 }
 
 @layer base {

@@ -6,16 +6,11 @@ import { Button } from '@/components/ui/button'
 import { logos } from './Marquee'
 
 /*
- * iBOSS (website architecture reference, page 3), iSnap's hero tool.
- *   Intro:   inside the same light window as the flow, styled like a product
- *            listing: app-style iBOSS icon, name, "AI agent" tag and CTA; then
- *            the reference title and line with three short benefits.
- *   Flow:    01 Your channels -> 02 iBOSS AI agent -> 03 What you get.
- *            The agent works through the six reference features (wording
- *            unchanged) one at a time: the active card lights up, its line
- *            from the core runs, and its small animation shows the task.
- * The owner asked for these animations, so they also run with reduced motion
- * (framer-motion's default). Light theme, no dashboard mock-up.
+ * iBOSS, presented as an upcoming product (reference/website-content.md, Service 9):
+ * labelled "In development", planned features only, no screenshots, live
+ * dashboards or login. The owner asked for the animations, so they also run
+ * with reduced motion.
+ *   Flow: 01 Your channels -> 02 iBOSS -> 03 Planned features, highlighted in turn.
  */
 
 const logo = Object.fromEntries(logos.map((item) => [item.name, item.asset]))
@@ -92,12 +87,12 @@ const MiniPayments = ({ on }) => (
 )
 
 const features = [
-    { title: 'One dashboard', text: 'Orders, inventory and sales from every channel in one place.', Mini: MiniDashboard },
-    { title: 'AI catalog mapping', text: 'AI maps your products to the right marketplace and quick commerce categories.', Mini: MiniMapping },
-    { title: 'Inventory sync', text: 'Stock updates flow to every channel, reducing cancellations.', Mini: MiniSync },
-    { title: 'Growth analytics', text: 'Track ads, sales and returns, and see what to do next.', Mini: MiniGrowth },
-    { title: 'Lead & enquiry tracking', text: 'B2B and export enquiries captured and followed up.', Mini: MiniLeads },
-    { title: 'Payment reconciliation', text: 'Know exactly what each platform paid and why.', Mini: MiniPayments },
+    { title: 'Business performance reports', text: 'Reports for every channel, brought together.', Mini: MiniDashboard },
+    { title: 'Catalogue status tracking', text: 'See which listings are ready and which need work.', Mini: MiniMapping },
+    { title: 'Price and inventory alerts', text: 'Know when a price or stock level needs attention.', Mini: MiniSync },
+    { title: 'Advertising and sales analytics', text: 'Follow ads and sales side by side.', Mini: MiniGrowth },
+    { title: 'Order and return tracking', text: 'Follow each order from purchase to return.', Mini: MiniLeads },
+    { title: 'Payment reconciliation', text: 'Match what each platform paid to your orders.', Mini: MiniPayments },
 ]
 
 /* ---------- Flow pieces ---------- */
@@ -142,7 +137,7 @@ const IDot = () => (
     </span>
 )
 
-const Core = ({ task }) => (
+const Core = () => (
     <div className="relative mx-auto grid size-60 place-items-center sm:size-72">
         <span aria-hidden="true" className="absolute inset-0 rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--lime)_35%,white)_0%,transparent_70%)]" />
         <motion.span aria-hidden="true" className="absolute inset-3 rounded-full border border-dashed border-[#0b0b0b]/20"
@@ -155,15 +150,15 @@ const Core = ({ task }) => (
                 </span>
                 <span className="sr-only">iBOSS</span>
                 <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-lime px-3 py-1 text-[11px] font-bold text-[#0b0b0b]">
-                    <Sparkles aria-hidden="true" className="size-3" />AI agent
+                    In development
                 </p>
-                <p aria-hidden="true" className="mt-2 h-4 truncate text-[10px] font-medium text-stone-500">Working on: {task}</p>
+                <p className="mt-2 text-[10px] font-medium text-stone-500">Target: November 2027</p>
             </div>
         </div>
     </div>
 )
 
-/* A "what you get" card. The active one is what the agent is doing now. */
+/* A planned feature; `on` highlights it. */
 const FeatureCard = ({ feature, index, on }) => {
     const { title, text, Mini } = feature
     return (
@@ -174,15 +169,7 @@ const FeatureCard = ({ feature, index, on }) => {
                 <Mini on={on} />
             </span>
             <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2">
-                    <h3 className="text-sm font-bold leading-tight text-[#0b0b0b]">{title}</h3>
-                    {on && (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-lime bg-white px-1.5 py-px text-[9px] font-bold uppercase tracking-wider text-[#0b0b0b]">
-                            <motion.span className="size-1 rounded-full bg-[#0b0b0b]" animate={{ opacity: [1, 0.2, 1] }} transition={{ ...loop, duration: 1 }} />
-                            Live
-                        </span>
-                    )}
-                </div>
+                <h3 className="pr-5 text-sm font-bold leading-tight text-[#0b0b0b]">{title}</h3>
                 <p className="mt-0.5 text-xs leading-4 text-[#0b0b0b]/60">{text}</p>
             </div>
             <span aria-hidden="true" className="absolute right-3 top-2 text-[10px] font-extrabold text-[#0b0b0b]/20">{String(index + 1).padStart(2, '0')}</span>
@@ -221,46 +208,42 @@ const IBoss = () => {
                                 <div>
                                     <p className="flex items-center gap-2">
                                         <span className="text-xl font-extrabold tracking-tight text-[#0b0b0b]">iBOSS</span>
-                                        <span className="rounded-full bg-lime px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#0b0b0b]">AI agent</span>
+                                        <span className="rounded-full bg-lime px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#0b0b0b]">In development</span>
                                     </p>
-                                    <p className="mt-0.5 text-xs font-medium text-stone-500">iSnap Business Operating System · built in-house</p>
+                                    <p className="mt-0.5 text-xs font-medium text-stone-500">iSnap Business Operating System · Target launch: November 2027</p>
                                 </div>
                             </div>
                             <Button asChild variant="brand" size="nav" className="hidden sm:inline-flex">
-                                <Link to="/contact">Get iBOSS for your brand</Link>
+                                <Link to="/contact">Register your interest</Link>
                             </Button>
                         </div>
 
                         {/* Title and line (reference wording) */}
                         <div className="mt-6 grid gap-5 sm:mt-8 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-16">
                             <h2 id="iboss-title" className="text-3xl font-bold leading-[1.15] tracking-tight text-[#0b0b0b] sm:text-4xl">
-                                <span className="sr-only">iBOSS: </span>Run your entire online business from{' '}
-                                <span className="text-lime">one place</span>
+                                <span className="sr-only">iBOSS: </span>One system to track your online business{' '}
+                                <span className="text-lime">end to end</span>
                             </h2>
                             <div>
                                 <p className="text-[15px] leading-7 text-muted-foreground">
-                                    Our in-house technology platform brings every marketplace, store and campaign together,
-                                    with AI that tells you where to grow next.
+                                    We are building iBOSS to automate and centralise tracking and reporting across your channels.
+                                    Until it launches, our team shares your reports by email.
                                 </p>
-                                <ul className="mt-4 flex flex-wrap gap-2">
-                                    {['Every channel, one place', 'Fewer cancellations', 'Know what to do next'].map((point) => (
-                                        <li key={point} className="flex items-center gap-1.5 rounded-full border border-lime/60 bg-white py-1 pl-1 pr-3 text-xs font-semibold text-[#0b0b0b]">
-                                            <span aria-hidden="true" className="grid size-4.5 place-items-center rounded-full bg-lime">
-                                                <Check className="size-2.5 text-[#0b0b0b]" strokeWidth={3.5} />
-                                            </span>
-                                            {point}
-                                        </li>
+                                <ul className="mt-4 flex flex-wrap items-center gap-2">
+                                    <li className="text-xs font-medium text-stone-500">Also planned:</li>
+                                    {['Marketplace onboarding tracker', 'Task and SLA management'].map((point) => (
+                                        <li key={point} className="rounded-full border border-lime/60 bg-white px-3 py-1 text-xs font-semibold text-[#0b0b0b]">{point}</li>
                                     ))}
                                 </ul>
                             </div>
                         </div>
 
                         <Button asChild variant="brand" size="nav" className="mt-6 sm:hidden">
-                            <Link to="/contact">Get iBOSS for your brand</Link>
+                            <Link to="/contact">Register your interest</Link>
                         </Button>
                     </div>
 
-                    {/* Flow: channels -> iBOSS -> what you get */}
+                    {/* Flow: channels -> iBOSS -> planned features */}
                     <div className="mt-8 grid gap-10 xl:grid-cols-[11rem_1fr_auto_1fr_minmax(0,23rem)] xl:gap-0">
                         {/* 01 Your channels */}
                         <div>
@@ -290,17 +273,17 @@ const IBoss = () => {
 
                         {/* 02 iBOSS */}
                         <div className="flex flex-col items-center">
-                            <Step number="02" className="xl:justify-center">iBOSS works</Step>
+                            <Step number="02" className="xl:justify-center">The platform</Step>
                             <div className="flex flex-1 items-center">
-                                <Core task={features[active].title} />
+                                <Core />
                             </div>
                         </div>
 
                         <div className="hidden pt-10 xl:block"><div className="h-120"><Connector active={active} /></div></div>
 
-                        {/* 03 What you get */}
+                        {/* 03 Planned features */}
                         <div>
-                            <Step number="03">What you get</Step>
+                            <Step number="03">Planned features</Step>
                             <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:h-120 xl:grid-cols-1 xl:grid-rows-6 xl:gap-0">
                                 {features.map((feature, index) => (
                                     <li key={feature.title} className="flex items-center xl:py-1">

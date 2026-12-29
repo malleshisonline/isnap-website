@@ -136,6 +136,25 @@ C. Operations & Growth
 
 Every service must be clickable and lead to its own dedicated service page.
 
+
+today discuessed: 
+1. website connect with ai , to respond automatically
+2. page should look technical: 
+in service secrion
+replace : markeplace management as : MArkeplace quick commerce & eCommerce
+          ecommerce and quickemer-> national and international
+          national -> b2b and b2c
+          international-> b2b and b2c
+          Note for services: if hover on marketplace quiick comerce & ecommerce should show the nexted option with national and international, and inside international and national b2b and b2c for each and for each in commerce and quick commerce : this flow i did not  understand the nested service structure. 
+2. brand store-> D2c website & store development
+3. digital marketing : performance marketing & automation 
+4. photography and content-> cataloguse creatives & studio
+5. logistics-> ecommerce lastmile delivery
+6. add new service eCommerce technologies and integrations
+7. Whatsapp redirect: remove that add chatbot 
+
+
+
 The service pages must have a consistent structure and design, with content tailored to the respective service.
 
 4. Common structure for every service page

@@ -21,7 +21,7 @@ const stages = [
     { badge: 'AI', short: 'AI mapping', title: 'AI business mapping & catalog design', line: 'AI maps your offering to the right eCommerce and quick commerce categories.', Visual: MappingVisual },
     { icon: Rocket, short: 'Go live', title: 'Go live across key platforms', line: 'Storefronts and listings launch on marketplaces, quick commerce and your D2C store.', Visual: PlatformVisual },
     { icon: Megaphone, short: 'Launch & fulfilment', title: 'Launch campaigns & drive growth', line: 'Our team runs performance ads and optimises every week.', Visual: GrowthVisual },
-    { icon: BarChart3, short: 'Grow in iBOSS', title: 'Track everything in iBOSS', line: 'Sales, fulfilment, returns and customers, in one dashboard.', Visual: DashboardVisual },
+    { icon: BarChart3, short: 'Track & grow', title: 'Track performance & grow', line: 'Reports on sales, ads and returns show what to improve next.', Visual: DashboardVisual },
 ]
 
 /* Journey geometry in a 1000 x 140 box; nodes alternate low / high on the curve. */
@@ -49,21 +49,13 @@ const HeroStageCards = ({ startDelay = 0 }) => {
     )
 }
 
-/* 768px and up: nodes joined by a wavy line, with pop-up visuals. */
+/* 768px and up: nodes joined by a wavy line, with a visual above each. */
 function JourneyPath({ stages, at, flowDelay }) {
-    // Start drawing the line once the first node has risen in.
-    const drawDelay = at(0) + 0.4
     return (
-        <div className="mx-auto hidden max-w-6xl pt-32 pb-10 min-[769px]:block">
+        <div className="mx-auto hidden pt-28 pb-10 min-[769px]:block">
             <div className="relative" style={{ aspectRatio: `${VIEW_W} / ${VIEW_H}` }}>
                 <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} aria-hidden="true" className="absolute inset-0 size-full overflow-visible">
-                    {/* The line draws itself from node 1 to node 5 on load (mask), then its dashes keep flowing along it. */}
-                    <defs>
-                        <mask id="journey-reveal" maskUnits="userSpaceOnUse" x="0" y="0" width={VIEW_W} height={VIEW_H}>
-                            <path d={journeyPath} fill="none" stroke="#fff" strokeWidth="16" strokeLinecap="round" pathLength="1" style={{ '--d': `${drawDelay}s` }} className="journey-draw" />
-                        </mask>
-                    </defs>
-                    <g mask="url(#journey-reveal)">
+                    <g>
                         <path d={journeyPath} fill="none" stroke="var(--brand-green)" strokeOpacity="0.25" strokeWidth="8" strokeLinecap="round" />
                         <path d={journeyPath} fill="none" stroke="var(--brand-green)" strokeWidth="2" strokeDasharray="6 8" strokeLinecap="round" className="journey-dash" />
                     </g>
@@ -98,9 +90,9 @@ function JourneyNode({ x, y, number, index, delay, flowDelay, icon: Icon, badge,
             style={{ left: `${x}%`, top: `${y}%`, '--d': `${delay}s`, '--fd': `${flowDelay}s` }}
             className="absolute size-0"
         >
-            {/* Pop-up visual above the node while it is the active stage. */}
-            <div aria-hidden="true" className="absolute bottom-11 left-1/2 w-40 -translate-x-1/2 min-[1069px]:w-48">
-                <div className="stage-popcard rounded-2xl border border-lime/60 bg-[#f1f9e3] p-2 shadow-[0_12px_24px_-16px_rgba(96,140,30,0.45)]">
+            {/* Visual above the node; it lifts slightly while its stage is active. */}
+            <div aria-hidden="true" className="absolute bottom-11 left-1/2 w-[8.25rem] -translate-x-1/2 min-[920px]:w-40 min-[1069px]:w-48">
+                <div className="stage-popcard rounded-2xl border border-lime/60 bg-[#f1f9e3] p-2 shadow-[0_1px_2px_rgba(11,11,11,0.05),0_14px_26px_-16px_rgba(11,11,11,0.28)]">
                     <div className="h-20 rounded-xl bg-white p-2 min-[1069px]:h-24">{children}</div>
                     <span className="absolute -bottom-1.5 left-1/2 size-3 -translate-x-1/2 rotate-45 border-b border-r border-lime/60 bg-[#f1f9e3]" />
                 </div>
@@ -119,11 +111,6 @@ function JourneyNode({ x, y, number, index, delay, flowDelay, icon: Icon, badge,
                     </span>
                     <span aria-hidden="true" className="absolute -right-1 -top-1 grid size-5 place-items-center rounded-full bg-white text-[10px] font-bold text-[#0b0b0b]/70 ring-1 ring-lime/60">
                         {number}
-                    </span>
-                    <span aria-hidden="true" className="pointer-events-none absolute -inset-3">
-                        <Sparkle className="stage-twinkle absolute -right-1 top-0 size-3.5" />
-                        <Sparkle className="stage-twinkle absolute -left-1 top-1/3 size-2.5 [--tw:0.25s]" />
-                        <Sparkle className="stage-twinkle absolute bottom-0 right-1/4 size-3 [--tw:0.5s]" />
                     </span>
                 </div>
             </div>
@@ -160,15 +147,6 @@ function JourneyList({ stages, at, flowDelay }) {
                 </li>
             ))}
         </ol>
-    )
-}
-
-/* Four-point glitter star. */
-function Sparkle({ className = '' }) {
-    return (
-        <svg viewBox="0 0 24 24" aria-hidden="true" className={`text-lime drop-shadow-[0_0_4px_rgba(171,227,89,0.95)] ${className}`}>
-            <path d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z" fill="currentColor" />
-        </svg>
     )
 }
 
@@ -272,7 +250,7 @@ function GrowthVisual() {
     )
 }
 
-/* 05 · iBOSS: the four things tracked in one dashboard (illustrative, no figures). */
+/* 05 · Reports: the four areas they cover (illustrative, no figures). */
 function DashboardVisual() {
     const tiles = [
         { icon: TrendingUp, label: 'Sales' },
