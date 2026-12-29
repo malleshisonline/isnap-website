@@ -5,7 +5,7 @@ import { useTheme } from './theme-context';
 import { Button } from '@/components/ui/button';
 import darkLogo from '@/assets/isnap-logo.webp';
 import lightLogo from '@/assets/isnap-logo-light.webp';
-import { companyLinks, exploreLinks, services } from '@/lib/navigation';
+import { companyLinks, exploreLinks, serviceGroups } from '@/lib/navigation';
 import { contactDetails } from '@/lib/Contact';
 
 const linkClass = "w-fit text-sm text-[#0b0b0b]/65 underline-offset-4 transition-colors hover:text-[#0b0b0b] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime";
@@ -16,12 +16,35 @@ const socialLinks = [
     { name: "Facebook", href: "https://www.facebook.com/share/1EP2PEMxE4/", Icon: FaFacebook },
 ];
 
-// On phones Services moves below Explore and Company, with its links in two columns.
+const headingClass = "text-xs font-bold uppercase tracking-[0.2em] text-[#0b0b0b]";
+
 const columns = [
     { title: 'Explore', links: exploreLinks },
-    { title: 'Services', links: services, className: 'order-1 col-span-2 sm:order-none sm:col-span-1', listClassName: 'grid grid-cols-2 gap-x-4 sm:flex sm:flex-col' },
     { title: 'Company', links: companyLinks },
 ];
+
+// All 11 services in the same three groups as the header menu.
+const FooterServices = () => (
+    <nav aria-label="Footer services" className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="border-t border-black/10 py-9 lg:py-12">
+            <h2 className={headingClass}>Services</h2>
+            <div className="mt-5 grid gap-x-6 gap-y-7 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10">
+                {serviceGroups.map((group) => (
+                    <div key={group.name}>
+                        <h3 className="text-sm font-bold text-[#0b0b0b]">{group.name}</h3>
+                        <ul className="mt-3 flex flex-col gap-y-2.5">
+                            {group.services.map((service) => (
+                                <li key={service.slug}>
+                                    <Link to={service.to} className={linkClass}>{service.name}</Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </nav>
+);
 
 const ContactBand = () => (
     <div className="mx-auto max-w-7xl px-5 pt-12 sm:px-8 lg:pt-16">
@@ -54,7 +77,7 @@ const Footer = () => {
             {!hasOwnCta(pathname) && <ContactBand />}
 
             <div className="mt-12 rounded-t-[2rem] border-t border-black/10 bg-[#f4f5f2] lg:mt-16">
-                <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-9 px-5 py-10 sm:grid-cols-3 sm:gap-y-10 sm:px-8 sm:py-12 lg:grid-cols-[minmax(0,1.5fr)_1fr_1.2fr_1fr_minmax(0,1.3fr)] lg:gap-x-10 lg:py-16">
+                <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-9 px-5 py-10 sm:grid-cols-3 sm:gap-y-10 sm:px-8 sm:py-12 lg:grid-cols-[minmax(0,1.6fr)_1fr_1fr_minmax(0,1.3fr)] lg:gap-x-10 lg:py-14">
                     <div className="col-span-2 min-w-0 sm:col-span-3 lg:col-span-1">
                         <Link to="/" className="inline-block" aria-label="iSnap home">
                             <img src={theme === 'dark' ? lightLogo : darkLogo} alt="iSnap" width={480} height={177} loading="lazy" className="h-12 w-auto object-contain md:h-14" />
@@ -79,10 +102,10 @@ const Footer = () => {
                         </ul>
                     </div>
 
-                    {columns.map(({ title, links, className = '', listClassName = 'flex flex-col' }) => (
-                        <nav key={title} aria-label={`Footer ${title.toLowerCase()}`} className={`min-w-0 ${className}`}>
-                            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-[#0b0b0b]">{title}</h2>
-                            <ul className={`mt-4 gap-y-3 ${listClassName}`}>
+                    {columns.map(({ title, links }) => (
+                        <nav key={title} aria-label={`Footer ${title.toLowerCase()}`} className="min-w-0">
+                            <h2 className={headingClass}>{title}</h2>
+                            <ul className="mt-4 flex flex-col gap-y-3">
                                 {links.map((link) => (
                                     <li key={link.name}>
                                         <Link to={link.to} className={linkClass}>{link.name}</Link>
@@ -92,8 +115,8 @@ const Footer = () => {
                         </nav>
                     ))}
 
-                    <div className="order-2 col-span-2 min-w-0 border-t border-black/10 pt-8 sm:order-none sm:col-span-3 sm:border-0 sm:pt-0 lg:col-span-1">
-                        <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-[#0b0b0b]">Get in touch</h2>
+                    <div className="col-span-2 min-w-0 sm:col-span-1">
+                        <h2 className={headingClass}>Get in touch</h2>
                         <ul className="mt-4 flex flex-col gap-3 text-sm">
                             <li>
                                 <a href={`mailto:${contactDetails.email}`} className={`${linkClass} inline-flex items-center gap-2.5 break-all`}>
@@ -121,6 +144,8 @@ const Footer = () => {
                         </ul>
                     </div>
                 </div>
+
+                <FooterServices />
 
                 <div className="border-t border-black/10">
                     <p className="mx-auto max-w-7xl px-5 pt-5 text-xs leading-5 text-[#0b0b0b]/60 sm:pl-8 sm:pr-28 lg:pr-40">

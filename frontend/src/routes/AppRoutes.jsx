@@ -29,6 +29,7 @@ const AppRoutes = () => {
       <Route path="/blog/:slug" element={<BlogPost />} />
       <Route path="/contact" element={<Contact />} />
       <Route path="/services/:slug" element={<ComingSoonPage />} />
+      <Route path="/services/:slug/:market/:model" element={<ComingSoonPage />} />
       <Route path="/about" element={<ComingSoonPage />} />
       <Route path="/careers" element={<ComingSoonPage />} />
       <Route path="/how-we-work" element={<ComingSoonPage />} />
