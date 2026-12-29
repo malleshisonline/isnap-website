@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
 import { Check, X } from 'lucide-react'
 import { logos } from './Marquee'
-import { LAND_ROWS, MAP_LAT_TOP, MAP_STEP } from '@/lib/world-dots'
+import { CELL, DOT_LINE, dotPaths } from '@/lib/map-dots'
+import { MAP_LAT_TOP, MAP_STEP } from '@/lib/world-dots'
 import { photos } from '@/lib/service-photos'
 import shopify from '@/assets/marketplace-logos/shopify-logo.svg'
 import meta from '@/assets/social-media-logos/meta-logo.svg'
@@ -32,44 +33,45 @@ const Caption = ({ title, text }) => (
 )
 
 /* Map */
-const CELL = 10
 const point = ([lat, lon]) => [((lon + 180) / MAP_STEP) * CELL, ((MAP_LAT_TOP - lat) / MAP_STEP) * CELL]
-const land = { india: '', other: '' }
-LAND_ROWS.forEach((row, r) => [...row].forEach((cell, c) => {
-    if (cell !== '0') land[cell === '3' ? 'india' : 'other'] += `M${c * CELL + 5} ${r * CELL + 5}h0`
-}))
+const land = dotPaths((cell) => cell !== '0' && (cell === '3' ? 'india' : 'other'))
 const INDIA = point([22, 79])
 const destinations = [['USA', [39, -98]], ['UK', [53, -1.5]], ['UAE', [24.3, 54.4]], ['Australia', [-25, 134]]].map(([name, place]) => [name, point(place)])
 
 const IndiaMap = ({ className }) => (
     <svg viewBox="1212 196 196 184" className={className} fill="none" strokeLinecap="round">
-        <path d={land.other} stroke="#dfe4d5" strokeWidth="6" />
-        <path d={land.india} stroke="#0b0b0b" strokeWidth="9.5" />
-        <path d={land.india} stroke="var(--lime)" strokeWidth="8" />
+        <path d={land.other} stroke="#dfe4d5" strokeWidth="6" {...DOT_LINE} />
+        <path d={land.india} stroke="#0b0b0b" strokeWidth="9.5" {...DOT_LINE} />
+        <path d={land.india} stroke="var(--lime)" strokeWidth="8" {...DOT_LINE} />
     </svg>
 )
 
 const labelHalo = { fill: '#0b0b0b', stroke: '#f6faee', strokeWidth: 9, paintOrder: 'stroke' }
 const mapLabel = (compact) => `font-bold ${compact ? 'text-[52px]' : 'text-[46px] sm:text-[32px]'}`
 
+// The dots sit on their own layer, so the moving routes do not redraw thousands of them on every frame.
 const WorldRoutes = ({ className, compact = false }) => (
-    <svg viewBox="260 60 1440 660" className={className} fill="none" strokeLinecap="round">
-        <path d={land.other} stroke="#cfd6c2" strokeWidth="7" />
-        <path d={land.india} stroke="#0b0b0b" strokeWidth="8.5" />
-        {destinations.map(([name, [x, y]], index) => {
-            const path = `M${INDIA[0]} ${INDIA[1]}Q${(INDIA[0] + x) / 2} ${Math.min(INDIA[1], y) - 130} ${x} ${y}`
-            return (
-                <g key={name}>
-                    <path d={path} stroke="var(--lime)" strokeWidth="5" />
-                    <path d={path} pathLength="1" className="circuit-signal stroke-[#0b0b0b]" strokeWidth="7" style={{ animationDelay: `${index * -1.6}s` }} />
-                    <circle cx={x} cy={y} r="13" fill="var(--lime)" stroke="#0b0b0b" strokeWidth="4" />
-                    <text x={name === 'UAE' ? x - 24 : x} y={name === 'UAE' ? y + 14 : y + (compact ? 66 : 50)} textAnchor={name === 'UAE' ? 'end' : 'middle'} className={mapLabel(compact)} {...labelHalo}>{name}</text>
-                </g>
-            )
-        })}
-        <circle cx={INDIA[0]} cy={INDIA[1]} r="15" fill="#0b0b0b" stroke="var(--lime)" strokeWidth="6" />
-        <text x={INDIA[0]} y={INDIA[1] + (compact ? 84 : 62)} textAnchor="middle" className={mapLabel(compact)} {...labelHalo}>India</text>
-    </svg>
+    <div className="grid w-full *:[grid-area:1/1]">
+        <svg viewBox="260 60 1440 660" className={`will-change-transform ${className}`} fill="none" strokeLinecap="round">
+            <path d={land.other} stroke="#cfd6c2" strokeWidth="7" {...DOT_LINE} />
+            <path d={land.india} stroke="#0b0b0b" strokeWidth="8.5" {...DOT_LINE} />
+        </svg>
+        <svg viewBox="260 60 1440 660" className={`will-change-transform ${className}`} fill="none" strokeLinecap="round">
+            {destinations.map(([name, [x, y]], index) => {
+                const path = `M${INDIA[0]} ${INDIA[1]}Q${(INDIA[0] + x) / 2} ${Math.min(INDIA[1], y) - 130} ${x} ${y}`
+                return (
+                    <g key={name}>
+                        <path d={path} stroke="var(--lime)" strokeWidth="5" />
+                        <path d={path} pathLength="1" className="circuit-signal stroke-[#0b0b0b]" strokeWidth="7" style={{ animationDelay: `${index * -1.6}s` }} />
+                        <circle cx={x} cy={y} r="13" fill="var(--lime)" stroke="#0b0b0b" strokeWidth="4" />
+                        <text x={name === 'UAE' ? x - 24 : x} y={name === 'UAE' ? y + 14 : y + (compact ? 66 : 50)} textAnchor={name === 'UAE' ? 'end' : 'middle'} className={mapLabel(compact)} {...labelHalo}>{name}</text>
+                    </g>
+                )
+            })}
+            <circle cx={INDIA[0]} cy={INDIA[1]} r="15" fill="#0b0b0b" stroke="var(--lime)" strokeWidth="6" />
+            <text x={INDIA[0]} y={INDIA[1] + (compact ? 84 : 62)} textAnchor="middle" className={mapLabel(compact)} {...labelHalo}>India</text>
+        </svg>
+    </div>
 )
 
 /* The four marketplace routes: where you sell (map) and what an order looks like. */

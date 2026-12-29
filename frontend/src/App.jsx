@@ -1,15 +1,15 @@
 import AppRoutes from './routes/AppRoutes'
-import { BrowserRouter } from 'react-router-dom'
 import { ThemeProvider } from './components/layouts/ThemeContext'
 
 
-const App = () => {
+// Router: BrowserRouter in the browser, StaticRouter when pages are pre-built.
+const App = ({ Router, routerProps }) => {
   return (
     <div>
       <ThemeProvider>
-        <BrowserRouter>
+        <Router {...routerProps}>
           <AppRoutes/>
-        </BrowserRouter>
+        </Router>
       </ThemeProvider>
     </div>
   )

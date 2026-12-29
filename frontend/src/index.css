@@ -464,5 +464,8 @@
 [data-reveal="nested-sides"] > section > div > div > :nth-child(2) { --reveal-from: translateX(64px); --reveal-delay: 0.15s; }
 [data-reveal="zoom"] > section > div > * { --reveal-from: scale(0.94); }
 
+/* Sections below the screen are drawn only when the visitor gets near them, so the top of the page appears sooner. */
+main > [data-reveal] { content-visibility: auto; contain-intrinsic-size: auto 800px; }
+
 /* Trusted brands strip. The owner asked for it to keep moving, so it also runs with reduced motion. */
 .brand-track { animation: marquee 50s linear infinite; }

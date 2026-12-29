@@ -5,18 +5,18 @@ import everg from '@/assets/sellers-logo/everg-logo.svg'
 import floBites from '@/assets/sellers-logo/flo-bites-logo.webp'
 import karmaTerra from '@/assets/sellers-logo/karma-terra-logo.png'
 import laadliBytes from '@/assets/sellers-logo/laadli-bytes-logo.svg'
-import prismosB from '@/assets/sellers-logo/prismos-b-logo.png'
+import prismosB from '@/assets/sellers-logo/prismos-b-logo.webp'
 import rajpal from '@/assets/sellers-logo/rajpal-logo.png'
 import rspGoldenDew from '@/assets/sellers-logo/rsp-golden-dew-logo.webp'
-import sherkotti from '@/assets/sellers-logo/sherkotti-logo.png'
+import sherkotti from '@/assets/sellers-logo/sherkotti-logo.webp'
 import shoots from '@/assets/sellers-logo/shoots-logo.svg'
 import sleepFine from '@/assets/sellers-logo/sleepfine-logo.png'
 import sriBakers from '@/assets/sellers-logo/sri-bakers-logo.webp'
-import sweetone from '@/assets/sellers-logo/sweetone-logo.png'
+import sweetone from '@/assets/sellers-logo/sweetone-logo.webp'
 import truelay from '@/assets/sellers-logo/truelay-logo.svg'
-import under14 from '@/assets/sellers-logo/under14-logo.png'
+import under14 from '@/assets/sellers-logo/under14-logo.webp'
 import unicare from '@/assets/sellers-logo/unicare-logo.svg'
-import vitro from '@/assets/sellers-logo/vitro-logo.png'
+import vitro from '@/assets/sellers-logo/vitro-logo.webp'
 
 // Heights differ so that wide and compact logos look the same size.
 // width and height only set the proportions, so the strip keeps its length while the logos load.
@@ -48,7 +48,7 @@ const BrandList = ({ copy = false }) => (
         {brands.map(({ name, logo, width, height, size, backing = '' }) => (
             <li key={name} className="shrink-0 px-6 sm:px-9">
                 <span className={`block ${backing}`}>
-                    <img src={logo} alt={copy ? '' : name} width={width} height={height} decoding="async" className={`w-auto max-w-none object-contain ${size}`} />
+                    <img src={logo} alt={copy ? '' : name} width={width} height={height} decoding="async" fetchPriority="low" className={`w-auto max-w-none object-contain ${size}`} />
                 </span>
             </li>
         ))}

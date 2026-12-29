@@ -1,5 +1,3 @@
-import { useDeferredValue } from 'react'
-import { useLocation } from 'react-router-dom'
 import Hero from '@/components/layouts/Hero'
 import NumbersStrip from '@/components/layouts/NumbersStrip'
 import TrustedBrands from '@/components/layouts/TrustedBrands'
@@ -12,20 +10,19 @@ import SectionDivider from '@/components/layouts/SectionDivider'
 import IBoss from '@/components/layouts/IBoss'
 import Performance from '@/components/layouts/Performance'
 import Reveal from '@/components/layouts/Reveal'
+import { useBlogPage } from '@/lib/use-blog-page'
 
 
 const Home = () => {
-  const { hash } = useLocation()
-  // Paint the hero first, then the rest. A #section link needs every section straight away to scroll to it.
-  const showRest = useDeferredValue(true, Boolean(hash))
+  useBlogPage(
+    'iSnap · Global eCommerce growth platform',
+    'iSnap helps brands and manufacturers launch, manage and grow on marketplaces, quick commerce and their own brand store, in India and worldwide.',
+  )
 
   return (
-    <div>
-
-
+    <main>
       <Hero/>
       <TrustedBrands/>
-      {showRest ? <>
       <SectionDivider/>
       <Reveal effect="sides"><GlobalMarkets/></Reveal>
       <SectionDivider/>
@@ -42,10 +39,7 @@ const Home = () => {
       <Reveal effect="rise"><WorldMap/></Reveal>
       <SectionDivider/>
       <Reveal effect="rise"><Faq/></Reveal>
-      </> : <div className="min-h-screen" />}
-
-
-    </div>
+    </main>
   )
 }
 

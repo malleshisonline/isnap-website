@@ -58,7 +58,7 @@ const ContactBand = () => (
 
 // These pages already end with their own contact call to action.
 const hasOwnCta = (pathname) =>
-    ['/about', '/contact', '/how-we-work', '/marketplaces'].includes(pathname) || /^\/(blog|services)\//.test(pathname);
+    ['/about', '/contact', '/how-we-work', '/marketplaces', '/privacy-policy'].includes(pathname) || /^\/(blog|services)\//.test(pathname);
 
 const Footer = () => {
     const { theme } = useTheme();
@@ -112,9 +112,10 @@ const Footer = () => {
                     <p className="mx-auto max-w-7xl px-5 pt-5 text-xs leading-5 text-[#0b0b0b]/60 sm:pl-8 sm:pr-28 lg:pr-40">
                         Marketplace names and logos, where displayed, are used only to indicate platform coverage and service capabilities. Their use does not imply any official partnership, endorsement or authorisation unless expressly stated.
                     </p>
-                    <p className="mx-auto max-w-7xl px-5 py-5 text-xs text-[#0b0b0b]/60 sm:px-8">
-                        © {new Date().getFullYear()} {contactDetails.company}. All rights reserved.
-                    </p>
+                    <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-2 px-5 py-5 text-xs text-[#0b0b0b]/60 sm:px-8">
+                        <p suppressHydrationWarning>© {new Date().getFullYear()} {contactDetails.company}. All rights reserved.</p>
+                        <Link to="/privacy-policy" className="py-1 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime">Privacy Policy</Link>
+                    </div>
                 </div>
             </div>
         </footer>

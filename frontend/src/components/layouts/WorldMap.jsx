@@ -1,7 +1,7 @@
 import { useState } from 'react'
+import { CELL, DOT_LINE, dotPaths } from '@/lib/map-dots'
 import { LAND_ROWS, MAP_LAT_TOP, MAP_STEP } from '@/lib/world-dots'
 
-const CELL = 10
 const VIEW_W = LAND_ROWS[0].length * CELL
 const VIEW_H = LAND_ROWS.length * CELL
 
@@ -37,13 +37,9 @@ const pinCells = new Map(countries.map((country) => [
 ]))
 
 // Land dots grouped by type: 1 land, 2 key market, 3 India.
-// Each type is one path of zero-length round strokes, because thousands of <circle>s slow down page load.
-const dots = { 1: '', 2: '', 3: '' }
-LAND_ROWS.forEach((row, r) => {
-    ;[...row].forEach((cell, c) => {
-        const type = pinCells.get(`${r}-${c}`) ?? cell
-        if (type !== '0') dots[type] += `M${c * CELL + CELL / 2} ${r * CELL + CELL / 2}h0`
-    })
+const dots = dotPaths((cell, r, c) => {
+    const type = pinCells.get(`${r}-${c}`) ?? cell
+    return type !== '0' && type
 })
 
 // A curved route from India to a country, bowing upwards.
@@ -102,7 +98,7 @@ const WorldMap = () => {
                     <div className="relative mt-6 sm:mt-8" style={{ aspectRatio: `${VIEW_W} / ${VIEW_H}` }}>
                         <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} aria-hidden="true" className="absolute inset-0 h-full w-full">
                             {Object.entries(dots).map(([type, d]) => (
-                                <path key={type} d={d} fill="none" stroke={dotStyle[type].fill} strokeWidth={dotStyle[type].r * 2} strokeLinecap="round" />
+                                <path key={type} d={d} fill="none" stroke={dotStyle[type].fill} strokeWidth={dotStyle[type].r * 2} {...DOT_LINE} />
                             ))}
                             <g fill="none" strokeLinecap="round">
                                 {countries.filter((country) => !country.home).map((country) => {
