@@ -1,18 +1,56 @@
-import { Camera, Megaphone, MonitorSmartphone, Store, Truck } from 'lucide-react'
+const MARKETPLACE_SLUG = 'marketplace-quick-commerce-ecommerce'
 
-// Service pages from fixes.md (C3). Each has its own page under /services/<slug>.
-export const services = [
+const market = (name) => {
+    const base = `/services/${MARKETPLACE_SLUG}/${name.toLowerCase()}`
+    return {
+        name,
+        links: [
+            { name: 'B2B eCommerce', title: `${name} B2B eCommerce`, to: `${base}/b2b-ecommerce` },
+            { name: 'B2C Quick Commerce', title: `${name} B2C Quick Commerce`, to: `${base}/b2c-quick-commerce` },
+        ],
+    }
+}
+
+// Names and grouping from reference/iSnap_Service_Website_discussed_pointsFinal.pdf.
+// Each service has its own page under /services/<slug>; `markets` is the nested tree in the menu.
+const groups = [
     {
-        name: 'Marketplace management',
-        slug: 'marketplace-management',
-        description: 'eCommerce & quick commerce · India & international · B2B & B2C',
-        icon: Store,
+        name: 'Marketplace Services',
+        services: [
+            { name: 'Marketplace Quick Commerce & eCommerce', slug: MARKETPLACE_SLUG, markets: [market('National'), market('International')] },
+            { name: 'Catalog Management', slug: 'catalog-management' },
+            { name: 'Key Account Management', slug: 'key-account-management' },
+            { name: 'Global Selling / International Commerce', slug: 'global-selling' },
+        ],
     },
-    { name: 'Brand store', slug: 'brand-store', icon: MonitorSmartphone },
-    { name: 'Digital marketing', slug: 'digital-marketing', icon: Megaphone },
-    { name: 'Photography & content', slug: 'photography-content', icon: Camera },
-    { name: 'Logistics', slug: 'logistics', icon: Truck },
-].map((service) => ({ ...service, to: `/services/${service.slug}` }))
+    {
+        name: 'Brand Store & Marketing',
+        services: [
+            { name: 'D2C Website & Brand Store Development', slug: 'd2c-website-brand-store' },
+            { name: 'Performance Marketing & Automation', slug: 'performance-marketing-automation' },
+            { name: 'Product Photography, Catalog Creatives & Studio', slug: 'product-photography-studio' },
+        ],
+    },
+    {
+        name: 'Operations & Growth',
+        services: [
+            { name: 'eCommerce Logistics & Last-Mile Delivery', slug: 'logistics-last-mile-delivery' },
+            { name: 'eCommerce Technology & Integrations', slug: 'ecommerce-technology-integrations' },
+            { name: 'iBOSS Technology & Analytics', slug: 'iboss-technology-analytics', inDevelopment: true },
+            { name: 'RaaS – Result as a Service', slug: 'result-as-a-service' },
+        ],
+    },
+]
+
+// All 11 services in order.
+export const services = groups
+    .flatMap((group) => group.services)
+    .map((service) => ({ ...service, to: `/services/${service.slug}` }))
+
+export const serviceGroups = groups.map((group) => ({
+    name: group.name,
+    services: group.services.map(({ slug }) => services.find((service) => service.slug === slug)),
+}))
 
 // section: id of a Home section, so a repeat click scrolls to it again.
 export const mainLinks = [
