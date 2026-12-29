@@ -28,7 +28,7 @@ const groups = [
         services: [
             { name: 'D2C Website & Brand Store Development', slug: 'd2c-website-brand-store' },
             { name: 'Performance Marketing & Automation', slug: 'performance-marketing-automation' },
-            { name: 'Product Photography, Catalog Creatives & Studio', slug: 'product-photography-studio' },
+            { name: 'Catalog Creatives & Studio', slug: 'product-photography-studio' },
         ],
     },
     {
