@@ -22,10 +22,6 @@ const faqs = [
         answer: 'Yes. Our team can enhance your product images and write optimised descriptions for each platform.',
     },
     {
-        question: 'Can I integrate my existing POS with iSnap?',
-        answer: 'Yes. We support many popular POS systems. For a custom POS, our tech team helps with the integration so inventory and sales stay in sync.',
-    },
-    {
         question: 'Do you only set up my accounts?',
         answer: 'No. We don’t take launch-only projects. Every engagement includes set-up plus ongoing growth management and operations.',
     },

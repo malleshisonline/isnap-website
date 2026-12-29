@@ -33,7 +33,7 @@ export const marketplaces = [
   {
     name: "Amazon",
     tag: "India's largest marketplace",
-    blurb: "Full Seller Central management — from registration to A+ content and ads that pay back.",
+    blurb: "Full Seller Central management — from registration to A+ content and ads with clear reports.",
     helps: ["Account setup & category approval support", "FBA / FBM fulfilment planning", "A+ content & sponsored ads"],
     stat: "40Cr+",
     statLabel: "monthly shoppers reached",
@@ -96,7 +96,7 @@ export const marketplaces = [
   {
     name: "International",
     tag: "Beyond borders",
-    blurb: "Take your catalogue global — Amazon Global, Etsy and eBay, with compliance handled.",
+    blurb: "Take your catalogue global — Amazon Global, Etsy and eBay, with compliance support.",
     helps: ["Export documentation & compliance", "Global marketplace setup", "Cross-border logistics"],
     stat: "18+",
     statLabel: "countries reachable",

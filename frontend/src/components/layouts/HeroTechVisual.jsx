@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import {
-    BrainCircuit, Check, CreditCard, FileText, Images, IndianRupee, MapPin, MessageSquareText, Package,
-    PackageSearch, RefreshCw, Store, TrendingUp, UserRound,
+    Check, CreditCard, FileText, Images, IndianRupee, MapPin, MessageSquareText, Package,
+    PackageSearch, RefreshCw, Store, TrendingUp, UserRound, Users,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { logos } from './Marquee'
@@ -16,7 +16,7 @@ import { logos } from './Marquee'
 const views = [
         { id: 'change', button: 'Analytics', title: 'Operations workflow', line: 'What is missing, what we do, and what you gain.', View: WorkflowView },
 
-    { id: 'automation', button: 'Automation', title: 'AI-powered automation', line: 'Everyday store tasks, run from one hub.', View: AutomationView },
+    { id: 'automation', button: 'Automation', title: 'Everyday store tasks', line: 'Automation support with iSnap Intelligence: your business data, used to improve every task.', View: AutomationView },
     { id: 'integration', button: 'Marketplaces', title: 'Marketplace integration', line: 'One product record, adapted for each channel.', View: IntegrationView },
     // { id: 'global', button: 'Global orders', title: 'Global commerce', line: 'Every export order, tracked to the door.', View: GlobalView },
 ]
@@ -76,7 +76,7 @@ const HeroTechVisual = () => {
     )
 }
 
-/* 1 · Six routine jobs wired to one AI engine. */
+/* 1 · Six routine jobs handled by the iSnap team. */
 const jobs = [
     { icon: Images, label: 'Image clean-up' },
     { icon: IndianRupee, label: 'Price updates' },
@@ -116,8 +116,8 @@ function AutomationView() {
                 <div className="rounded-3xl border border-white bg-lime/20 p-1.5 shadow-[0_18px_32px_-18px_rgba(11,11,11,0.35)] backdrop-blur-sm sm:p-2">
                     <div className="grid size-20 place-items-center rounded-2xl border border-black/[0.07] bg-linear-to-b from-white to-[#f3f8e8] shadow-[inset_0_1px_0_#fff] sm:size-28">
                         <div className="text-center">
-                            <BrainCircuit aria-hidden="true" className="mx-auto size-8 sm:size-11" strokeWidth={1.4} />
-                            <p className="mt-1 text-[11px] font-bold sm:mt-1.5 sm:text-xs">AI engine</p>
+                            <Users aria-hidden="true" className="mx-auto size-8 sm:size-11" strokeWidth={1.4} />
+                            <p className="mt-1 text-[11px] font-bold sm:mt-1.5 sm:text-xs">iSnap team</p>
                         </div>
                     </div>
                 </div>
@@ -133,7 +133,7 @@ const channels = [
     { name: 'Ajio', review: 2 },
     { name: 'Nykaa' },
     { name: 'Meesho' },
-    { name: 'Ebay', review: 3 },
+    { name: 'eBay', review: 3 },
     { name: 'Etsy' },
 ]
 const logoByName = Object.fromEntries(logos.map(({ name, asset }) => [name, asset]))
