@@ -18,7 +18,7 @@ export function marketplaceAsPage(m) {
       { title: "Audit & plan", text: `We review your catalogue, margins and fit for ${m.name}.` },
       { title: "Account setup", text: "Support with registration, compliance and approval applications." },
       { title: "Catalogue live", text: "Optimised listings, images and pricing go live." },
-      { title: "Grow & report", text: "Ads, stock and weekly reports to keep sales climbing." },
+      { title: "Grow & report", text: "Ads and stock managed, with weekly and monthly reports." },
     ],
     includes: m.helps,
     stats: [
@@ -249,7 +249,6 @@ export function MarketplaceExplorer() {
                     </motion.li>
                   ))}
                 </ul>
-                <Link to="/marketplaces/$slug" params={{ slug: slugOf(m) }} className="mt-6 inline-block text-sm font-bold text-primary hover:underline">Explore {m.name} →</Link>
                 <div className="mt-8 flex items-end gap-3 border-t border-border pt-6">
                   <span className="font-display text-5xl font-extrabold text-primary">{m.stat}</span>
                   <span className="pb-1 text-sm text-muted-foreground">{m.statLabel}</span>

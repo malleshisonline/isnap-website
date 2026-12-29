@@ -2,6 +2,7 @@ import { Link, useLocation, useParams } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import ComingSoon from '@/components/layouts/ComingSoon'
 import { companyLinks, mainLinks, services } from '@/lib/navigation'
+import { useBlogPage } from '@/lib/use-blog-page'
 
 // Placeholder for pages in the navigation that are not built yet.
 const titles = Object.fromEntries([
@@ -14,6 +15,7 @@ const ComingSoonPage = () => {
     const { pathname } = useLocation()
     const { slug } = useParams()
     const title = titles[pathname] ?? (slug ? slug.replace(/-/g, ' ') : 'This page')
+    useBlogPage(`${title} | iSnap`, `${title}: this iSnap page is coming soon. Contact our team with any questions.`)
 
     return (
         <section className="bg-white px-5 py-24 sm:px-8 lg:py-32">

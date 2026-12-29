@@ -14,7 +14,7 @@ const brands = [
 const TrustedBrands = () => (
     <section aria-labelledby="trusted-title" className="bg-white px-5 py-12 sm:px-8 lg:py-16">
         <h2 id="trusted-title" className="text-center text-base font-semibold text-[#0b0b0b]/70 sm:text-lg">
-            Trusted by <span className="font-bold text-[#0b0b0b]">200+</span> manufacturers
+            Trusted by <span className="font-bold text-[#0b0b0b]">200+</span> brands and manufacturers
         </h2>
         <ul className="mx-auto mt-6 grid max-w-5xl grid-cols-2 items-center justify-items-center gap-x-6 gap-y-7 sm:mt-8 md:flex md:justify-between md:gap-10">
             {brands.map(({ name, logo, size }) => (

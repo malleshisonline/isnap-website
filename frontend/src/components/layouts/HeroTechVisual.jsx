@@ -289,7 +289,7 @@ const reach = [
     { label: 'Global markets', x: 95, y: 10 },
 ]
 const reachLine = 'M-6,98 C12,97 26,92 38,82 C46,75 51,68 57,60 C64,51 70,44 76,36 C83,27 89,18 95,10 L106,-4'
-const gains = ['Complete listings', 'Prices and stock aligned', 'Weekly and monthly reports']
+const gains = ['Complete listings', 'Prices and stock aligned', 'Regular reports']
 
 function GrowthView() {
     return (

@@ -21,7 +21,7 @@ const stages = [
     { badge: 'AI', short: 'AI mapping', title: 'AI business mapping & catalog design', line: 'AI maps your offering to the right eCommerce and quick commerce categories.', Visual: MappingVisual },
     { icon: Rocket, short: 'Go live', title: 'Go live across key platforms', line: 'Storefronts and listings launch on marketplaces, quick commerce and your D2C store.', Visual: PlatformVisual },
     { icon: Megaphone, short: 'Launch & fulfilment', title: 'Launch campaigns & drive growth', line: 'Our team runs performance ads and optimises every week.', Visual: GrowthVisual },
-    { icon: BarChart3, short: 'Grow in iBOSS', title: 'Track everything in iBOSS', line: 'Sales, fulfilment, returns and customers, in one dashboard.', Visual: DashboardVisual },
+    { icon: BarChart3, short: 'Track & grow', title: 'Track performance & grow', line: 'Reports on sales, ads and returns show what to improve next.', Visual: DashboardVisual },
 ]
 
 /* Journey geometry in a 1000 x 140 box; nodes alternate low / high on the curve. */
@@ -250,7 +250,7 @@ function GrowthVisual() {
     )
 }
 
-/* 05 · iBOSS: the four things tracked in one dashboard (illustrative, no figures). */
+/* 05 · Reports: the four areas they cover (illustrative, no figures). */
 function DashboardVisual() {
     const tiles = [
         { icon: TrendingUp, label: 'Sales' },

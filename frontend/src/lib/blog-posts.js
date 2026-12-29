@@ -28,7 +28,7 @@ export const blogPosts = [
             { type: 'list', items: [
                 { lead: 'One platform:', text: 'iBOSS, the iSnap Business Operating System, is designed to connect every sales channel in one place.' },
                 { lead: 'One expert team:', text: 'a dedicated key account manager and specialists run your online business day to day.' },
-                { lead: 'One launch plan:', text: 'national marketplace launches are planned for completion within 10 working days.' },
+                { lead: 'One launch plan:', text: 'we agree the launch steps with you and follow up on each platform application.' },
             ] },
             { type: 'p', text: 'Quick commerce and international platforms have longer approval cycles, so we agree those timelines separately.' },
             { type: 'h2', text: 'So what’s different?' },
@@ -49,7 +49,7 @@ export const blogPosts = [
             { type: 'h3', text: 'Is Result as a Service a guarantee of sales?' },
             { type: 'p', text: 'No. It’s a commitment to agreed goals and clear accountability. Sales also depend on price, quality, stock and demand.' },
             { type: 'h3', text: 'How soon can a brand go live?' },
-            { type: 'p', text: 'National marketplace launches are planned for completion within 10 working days. Quick commerce and international platforms take longer because of their approval processes.' },
+            { type: 'p', text: 'It depends on your documents and each platform’s approval. Quick commerce and international platforms usually take longer than national marketplaces.' },
             { type: 'h3', text: 'Do I need my own eCommerce team?' },
             { type: 'p', text: 'No. Your key account manager and our specialists handle daily operations. You just need one person who can confirm prices, stock and approvals.' },
         ],
@@ -81,7 +81,7 @@ export const blogPosts = [
                 { lead: 'International:', text: 'cross-border shipping for brands beginning to export.' },
             ] },
             { type: 'h2', text: '“Where is my order?”' },
-            { type: 'p', text: 'It’s the question every customer asks. Every shipment is tracked end to end, and a real-time dashboard powered by iBOSS shows live updates in one view, so your team can answer without calling a courier.' },
+            { type: 'p', text: 'It’s the question every customer asks. Our team tracks shipments and follows up with the courier, so you can answer quickly. iBOSS, now in development, is being built to bring order and return tracking into one view.' },
             { type: 'p', text: 'We also help with low-cost shipping and manage each shipment from booking to returns.' },
             { type: 'h2', text: 'What to ask a logistics partner' },
             { type: 'list', items: [

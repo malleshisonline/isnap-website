@@ -47,8 +47,7 @@ const Hero = () => {
                             <span className="hidden min-[769px]:inline">
                                 iSnap is a global eCommerce service platform for brands and manufacturers. We launch,
                                 manage and grow your business on marketplaces, quick commerce and your own brand store,
-                                in India and around the world, with a dedicated key account manager and performance
-                                analytics in one AI-powered dashboard.
+                                in India and around the world, with a dedicated key account manager.
                             </span>
                         </p>
 

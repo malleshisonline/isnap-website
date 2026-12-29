@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { contactDetails } from "@/lib/Contact";
+import { useBlogPage } from "@/lib/use-blog-page";
 
 const API_URL = import.meta.env.VITE_API_URL?.replace(/\/+$/, "");
 const mapQuery = encodeURIComponent(contactDetails.officeAddress);
@@ -29,6 +30,10 @@ const channels = [
 ];
 
 export default function Contact() {
+  useBlogPage(
+    "Contact us | iSnap",
+    "Contact iSnap in Hyderabad by phone, email, WhatsApp or the enquiry form to discuss selling your products online.",
+  );
   const [submitting, setSubmitting] = useState(false);
   const [submissionStatus, setSubmissionStatus] = useState("");
   const [sentName, setSentName] = useState("");

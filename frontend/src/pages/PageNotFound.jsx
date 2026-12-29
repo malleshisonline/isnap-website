@@ -1,7 +1,9 @@
-import React from 'react'
 import { Link } from 'react-router-dom'
+import { useBlogPage } from '@/lib/use-blog-page'
 
 const PageNotFound = () => {
+  useBlogPage('Page not found | iSnap', 'This page does not exist or has been moved.')
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">

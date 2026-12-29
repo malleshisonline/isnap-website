@@ -10,7 +10,6 @@ import Footer from '@/components/layouts/Footer'
 const Blog = lazy(() => import('@/pages/Blog'))
 const BlogPost = lazy(() => import('@/pages/BlogPost'))
 const Contact = lazy(() => import('@/pages/Contact'))
-const SolutionPage = lazy(() => import('@/pages/SolutionPage'))
 const MarketplacesPage = lazy(() => import('@/pages/Marketplaces'))
 const PageNotFound = lazy(() => import('@/pages/PageNotFound'))
 const ComingSoonPage = lazy(() => import('@/pages/ComingSoonPage'))
@@ -23,8 +22,8 @@ const AppRoutes = () => {
     <Suspense fallback={<div className="min-h-screen" />}>
     <Routes>
       <Route path="/" element={<Home />} />
-      <Route path="/solutions/:slug" element={<SolutionPage />} />
       <Route path="/marketplaces" element={<MarketplacesPage />} />
+      <Route path="/categories" element={<ComingSoonPage />} />
       <Route path="/case-studies" element={<ComingSoonPage />} />
       <Route path="/blog" element={<Blog />} />
       <Route path="/blog/:slug" element={<BlogPost />} />

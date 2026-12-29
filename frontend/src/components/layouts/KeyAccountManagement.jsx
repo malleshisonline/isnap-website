@@ -6,9 +6,8 @@ import { Button } from '@/components/ui/button'
  * Owner-chosen "photo-led feature" layout, with a drawn visual instead of a
  * photo (no stock/AI people):
  *   Left:  heading in the same style and position as Global markets/Services,
- *          description, all six reference points (four capabilities plus
- *          Monthly growth reviews and One point of contact) as one numbered
- *          list, and the CTA.
+ *          description, three points as one numbered list, and the CTA.
+ *          Analytics and monthly reviews are left to the Performance section.
  *   Right: a large lime panel with the KAM profile card, linked to the iSnap
  *          teams they coordinate (one point of contact, shown visually).
  * Copy is the reference's wording. Light theme, no icons, no entrance
@@ -18,16 +17,13 @@ import { Button } from '@/components/ui/button'
 const capabilities = [
     { title: 'Business development', text: 'New marketplaces, new countries and new categories, planned from your point of view as a seller.' },
     { title: 'Smooth daily operations', text: 'Orders, inventory, pricing, returns, payments and compliance kept running without friction.' },
-    { title: 'Category-by-category analytics', text: 'Know what sells, at what margin, in every category you trade.' },
-    { title: 'Country-by-country analytics', text: 'Compare demand, growth and profitability market by market.' },
-    { title: 'Monthly growth reviews', text: 'Clear metrics, clear decisions and an action plan for the next month.' },
-    { title: 'One point of contact', text: 'A single expert who coordinates every iSnap vertical for you.' },
+    { title: 'One point of contact', text: 'One person to call, instead of a separate contact for each service.' },
 ]
 
 // iSnap teams the KAM coordinates (from the Services section), placed at the panel corners.
 const teams = [
     { name: 'Marketplace management', pos: 'left-[6%] top-[8%]', x: 18, y: 12 },
-    { name: 'Digital growth & PPC', pos: 'right-[6%] top-[8%]', x: 82, y: 12 },
+    { name: 'Digital growth, SEO & GEO', pos: 'right-[6%] top-[8%]', x: 82, y: 12 },
     { name: 'Photography & content', pos: 'bottom-[8%] left-[6%]', x: 18, y: 88 },
     { name: 'Logistics & fulfilment', pos: 'bottom-[8%] right-[6%]', x: 82, y: 88 },
 ]
@@ -37,9 +33,6 @@ const coverage = [
     ['Markets', 'Every country you sell in'],
     ['Categories', 'Every category you trade'],
 ]
-
-// Decorative bar heights for the review mini-chart (no data implied).
-const bars = [38, 52, 46, 68, 82]
 
 const TeamPill = ({ name, className = '' }) => (
     <span className={`whitespace-nowrap rounded-full border border-lime bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0b0b0b] shadow-[0_8px_18px_-12px_rgba(96,140,30,0.7)] ${className}`}>
@@ -74,7 +67,7 @@ const KamVisual = () => (
                     </div>
                 </div>
 
-                <dl className="mt-5 divide-y divide-black/5 border-y border-black/5">
+                <dl className="mt-5 divide-y divide-black/5 border-t border-black/5">
                     {coverage.map(([label, value]) => (
                         <div key={label} className="flex items-baseline justify-between gap-3 py-2.5">
                             <dt className="text-xs text-stone-500">{label}</dt>
@@ -82,18 +75,6 @@ const KamVisual = () => (
                         </div>
                     ))}
                 </dl>
-
-                <div className="mt-4 flex items-end justify-between gap-4 rounded-2xl bg-lime/20 px-4 py-3">
-                    <div>
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-600">Every month</p>
-                        <p className="mt-0.5 text-sm font-bold text-[#0b0b0b]">Growth review</p>
-                    </div>
-                    <div aria-hidden="true" className="flex h-9 items-end gap-1">
-                        {bars.map((height, index) => (
-                            <span key={index} style={{ height: `${height}%` }} className={`w-1.5 rounded-full ${index === bars.length - 1 ? 'bg-[#0b0b0b]' : 'bg-lime'}`} />
-                        ))}
-                    </div>
-                </div>
             </div>
         </div>
 
@@ -111,7 +92,7 @@ const KeyAccountManagement = () => (
     <section id="account-management" aria-labelledby="kam-title" className="bg-white px-5 py-16 sm:px-8 lg:py-20">
         <div className="mx-auto max-w-7xl">
             <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
-                {/* Left: heading, description, the six points and CTA (same side as other sections). */}
+                {/* Left: heading, description, the three points and CTA (same side as other sections). */}
                 <div>
                     {/* Heading: same style as Global markets and Services. */}
                     <p className="text-xs font-bold uppercase tracking-[0.2em] text-link">Key account management</p>
@@ -124,7 +105,7 @@ const KeyAccountManagement = () => (
                         to keep operations smooth.
                     </p>
 
-                    <ol className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+                    <ol className="mt-8 grid gap-y-6">
                         {capabilities.map(({ title, text }, index) => (
                             <li key={title} className="border-t-2 border-[#0b0b0b]/10 pt-4">
                                 <div className="flex items-baseline gap-3">

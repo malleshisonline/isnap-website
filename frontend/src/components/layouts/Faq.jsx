@@ -3,15 +3,15 @@ import { ChevronDown } from 'lucide-react'
 const faqs = [
     {
         question: 'Which platforms can iSnap launch my brand on?',
-        answer: 'Indian marketplaces such as Amazon, Flipkart, Myntra, Ajio, JioMart and Meesho; quick commerce on Blinkit, Zepto and Swiggy Instamart; global marketplaces across North America, Europe, the Middle East, Asia-Pacific and Latin America; and your own brand store.',
+        answer: 'Marketplaces in India and abroad, quick commerce apps and your own brand store. The Global markets section above lists them by region.',
     },
     {
         question: 'How long does it take to onboard with iSnap?',
-        answer: 'Within 10 days. Once you share your catalogue, brand details and documents, we set up your accounts and go live across your chosen marketplaces.',
+        answer: 'Timelines depend on your documents and each platform’s approval. Once you share your catalogue, brand details and documents, we prepare your accounts and listings and follow up on each application.',
     },
     {
         question: 'Do I need to create listings separately for each marketplace?',
-        answer: 'No. You submit your product data once. Our AI maps and formats it, then your listings go out across multiple platforms.',
+        answer: 'No. We adapt one set of product details to each marketplace’s format.',
     },
     {
         question: 'Can I start with just one product category?',
@@ -31,11 +31,11 @@ const faqs = [
     },
     {
         question: 'Will I have a dedicated account manager?',
-        answer: 'Yes. Your key account manager works across every iSnap vertical and reports performance by category and by country every month.',
+        answer: 'Yes. One key account manager is your single contact and coordinates every iSnap team for your brand.',
     },
     {
         question: 'Can iSnap help us sell internationally?',
-        answer: 'Yes. We launch and manage brands on global marketplaces in every major region, coordinate cross-border logistics and run export lead generation for manufacturers.',
+        answer: 'Yes. We support marketplace launch, daily management and cross-border shipping. Each platform and country has its own eligibility rules.',
     },
     {
         question: 'What engagement models do you offer?',

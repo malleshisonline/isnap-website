@@ -3,7 +3,6 @@ import { useLocation } from 'react-router-dom'
 import Hero from '@/components/layouts/Hero'
 import NumbersStrip from '@/components/layouts/NumbersStrip'
 import TrustedBrands from '@/components/layouts/TrustedBrands'
-import MarketplacePartners from '@/components/layouts/MarketplacePartners'
 import GlobalMarkets from '@/components/layouts/GlobalMarkets'
 import WorldMap from '@/components/layouts/WorldMap'
 import Faq from '@/components/layouts/Faq'
@@ -28,8 +27,6 @@ const Home = () => {
       {showRest ? <>
       <SectionDivider/>
       <GlobalMarkets/>
-      <SectionDivider/>
-      <MarketplacePartners/>
       <SectionDivider/>
       <Services/>
       <SectionDivider/>

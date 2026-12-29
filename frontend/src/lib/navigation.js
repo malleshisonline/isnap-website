@@ -17,10 +17,9 @@ export const services = [
 // section: id of a Home section, so a repeat click scrolls to it again.
 export const mainLinks = [
     { label: 'Global markets', to: '/#global-markets', section: 'global-markets' },
-    { label: 'Categories', to: '/#categories', section: 'categories' },
+    { label: 'Categories', to: '/categories' },
     { label: 'iBOSS', to: '/#iboss', section: 'iboss' },
     { label: 'How we work', to: '/how-we-work' },
-    { label: 'Case studies', to: '/case-studies' },
     { label: 'Blogs', to: '/blog' },
 ]
 
@@ -36,6 +35,5 @@ export const exploreLinks = [
     { name: 'Marketplaces', to: '/marketplaces' },
     { name: 'iBOSS', to: '/#iboss' },
     { name: 'How we work', to: '/how-we-work' },
-    { name: 'Case studies', to: '/case-studies' },
     { name: 'Blogs', to: '/blog' },
 ]
