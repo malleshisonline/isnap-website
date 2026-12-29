@@ -109,7 +109,7 @@ const GlobalMarkets = () => {
         <section
             id="global-markets"
             aria-labelledby="global-title"
-            className="relative overflow-hidden bg-white px-5 py-16 sm:px-8 lg:py-20"
+            className="relative overflow-hidden bg-white px-5 py-10 sm:px-8 sm:py-16 lg:py-20"
         >
             {/* Soft brand wash behind the orbit. */}
             <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-1/2 size-184 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,var(--lime),transparent_65%)] opacity-10 md:opacity-25" />
@@ -121,12 +121,12 @@ const GlobalMarkets = () => {
                     <h2 id="global-title" className="mt-3 text-3xl font-bold leading-[1.1] tracking-tight text-[#0b0b0b] sm:text-4xl lg:text-5xl">
                         One platform. Every <span className="text-lime">marketplace</span> that matters.
                     </h2>
-                    <p className="mt-4 max-w-lg text-[15px] leading-7 text-muted-foreground">
+                    <p className="mt-3 max-w-lg text-[15px] leading-6 sm:mt-4 sm:leading-7 text-muted-foreground">
                         Choose a market to see the platforms we can launch and manage for you.
                     </p>
 
                     {/* Market picker for phones and tablets (the orbit takes over on desktop). */}
-                    <div ref={pickerRef} className="-mx-5 mt-7 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-mx-8 sm:px-8 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 xl:hidden" role="group" aria-label="Choose a market">
+                    <div ref={pickerRef} className="-mx-5 mt-5 flex sm:mt-7 gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-mx-8 sm:px-8 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 xl:hidden" role="group" aria-label="Choose a market">
                         {markets.map((item, index) => (
                             <button
                                 key={item.region}
@@ -141,8 +141,9 @@ const GlobalMarkets = () => {
                     </div>
 
                     {/* Selected market panel */}
-                    <div className="mt-7 rounded-3xl border border-lime/60 bg-lime/10 p-4 md:bg-lime/15 sm:p-6 lg:max-w-3xl xl:max-w-none">
-                        <div className="flex items-center gap-3">
+                    <div className="mt-4 rounded-3xl border border-lime/60 bg-lime/10 p-3 sm:mt-7 md:bg-lime/15 sm:p-6 lg:max-w-3xl xl:max-w-none">
+                        {/* Visually hidden on phones, where the picker right above already shows the market. */}
+                        <div className="flex items-center gap-3 max-sm:sr-only">
                             <span aria-hidden="true" className="grid size-10 place-items-center rounded-xl bg-lime text-[#0b0b0b]">
                                 <MarketIcon className="size-5" />
                             </span>
@@ -153,24 +154,24 @@ const GlobalMarkets = () => {
                         </div>
 
                         {/* Countdown to the next market. */}
-                        <div aria-hidden="true" className="mt-4 h-0.5 overflow-hidden rounded-full bg-lime/25">
+                        <div aria-hidden="true" className="h-0.5 sm:mt-4 overflow-hidden rounded-full bg-lime/25">
                             <span key={active} style={{ animationDuration: `${ROTATE_MS}ms` }} className="gm-progress block h-full bg-lime" />
                         </div>
 
                         {/* Fixed height: always room for 3 rows of 3 tiles (the largest market has 9), so the panel never resizes. */}
-                        <ul className="mt-5 grid h-53 grid-cols-3 content-start gap-2 sm:gap-2.5">
+                        <ul className="mt-3 grid h-43 grid-cols-3 sm:mt-5 sm:h-53 content-start gap-2 sm:gap-2.5">
                             {market.platforms.map((platform) => (
-                                <li key={platform.name} className="flex h-16 min-w-0 flex-col items-center justify-center rounded-xl bg-white px-1.5 text-center ring-1 ring-black/5 sm:px-3">
+                                <li key={platform.name} className="flex h-13 min-w-0 sm:h-16 flex-col items-center justify-center rounded-xl bg-white px-1.5 text-center ring-1 ring-black/5 sm:px-3">
                                     {platform.logo ? (
                                         <>
                                             {Array.isArray(platform.logo) ? (
                                                 <span role="img" aria-label={platform.name} className="flex items-center gap-1.5">
                                                     {platform.logo.map((icon) => (
-                                                        <img key={icon} src={icon} alt="" width={28} height={28} className="size-7 object-contain" loading="lazy" />
+                                                        <img key={icon} src={icon} alt="" width={28} height={28} className="size-6 object-contain sm:size-7" loading="lazy" />
                                                     ))}
                                                 </span>
                                             ) : (
-                                                <img src={platform.logo} alt={platform.name} width={96} height={24} className="max-h-6 max-w-full object-contain" loading="lazy" />
+                                                <img src={platform.logo} alt={platform.name} width={96} height={24} className="max-h-5 max-w-full sm:max-h-6 object-contain" loading="lazy" />
                                             )}
                                             {platform.note && <span className="mt-1 line-clamp-2 text-[9px] font-medium leading-tight text-stone-500 sm:text-[10px]">{platform.note}</span>}
                                         </>
@@ -190,7 +191,7 @@ const GlobalMarkets = () => {
                         </ul>
                     </div>
 
-                    <p className="mt-4 text-xs leading-5 text-muted-foreground">
+                    <p className="mt-3 text-xs leading-5 sm:mt-4 text-muted-foreground">
                         Availability on each marketplace depends on its seller, category and country eligibility rules.
                         Your key account manager handles every application.
                     </p>

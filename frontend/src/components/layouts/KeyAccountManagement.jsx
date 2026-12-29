@@ -22,10 +22,10 @@ const capabilities = [
 
 // iSnap teams the KAM coordinates (from the Services section), placed at the panel corners.
 const teams = [
-    { name: 'Marketplace management', pos: 'left-[6%] top-[8%]', x: 18, y: 12 },
-    { name: 'Digital growth, SEO & GEO', pos: 'right-[6%] top-[8%]', x: 82, y: 12 },
-    { name: 'Photography & content', pos: 'bottom-[8%] left-[6%]', x: 18, y: 88 },
-    { name: 'Logistics & fulfilment', pos: 'bottom-[8%] right-[6%]', x: 82, y: 88 },
+    { name: 'Marketplace management', pos: 'left-[3%] top-[8%] sm:left-[6%]', x: 18, y: 12 },
+    { name: 'Digital growth, SEO & GEO', pos: 'right-[3%] top-[8%] sm:right-[6%]', x: 82, y: 12 },
+    { name: 'Photography & content', pos: 'bottom-[8%] left-[3%] sm:left-[6%]', x: 18, y: 88 },
+    { name: 'Logistics & fulfilment', pos: 'bottom-[8%] right-[3%] sm:right-[6%]', x: 82, y: 88 },
 ]
 
 const coverage = [
@@ -34,31 +34,32 @@ const coverage = [
     ['Categories', 'Every category you trade'],
 ]
 
+// On phones the labels are smaller and may wrap, so two fit side by side.
 const TeamPill = ({ name, className = '' }) => (
-    <span className={`whitespace-nowrap rounded-full border border-lime bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0b0b0b] shadow-[0_8px_18px_-12px_rgba(96,140,30,0.7)] ${className}`}>
+    <span className={`max-w-[45%] rounded-full border border-lime bg-white px-2 py-1.5 text-center text-[10px] font-semibold leading-tight sm:max-w-none sm:whitespace-nowrap sm:px-3.5 sm:text-xs text-[#0b0b0b] shadow-[0_8px_18px_-12px_rgba(96,140,30,0.7)] ${className}`}>
         {name}
     </span>
 )
 
 const KamVisual = () => (
-    <div className="relative overflow-hidden rounded-[2rem] border border-lime/60 bg-[linear-gradient(155deg,color-mix(in_oklab,var(--lime)_45%,white)_0%,color-mix(in_oklab,var(--lime)_12%,white)_60%,white_100%)] px-5 py-8 sm:min-h-136 sm:p-0">
+    <div className="relative overflow-hidden rounded-[2rem] border border-lime/60 bg-[linear-gradient(155deg,color-mix(in_oklab,var(--lime)_45%,white)_0%,color-mix(in_oklab,var(--lime)_12%,white)_60%,white_100%)] min-h-96 sm:min-h-136">
         <div aria-hidden="true" className="grain absolute inset-0 opacity-70" />
 
-        {/* Links from each team to the KAM card (sm and up). */}
-        <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 hidden size-full sm:block">
+        {/* Links from each team to the KAM card. */}
+        <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full">
             {teams.map((team) => (
                 <line key={team.name} x1={team.x} y1={team.y} x2="50" y2="50" stroke="#0b0b0b" strokeOpacity="0.25" strokeWidth="1" strokeDasharray="4 5" vectorEffect="non-scaling-stroke" />
             ))}
         </svg>
         {teams.map((team) => (
-            <TeamPill key={team.name} name={team.name} className={`absolute hidden sm:block ${team.pos}`} />
+            <TeamPill key={team.name} name={team.name} className={`absolute ${team.pos}`} />
         ))}
 
         {/* KAM profile card */}
-        <div className="relative mx-auto w-full max-w-76 sm:absolute sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2">
-            <div className="rounded-3xl bg-white p-5 shadow-[0_30px_60px_-30px_rgba(60,90,20,0.55)] ring-1 ring-black/5">
+        <div className="absolute left-1/2 top-1/2 w-[84%] max-w-76 -translate-x-1/2 -translate-y-1/2 sm:w-full">
+            <div className="rounded-3xl bg-white p-4 sm:p-5 shadow-[0_30px_60px_-30px_rgba(60,90,20,0.55)] ring-1 ring-black/5">
                 <div className="flex items-center gap-3.5">
-                    <span aria-hidden="true" className="grid size-14 shrink-0 place-items-center rounded-full bg-lime text-sm font-extrabold tracking-wide text-[#0b0b0b] ring-4 ring-lime/30">
+                    <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-full bg-lime text-xs sm:size-14 sm:text-sm font-extrabold tracking-wide text-[#0b0b0b] ring-4 ring-lime/30">
                         KAM
                     </span>
                     <div className="min-w-0">
@@ -67,7 +68,7 @@ const KamVisual = () => (
                     </div>
                 </div>
 
-                <dl className="mt-5 divide-y divide-black/5 border-t border-black/5">
+                <dl className="mt-4 divide-y divide-black/5 border-t border-black/5 sm:mt-5">
                     {coverage.map(([label, value]) => (
                         <div key={label} className="flex items-baseline justify-between gap-3 py-2.5">
                             <dt className="text-xs text-stone-500">{label}</dt>
@@ -77,21 +78,13 @@ const KamVisual = () => (
                 </dl>
             </div>
         </div>
-
-        {/* Teams on phones: a simple row under the card. */}
-        <div className="relative mt-6 sm:hidden">
-            <p className="text-center text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-600">Coordinating your iSnap teams</p>
-            <div className="mt-3 flex flex-wrap justify-center gap-2">
-                {teams.map((team) => <TeamPill key={team.name} name={team.name} />)}
-            </div>
-        </div>
     </div>
 )
 
 const KeyAccountManagement = () => (
-    <section id="account-management" aria-labelledby="kam-title" className="bg-white px-5 py-16 sm:px-8 lg:py-20">
+    <section id="account-management" aria-labelledby="kam-title" className="bg-white px-5 py-10 sm:px-8 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl">
-            <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+            <div className="grid items-center gap-7 sm:gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
                 {/* Left: heading, description, the three points and CTA (same side as other sections). */}
                 <div>
                     {/* Heading: same style as Global markets and Services. */}
@@ -99,13 +92,13 @@ const KeyAccountManagement = () => (
                     <h2 id="kam-title" className="mt-3 text-3xl font-bold leading-[1.1] tracking-tight text-[#0b0b0b] sm:text-4xl lg:text-5xl">
                         One expert who <span className="text-lime">owns your growth</span>, across every vertical and every country
                     </h2>
-                    <p className="mt-4 max-w-lg text-[15px] leading-7 text-muted-foreground">
+                    <p className="mt-4 hidden max-w-lg text-[15px] leading-7 text-muted-foreground sm:block">
                         Your key account manager understands your business from the seller's side and turns it into
-                        simple, practical decisions: where to sell next, what to price, which campaigns to run, and how
-                        to keep operations smooth.
+                        simple, practical decisions: where to sell next, what to price, which
+                        campaigns to run, and how to keep operations smooth.
                     </p>
 
-                    <ol className="mt-8 grid gap-y-6">
+                    <ol className="mt-8 hidden gap-y-6 sm:grid">
                         {capabilities.map(({ title, text }, index) => (
                             <li key={title} className="border-t-2 border-[#0b0b0b]/10 pt-4">
                                 <div className="flex items-baseline gap-3">
@@ -119,7 +112,7 @@ const KeyAccountManagement = () => (
                         ))}
                     </ol>
 
-                    <div className="mt-9">
+                    <div className="mt-5 sm:mt-9">
                         <Button asChild variant="brand" size="nav" className="text-white">
                             <Link to="/contact">Meet your account manager</Link>
                         </Button>
