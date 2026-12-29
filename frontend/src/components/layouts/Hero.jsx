@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
+import HeroCircuit, { HeroGapCircuit } from './HeroCircuit'
 import HeroStageCards from './HeroStageCards'
 import HeroTechVisual from './HeroTechVisual'
 
@@ -15,6 +16,7 @@ const Hero = () => {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 top-0 h-[44rem] [background-image:linear-gradient(to_right,rgba(11,11,11,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(11,11,11,0.05)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_60%_55%_at_50%_30%,black,transparent)]"
             />
+            <HeroCircuit />
 
             <div className="relative px-4 pt-6 sm:px-8 min-[769px]:pt-10">
                 <div className="mx-auto grid max-w-7xl gap-8 min-[769px]:gap-10 lg:grid-cols-2 lg:items-center xl:gap-14">
@@ -64,7 +66,8 @@ const Hero = () => {
                     <HeroTechVisual />
                 </div>
 
-                <div className="mx-auto mt-12 max-w-7xl pb-8 min-[769px]:mt-14 min-[769px]:pb-4">
+                <div className="relative mx-auto mt-12 max-w-7xl pb-8 min-[769px]:mt-14 min-[769px]:pb-4">
+                    <HeroGapCircuit />
                     <HeroStageCards startDelay={0.5} />
                 </div>
             </div>

@@ -44,22 +44,22 @@ const faqs = [
 ]
 
 const Faq = () => (
-    <section id="faq" aria-labelledby="faq-title" className="scroll-mt-20 bg-[#fafaf9] px-5 py-16 sm:px-8 lg:py-20">
+    <section id="faq" aria-labelledby="faq-title" className="scroll-mt-20 bg-[#fcfcfb] px-5 py-12 sm:px-8 lg:py-16">
         <div className="mx-auto max-w-4xl">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-link">FAQ</p>
-            <h2 id="faq-title" className="mt-3 text-3xl font-bold leading-[1.1] tracking-tight text-[#0b0b0b] sm:text-4xl lg:text-5xl">
+            <h2 id="faq-title" className="mt-3 text-2xl font-bold leading-[1.15] tracking-tight text-[#0b0b0b] sm:text-3xl lg:text-4xl">
                 Frequently asked <span className="text-lime">questions</span>
             </h2>
 
-            <div className="mt-8 divide-y divide-black/10 sm:mt-10">
+            <div className="mt-6 divide-y divide-black/[0.07] sm:mt-8">
                 {faqs.map(({ question, answer }) => (
                     // The shared name lets the browser keep only one answer open at a time.
                     <details key={question} name="faq" className="group">
-                        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b0b0b] sm:py-5 [&::-webkit-details-marker]:hidden">
-                            <h3 className="text-base font-semibold leading-snug text-[#0b0b0b] sm:text-lg">{question}</h3>
-                            <ChevronDown aria-hidden="true" className="size-5 shrink-0 text-[#0b0b0b]/60 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" />
+                        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-3.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b0b0b] sm:py-4 [&::-webkit-details-marker]:hidden">
+                            <h3 className="text-[15px] font-medium leading-snug text-[#0b0b0b] sm:text-base">{question}</h3>
+                            <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-[#0b0b0b]/60 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" />
                         </summary>
-                        <p className="pb-5 pr-9 text-[15px] leading-7 text-[#0b0b0b]/70 sm:pb-6">{answer}</p>
+                        <p className="pb-4 pr-8 text-sm leading-6 text-[#0b0b0b]/70 sm:pb-5">{answer}</p>
                     </details>
                 ))}
             </div>
