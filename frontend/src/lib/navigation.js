@@ -12,7 +12,7 @@ const market = (name) => {
 }
 
 // Names and grouping from reference/iSnap_Service_Website_discussed_pointsFinal.pdf.
-// Each service has its own page under /services/<slug>; `markets` is the nested tree in the menu.
+// Each service has its own page under /services/<slug>; `markets` is the nested tree in the menu, each with its own page.
 const groups = [
     {
         name: 'Marketplace Services',

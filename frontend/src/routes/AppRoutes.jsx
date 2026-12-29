@@ -12,6 +12,7 @@ const Blog = lazy(() => import('@/pages/Blog'))
 const BlogPost = lazy(() => import('@/pages/BlogPost'))
 const Contact = lazy(() => import('@/pages/Contact'))
 const MarketplacesPage = lazy(() => import('@/pages/Marketplaces'))
+const ServicePage = lazy(() => import('@/pages/ServicePage'))
 const PageNotFound = lazy(() => import('@/pages/PageNotFound'))
 const ComingSoonPage = lazy(() => import('@/pages/ComingSoonPage'))
 
@@ -29,8 +30,8 @@ const AppRoutes = () => {
       <Route path="/blog" element={<Blog />} />
       <Route path="/blog/:slug" element={<BlogPost />} />
       <Route path="/contact" element={<Contact />} />
-      <Route path="/services/:slug" element={<ComingSoonPage />} />
-      <Route path="/services/:slug/:market/:model" element={<ComingSoonPage />} />
+      <Route path="/services/:slug" element={<ServicePage />} />
+      <Route path="/services/:slug/:market/:model" element={<ServicePage />} />
       <Route path="/about" element={<About />} />
       <Route path="/careers" element={<ComingSoonPage />} />
       <Route path="/how-we-work" element={<ComingSoonPage />} />

@@ -58,7 +58,7 @@ const ContactBand = () => (
 
 // These pages already end with their own contact call to action.
 const hasOwnCta = (pathname) =>
-    ['/about', '/contact', '/marketplaces'].includes(pathname) || pathname.startsWith('/blog/');
+    ['/about', '/contact', '/marketplaces'].includes(pathname) || /^\/(blog|services)\//.test(pathname);
 
 const Footer = () => {
     const { theme } = useTheme();
