@@ -1,4 +1,5 @@
 import AppRoutes from './routes/AppRoutes'
+import BookingDialog from './components/layouts/BookingDialog'
 import { ThemeProvider } from './components/layouts/ThemeContext'
 
 
@@ -10,6 +11,7 @@ const App = ({ Router, routerProps }) => {
         <Router {...routerProps}>
           <AppRoutes/>
         </Router>
+        <BookingDialog />
       </ThemeProvider>
     </div>
   )
