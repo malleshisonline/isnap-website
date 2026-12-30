@@ -71,7 +71,7 @@ export const servicePages = {
         benefits: ['One point of contact', 'Issues noticed early', 'Regular reports with next actions'],
         faqs: [
             ['Will I have one contact person?', 'Yes. Your key account manager is your single contact and coordinates the iSnap teams for your brand.'],
-            ['How often will I receive reports?', 'Weekly and monthly, by email. Quick operational updates are shared on WhatsApp.'],
+            ['How often will I receive reports?', 'You receive weekly and monthly reports by email, and quick updates on WhatsApp. Once iBOSS launches, you will also see the complete analysis of your business in one place: the work in progress, tasks completed and performance, updated daily.'],
             ['Can you manage accounts we already have?', 'Yes. We start with a baseline review of your current accounts and then agree a plan.'],
             ['Who controls the advertising budget?', 'You approve the budget. We coordinate the campaigns and report on the spend.'],
         ],
@@ -230,7 +230,7 @@ export const servicePages = {
         does: ['Marketplace onboarding tracker', 'Catalogue status tracking', 'Order and return tracking', 'Price and inventory alerts', 'Advertising and sales analytics', 'Payment reconciliation', 'Task and SLA management', 'Business performance reports'],
         stepsTitle: ['How we work', 'today'],
         steps: ['We manage operations', 'We track progress', 'We prepare reports', 'We email them to you'],
-        stepsText: 'Our team does this manually today. iBOSS is being developed to automate and centralise it in the future.',
+        stepsText: 'Our team manages and tracks this work for you today. iBOSS is being developed to bring it into one place, with daily progress you can follow yourself.',
         deliverablesTitle: ['What you receive', 'today'],
         deliverables: [['Business reports', 'Prepared by our team and sent by email']],
         benefitsTitle: ['What it is', 'designed for'],
@@ -238,7 +238,7 @@ export const servicePages = {
         faqs: [
             ['Can I use iBOSS now?', 'No. It is in development, with a target launch of November 2027.'],
             ['Can I see a demo?', 'Not yet. Register your interest and we will contact you when there is something to show.'],
-            ['How do I get reports until then?', 'Our team manages operations and shares business reports by email.'],
+            ['How do I get reports until then?', 'Your key account manager shares weekly and monthly reports by email, and quick updates on WhatsApp. Once iBOSS launches, you will be able to follow work, progress and performance daily in one place.'],
             ['Will the planned features change?', 'They may. The list shows what we are planning and can change during development.'],
         ],
         ctaLabel: 'Register Your Interest',

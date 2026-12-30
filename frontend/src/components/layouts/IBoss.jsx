@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Check, Inbox, RefreshCw, Sparkles, Store } from 'lucide-react'
-import { Button } from '@/components/ui/button'
 import { logos } from './Marquee'
 
 /*
@@ -195,39 +193,35 @@ const IBoss = () => {
                     <div className="relative">
                     {/* Intro: a product-style header, so a new featured tool is obvious. */}
                     <div className="border-b border-black/10 pb-6 sm:pb-8">
-                        {/* Product identity row */}
-                        <div className="flex flex-wrap items-center justify-between gap-5">
-                            <div className="flex items-center gap-4">
-                                {/* App-style icon */}
-                                <span aria-hidden="true" className="relative grid size-12 shrink-0 sm:size-16 place-items-center rounded-2xl border border-lime bg-white shadow-[0_12px_28px_-16px_rgba(60,90,20,0.7)]">
-                                    <span className="text-2xl font-extrabold leading-none tracking-tighter text-[#0b0b0b]"><IDot />B</span>
-                                    <span className="absolute -right-1.5 -top-1.5 grid size-6 place-items-center rounded-full bg-lime ring-2 ring-white">
-                                        <Sparkles className="size-3 text-[#0b0b0b]" />
+                        <div className="grid gap-5 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
+                            <div>
+                                {/* Product identity row */}
+                                <div className="flex items-center gap-4">
+                                    {/* App-style icon */}
+                                    <span aria-hidden="true" className="relative grid size-12 shrink-0 sm:size-16 place-items-center rounded-2xl border border-lime bg-white shadow-[0_12px_28px_-16px_rgba(60,90,20,0.7)]">
+                                        <span className="text-2xl font-extrabold leading-none tracking-tighter text-[#0b0b0b]"><IDot />B</span>
+                                        <span className="absolute -right-1.5 -top-1.5 grid size-6 place-items-center rounded-full bg-lime ring-2 ring-white">
+                                            <Sparkles className="size-3 text-[#0b0b0b]" />
+                                        </span>
                                     </span>
-                                </span>
-                                <div>
-                                    <p className="flex items-center gap-2">
-                                        <span className="text-xl font-extrabold tracking-tight text-[#0b0b0b]">iBOSS</span>
-                                        <span className="rounded-full bg-lime px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#0b0b0b]">In development</span>
-                                    </p>
-                                    <p className="mt-0.5 text-xs font-medium text-stone-500">iSnap Business Operating System · Target launch: November 2027</p>
+                                    <div>
+                                        <p className="flex items-center gap-2">
+                                            <span className="text-xl font-extrabold tracking-tight text-[#0b0b0b]">iBOSS</span>
+                                            <span className="rounded-full bg-lime px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#0b0b0b]">In development</span>
+                                        </p>
+                                        <p className="mt-0.5 text-xs font-medium text-stone-500">iSnap Business Operating System · Target launch: November 2027</p>
+                                    </div>
                                 </div>
+                                {/* Title and line (reference wording) */}
+                                <h2 id="iboss-title" className="mt-5 text-3xl font-bold leading-[1.15] tracking-tight text-[#0b0b0b] sm:text-4xl">
+                                    <span className="sr-only">iBOSS: </span>One system to track your online business{' '}
+                                    <span className="text-lime">end to end</span>
+                                </h2>
                             </div>
-                            <Button asChild variant="brand" size="nav" className="hidden sm:inline-flex">
-                                <Link to="/contact">Register your interest</Link>
-                            </Button>
-                        </div>
-
-                        {/* Title and line (reference wording) */}
-                        <div className="mt-6 grid gap-5 sm:mt-8 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-16">
-                            <h2 id="iboss-title" className="text-3xl font-bold leading-[1.15] tracking-tight text-[#0b0b0b] sm:text-4xl">
-                                <span className="sr-only">iBOSS: </span>One system to track your online business{' '}
-                                <span className="text-lime">end to end</span>
-                            </h2>
                             <div>
                                 <p className="text-[15px] leading-7 text-muted-foreground">
                                     We are building iBOSS to automate and centralise tracking and reporting across your channels.
-                                    Until it launches, our team shares your reports by email.
+                                    Until it launches, our team shares your reports by email. Once live, you will be able to follow work and progress daily.
                                 </p>
                                 <ul className="mt-4 flex flex-wrap items-center gap-2">
                                     <li className="text-xs font-medium text-stone-500">Also planned:</li>
@@ -237,10 +231,6 @@ const IBoss = () => {
                                 </ul>
                             </div>
                         </div>
-
-                        <Button asChild variant="brand" size="nav" className="mt-6 sm:hidden">
-                            <Link to="/contact">Register your interest</Link>
-                        </Button>
                     </div>
 
                     {/* Flow: channels -> iBOSS -> planned features */}
