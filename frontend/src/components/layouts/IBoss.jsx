@@ -198,7 +198,7 @@ const IBoss = () => {
                                     {/* App-style icon */}
                                     <span aria-hidden="true" className="relative grid size-12 shrink-0 sm:size-16 place-items-center rounded-2xl border border-lime bg-white shadow-[0_12px_28px_-16px_rgba(60,90,20,0.7)]">
                                         <span className="text-2xl font-extrabold leading-none tracking-tighter text-[#0b0b0b]"><IDot />B</span>
-                                        <span className="absolute -right-1.5 -top-1.5 grid size-6 place-items-center rounded-full bg-lime ring-2 ring-white">
+                                        <span className="absolute -right-2.5 -top-2.5 grid size-5 place-items-center rounded-full bg-lime ring-2 ring-white sm:size-6">
                                             <Sparkles className="size-3 text-[#0b0b0b]" />
                                         </span>
                                     </span>

@@ -2,13 +2,8 @@ import { useEffect, useState } from "react";
 import { ThemeContext } from "./theme-context";
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(() => {
-    try {
-      return localStorage.getItem("isnap-theme") === "dark" ? "dark" : "light";
-    } catch {
-      return "light";
-    }
-  });
+  // Always starts light: the pages are designed for it, and there is no theme switch on the site.
+  const [theme, setTheme] = useState("light");
 
   useEffect(() => {
     document.documentElement.classList.toggle("light", theme === "light");
@@ -20,11 +15,6 @@ export function ThemeProvider({ children }) {
     document.documentElement.classList.toggle("light", next === "light");
     document.documentElement.classList.toggle("dark", next === "dark");
     setTheme(next);
-    try {
-      localStorage.setItem("isnap-theme", next);
-    } catch {
-      // Theme switching remains available when storage is unavailable.
-    }
   }
 
   return <ThemeContext.Provider value={{ theme, toggle }}>{children}</ThemeContext.Provider>;

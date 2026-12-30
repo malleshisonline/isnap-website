@@ -16,6 +16,12 @@
 }
 
 @custom-variant dark (&:is(.dark *));
+/* Phones, upright or sideways. */
+@custom-variant phone {
+  @media (max-width: 639px), (max-height: 500px) {
+    @slot;
+  }
+}
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 2px);
@@ -79,7 +85,7 @@
  */
 :root,
 :root.light {
-  color-scheme: light;
+  color-scheme: only light;
   --brand-green: #abe359;
   --brand-black: #0b0b0b;
   --radius: 0.5rem;
@@ -469,3 +475,11 @@ main > [data-reveal] { content-visibility: auto; contain-intrinsic-size: auto 80
 
 /* Trusted brands strip. The owner asked for it to keep moving, so it also runs with reduced motion. */
 .brand-track { animation: marquee 50s linear infinite; }
+
+/* Chat replies (ChatPanel.jsx). The owner asked for this motion, so it also runs with reduced motion. */
+@keyframes chat-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes chat-word { from { opacity: 0; } }
+@keyframes chat-dot { 0%, 60%, 100% { opacity: 0.3; } 30% { opacity: 1; } }
+.chat-in { animation: chat-in 0.3s ease-out var(--chat-delay, 0s) backwards; }
+.chat-word { animation: chat-word 0.25s ease-out var(--chat-delay, 0s) backwards; }
+.chat-dot { animation: chat-dot 1.2s ease-in-out var(--chat-delay, 0s) infinite; }

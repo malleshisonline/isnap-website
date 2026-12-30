@@ -39,9 +39,8 @@ const reasons = [
     { title: 'Every sales channel', text: 'In one coordinated operating model' },
 ]
 
-// Uses the image placed in src/assets/founder. Until there is one, only the dev server shows an empty frame.
+// Uses the image placed in src/assets/founder. Without one, the section shows only the text.
 const [founderPhoto] = Object.values(import.meta.glob('@/assets/founder/*.{jpg,jpeg,png,webp}', { eager: true, import: 'default' }))
-const showPhotoFrame = Boolean(founderPhoto) || import.meta.env.DEV
 
 const useCycle = (length, delay) => {
     const [index, setIndex] = useState(0)
@@ -168,14 +167,10 @@ const PillarPanel = () => {
 const Founder = () => (
     <section aria-labelledby="founder-title" className={sectionClass}>
         <h2 id="founder-title" className={headingClass}>Our <strong className="font-extrabold">Founder</strong></h2>
-        <Rise className={`tech-card mt-6 grid overflow-hidden rounded-3xl sm:mt-9 ${showPhotoFrame ? 'sm:grid-cols-[17rem_1fr] lg:grid-cols-[22rem_1fr]' : ''}`}>
-            {showPhotoFrame && (
+        <Rise className={`tech-card mt-6 grid overflow-hidden rounded-3xl sm:mt-9 ${founderPhoto ? 'sm:grid-cols-[17rem_1fr] lg:grid-cols-[22rem_1fr]' : ''}`}>
+            {founderPhoto && (
                 <div className="p-2.5 pb-0 sm:p-3 sm:pr-0">
-                    {founderPhoto ? (
-                        <img src={founderPhoto} alt="Mallesh Chirra, Founder & CEO of iSnap" width={704} height={880} loading="lazy" className="aspect-square w-full rounded-2xl object-cover object-top sm:aspect-[4/5]" />
-                    ) : (
-                        <div className="grid aspect-square w-full place-items-center rounded-2xl border border-dashed border-black/25 bg-[#f7f7f6] text-sm text-[#0b0b0b]/65 sm:aspect-[4/5]">Founder photo</div>
-                    )}
+                    <img src={founderPhoto} alt="Mallesh Chirra, Founder & CEO of iSnap" width={704} height={880} loading="lazy" className="aspect-square w-full rounded-2xl object-cover object-top sm:aspect-[4/5]" />
                 </div>
             )}
             <div className="self-center p-6 sm:p-9 lg:p-14">
