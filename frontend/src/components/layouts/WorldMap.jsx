@@ -66,7 +66,7 @@ const WorldMap = () => {
                         From India to the <span className="text-lime">world</span>
                     </h2>
                     <p className="max-w-md text-[15px] leading-7 text-muted-foreground">
-                        From our base in Hyderabad, we launch and grow brands in key eCommerce markets abroad.
+                        From our base in Hyderabad and Siddipet, we launch and grow brands in key eCommerce markets abroad.
                     </p>
                 </div>
 

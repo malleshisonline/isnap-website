@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { FaFacebook, FaInstagram, FaLinkedin, FaWhatsapp } from 'react-icons/fa';
-import { Mail, Phone } from 'lucide-react';
+import { Globe, Mail, Phone } from 'lucide-react';
 import { useTheme } from './theme-context';
 import { Button } from '@/components/ui/button';
 import darkLogo from '@/assets/isnap-logo.webp';
@@ -85,6 +85,12 @@ const Footer = () => {
                                 <a href={contactDetails.phoneHref} className={contactLinkClass}>
                                     <Phone aria-hidden="true" className="size-4 shrink-0" />
                                     {contactDetails.phoneDisplay}
+                                </a>
+                            </li>
+                            <li>
+                                <a href={contactDetails.websiteHref} className={contactLinkClass}>
+                                    <Globe aria-hidden="true" className="size-4 shrink-0" />
+                                    {contactDetails.website}
                                 </a>
                             </li>
                         </ul>

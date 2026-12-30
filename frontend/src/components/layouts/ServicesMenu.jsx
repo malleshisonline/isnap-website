@@ -81,7 +81,7 @@ const ServicesMenu = ({ mobile = false, onNavigate }) => (
         {serviceGroups.map((group) => (
             <div key={group.name}>
                 <p className="border-b border-black/10 pb-3 text-base font-bold text-[#0b0b0b]">{group.name}</p>
-                <ul className={mobile ? 'mt-2' : 'mt-3'}>
+                <ul className={mobile ? 'mt-2' : 'mt-3 min-h-44'}>
                     {group.services.map((service) => (service.markets
                         ? <NestedService key={service.slug} service={service} mobile={mobile} onNavigate={onNavigate} />
                         : <li key={service.slug}><Link to={service.to} onClick={onNavigate} className={linkClass}>{service.name}</Link></li>

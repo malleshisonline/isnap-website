@@ -4,6 +4,9 @@ export const contactDetails = {
   phoneHref: "tel:+919052640916",
   whatsappHref: "https://wa.me/919052640916",
   linkedinHref: "https://www.linkedin.com/company/isnap-online-private-limited/",
+  website: "www.isnap.in",
+  websiteHref: "https://www.isnap.in",
+  offices: "Hyderabad and Siddipet, Telangana",
   company: "ISNAP ONLINE PVT LTD",
   officeAddress: "HiTech City, Plot no. 90/3, Phase 3, Kavurihills, Madhapur, Hyderabad, Telangana 500081",
 };

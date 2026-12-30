@@ -26,7 +26,7 @@ export const blogPosts = [
             { type: 'p', text: 'When sales slow down, each of them can say their part was done. Nobody owns the whole picture, so you end up as the project manager.' },
             { type: 'h2', text: 'What you get with RaaS' },
             { type: 'list', items: [
-                { lead: 'One clear view:', text: 'our team tracks your sales channels and emails you the reports. iBOSS, our own platform for this, is in development.' },
+                { lead: 'One clear view:', text: 'our team tracks your sales channels and emails you the reports. iBOSS, our own platform for this, is ready for service.' },
                 { lead: 'One expert team:', text: 'a dedicated key account manager and specialists run your online business day to day.' },
                 { lead: 'One launch plan:', text: 'we agree the launch steps with you and follow up on each platform application.' },
             ] },
@@ -81,7 +81,7 @@ export const blogPosts = [
                 { lead: 'International:', text: 'cross-border shipping for brands beginning to export.' },
             ] },
             { type: 'h2', text: '“Where is my order?”' },
-            { type: 'p', text: 'It’s the question every customer asks. Our team tracks shipments and follows up with the courier, so you can answer quickly. iBOSS, now in development, is being built to bring order and return tracking into one view.' },
+            { type: 'p', text: 'It’s the question every customer asks. Our team tracks shipments and follows up with the courier, so you can answer quickly. iBOSS, our own platform, brings order and return tracking into one view.' },
             { type: 'p', text: 'We also help you find suitable shipping rates, subject to partner availability, and coordinate each shipment from booking to returns.' },
             { type: 'h2', text: 'What to ask a logistics partner' },
             { type: 'list', items: [
@@ -208,7 +208,7 @@ export const blogPosts = [
             { type: 'p', text: 'We’re grateful for the confidence placed in us. The best way to respond is to help more businesses grow, from Telangana and from every state.' },
             { type: 'h2', text: 'Frequently asked questions' },
             { type: 'h3', text: 'Where is iSnap based?' },
-            { type: 'p', text: 'We’re based in Hyderabad, Telangana, and work with businesses across India.' },
+            { type: 'p', text: 'We’re based in Hyderabad and Siddipet, Telangana, and work with businesses across India.' },
             { type: 'h3', text: 'Does iSnap work with small businesses?' },
             { type: 'p', text: 'Yes. We support manufacturers, brands and MSMEs that want to begin or expand online sales.' },
             { type: 'h3', text: 'Can iSnap help a business sell outside India?' },

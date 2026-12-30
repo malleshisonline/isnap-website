@@ -22,10 +22,10 @@ const capabilities = [
 
 // iSnap teams the KAM coordinates (from the Services section), placed at the panel corners.
 const teams = [
-    { name: 'Marketplace management', pos: 'left-[3%] top-[8%] sm:left-[6%]', x: 18, y: 12 },
-    { name: 'Digital growth, SEO & GEO', pos: 'right-[3%] top-[8%] sm:right-[6%]', x: 82, y: 12 },
-    { name: 'Photography & content', pos: 'bottom-[8%] left-[3%] sm:left-[6%]', x: 18, y: 88 },
-    { name: 'Logistics & fulfilment', pos: 'bottom-[8%] right-[3%] sm:right-[6%]', x: 82, y: 88 },
+    { name: 'Marketplace & Quick Commerce Management', pos: 'left-[3%] top-[8%] sm:left-[6%]', x: 18, y: 12 },
+    { name: 'Performance Marketing & AI Search', pos: 'right-[3%] top-[8%] sm:right-[6%]', x: 82, y: 12 },
+    { name: 'Catalogue & Creative Studio', pos: 'bottom-[8%] left-[3%] sm:left-[6%]', x: 18, y: 88 },
+    { name: 'eCommerce Logistics & Last-Mile Delivery', pos: 'bottom-[8%] right-[3%] sm:right-[6%]', x: 82, y: 88 },
 ]
 
 const coverage = [
@@ -34,9 +34,9 @@ const coverage = [
     ['Categories', 'Every category you trade'],
 ]
 
-// On phones the labels are smaller and may wrap, so two fit side by side.
+// The labels may wrap, so two fit side by side.
 const TeamPill = ({ name, className = '' }) => (
-    <span className={`max-w-[45%] rounded-full border border-lime bg-white px-2 py-1.5 text-center text-[10px] font-semibold leading-tight sm:max-w-none sm:whitespace-nowrap sm:px-3.5 sm:text-xs text-[#0b0b0b] shadow-[0_8px_18px_-12px_rgba(96,140,30,0.7)] ${className}`}>
+    <span className={`max-w-[45%] rounded-full border border-lime bg-white px-2 py-1.5 text-center text-[10px] font-semibold leading-tight sm:max-w-[42%] sm:px-3.5 sm:text-xs text-[#0b0b0b] shadow-[0_8px_18px_-12px_rgba(96,140,30,0.7)] ${className}`}>
         {name}
     </span>
 )

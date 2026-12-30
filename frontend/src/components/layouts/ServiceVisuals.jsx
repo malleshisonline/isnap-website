@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { Check, X } from 'lucide-react'
 import { logos } from './Marquee'
 import { CELL, DOT_LINE, dotPaths } from '@/lib/map-dots'
 import { MAP_LAT_TOP, MAP_STEP } from '@/lib/world-dots'
@@ -135,24 +134,6 @@ export const RouteChoices = ({ markets }) => (
             </div>
         ))}
     </nav>
-)
-
-const listing = [['Title', 'Running Shoes, White and Green'], ['Upper', 'Mesh and suede'], ['Sole', 'Rubber'], ['Sizes', 'Size chart added'], ['Keywords', 'running shoes, sports shoes'], ['Images', 'Checked and complete']]
-const Catalog = () => (
-    <Frame label="An example listing before and after catalog work: missing details are completed" className="p-4 sm:p-6">
-        <div className="flex items-center gap-3 rounded-xl border border-dashed border-black/25 p-3">
-            <div className="min-w-0 flex-1"><p className="text-xs text-[#0b0b0b]/65">Before</p><p className="text-sm font-medium">shoes white</p></div>
-            <p className="flex items-center gap-1 text-xs font-medium text-destructive"><X aria-hidden="true" className="size-3.5" />4 details missing</p>
-        </div>
-        <Paper className="mt-3 overflow-hidden">
-            <div className="p-4 sm:p-5">
-                <p className="text-xs text-[#0b0b0b]/65">After</p>
-                <dl className="mt-1 divide-y divide-black/10">
-                    {listing.map(([name, value]) => <div key={name} className="grid grid-cols-[1rem_5rem_1fr] items-start gap-2 py-2.5 text-sm leading-5"><Check aria-hidden="true" className="mt-0.5 size-4 rounded-full bg-lime p-0.5" strokeWidth={3} /><dt className="text-[#0b0b0b]/65">{name}</dt><dd className="font-medium">{value}</dd></div>)}
-                </dl>
-            </div>
-        </Paper>
-    </Frame>
 )
 
 const week = [['Mon', 'Price and stock check'], ['Tue', 'Campaign review'], ['Wed', 'Returns and RTO review'], ['Thu', 'Account-health check'], ['Fri', 'Weekly report by email']]
@@ -294,34 +275,7 @@ const Integrations = () => (
     </Frame>
 )
 
-const roadmap = [['Today', 'Our team tracks your business and emails the reports'], ['Now building', 'iBOSS is in development'], ['November 2027', 'Target launch']]
-const Roadmap = () => (
-    <Frame label="iBOSS roadmap: manual reports today, in development now, target launch November 2027" className="p-6 sm:p-10">
-        <ol className="grid gap-6 sm:grid-cols-3 sm:gap-0">
-            {roadmap.map(([time, text], index) => (
-                <li key={time} className="relative pl-8 before:absolute before:left-[9px] before:top-3 before:h-[calc(100%+1.5rem)] before:border-l-2 before:border-dashed before:border-lime last:before:hidden sm:pl-0 sm:pr-8 sm:before:left-0 sm:before:top-[9px] sm:before:h-0 sm:before:w-full sm:before:border-l-0 sm:before:border-t-2">
-                    <span className={`absolute left-0 top-1 size-5 rounded-full border-2 border-[#0b0b0b] sm:relative sm:top-0 sm:block ${index === 1 ? 'bg-lime' : 'bg-white'}`} />
-                    <p className="text-xl font-bold tracking-tight sm:mt-5 sm:text-2xl">{time}</p>
-                    <p className="mt-1 max-w-60 text-[15px] leading-6 text-[#0b0b0b]/70">{text}</p>
-                </li>
-            ))}
-        </ol>
-    </Frame>
-)
-
-const Results = () => (
-    <Frame label="A 200-day plan: baseline, action plan, monthly reviews and improvement" className="p-6 sm:p-9">
-        <p className="flex items-baseline gap-3"><span className="text-7xl font-extrabold leading-none tracking-tighter sm:text-8xl">200</span><span className="text-lg font-semibold">day growth-plan framework</span></p>
-        <ol className="mt-7">
-            {[['Start', 'Baseline and gap analysis'], ['Plan', 'Actions and KPIs agreed'], ['Every month', 'Execution and performance report'], ['Day 200', 'Review and next plan']].map(([time, text]) => (
-                <li key={time} className="relative grid grid-cols-[6.5rem_1fr] border-l-2 border-lime py-2.5 pl-5 text-[15px] leading-6 before:absolute before:-left-[7px] before:top-4 before:size-3 before:rounded-full before:border-2 before:border-[#0b0b0b] before:bg-lime"><span className="text-[#0b0b0b]/65">{time}</span><span className="font-semibold">{text}</span></li>
-            ))}
-        </ol>
-    </Frame>
-)
-
 const visuals = {
-    'catalog-management': Catalog,
     'key-account-management': AccountWeek,
     'global-selling': Global,
     'd2c-website-brand-store': Store,
@@ -329,8 +283,6 @@ const visuals = {
     'product-photography-studio': Creatives,
     'logistics-last-mile-delivery': Logistics,
     'ecommerce-technology-integrations': Integrations,
-    'iboss-technology-analytics': Roadmap,
-    'result-as-a-service': Results,
 }
 
 const ServiceVisual = ({ slug }) => {

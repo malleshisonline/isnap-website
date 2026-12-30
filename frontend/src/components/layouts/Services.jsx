@@ -16,9 +16,6 @@ const ServiceLinks = ({ services, className }) => (
                 >
                     <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-lime" />
                     <span>{service.name}</span>
-                    {service.inDevelopment && (
-                        <span className="ml-auto shrink-0 rounded-full border border-lime/60 bg-lime/15 px-2.5 py-0.5 text-xs font-medium leading-5 tracking-normal">In development</span>
-                    )}
                 </Link>
             </li>
         ))}

@@ -4,7 +4,7 @@
  * deliverables follow that file where it provides them. `highlight` is the part of the headline shown in lime.
  * `drafted` lists the parts the file does not cover: they are written from its facts and need the owner's approval.
  * Rules from the file: no guaranteed approvals, sales, leads, ROAS or ROI; logistics only through 3PL partners;
- * iBOSS is in development (no screenshots, dashboards or login).
+ * iBOSS is not a service: it has its own Home section, labelled "Ready for Service".
  */
 const APPROVAL_NOTE = 'Final approval always rests with the respective platform.'
 
@@ -17,7 +17,7 @@ export const servicePages = {
         audience: ['Manufacturers entering eCommerce', 'Brands adding more marketplaces', 'Brands preparing for quick commerce'],
         challenges: ['Marketplace account rejection', 'Brand approval delays', 'Incorrect category selection', 'Listings not going live', 'Unclear onboarding requirements'],
         does: ['Marketplace readiness audit', 'Documentation checklist', 'Account setup support', 'Brand approval coordination', 'Category mapping', 'Initial product listing', 'Pricing and inventory setup', 'Go-live quality checks'],
-        steps: ['Audit', 'Documents', 'Account', 'Catalog', 'Go-live', 'Manage'],
+        steps: ['Audit', 'Documents', 'Account', 'Catalogue', 'Go-live', 'Manage'],
         deliverables: [
             ['Account setup and onboarding support', 'For each agreed marketplace'],
             ['Live listings', 'Subject to platform approval'],
@@ -33,29 +33,8 @@ export const servicePages = {
             ['Can I launch on several marketplaces together?', 'Yes. We adapt one set of product details to each marketplace and plan the order of launch with you.'],
         ],
         note: APPROVAL_NOTE,
-        related: ['catalog-management', 'key-account-management', 'global-selling'],
+        related: ['global-selling', 'key-account-management', 'product-photography-studio'],
         drafted: ['benefits', 'faq answers'],
-    },
-
-    'catalog-management': {
-        layout: { hero: 'split', challenges: 'list', does: 'tiles', process: 'line' },
-        highlight: 'Find, Understand and Buy',
-        headline: 'Catalogs That Customers Can Find, Understand and Buy.',
-        intro: 'Accurate, complete product listings, checked before they are published.',
-        audience: ['Brands with incomplete listings', 'Manufacturers with many SKUs', 'Sellers with returns caused by wrong details'],
-        challenges: ['Incorrect product titles and attributes', 'Incomplete product information', 'Poor-quality images', 'Missing size and specification details', 'Returns caused by incorrect product information'],
-        does: ['SKU master preparation', 'Product title and bullet-point optimisation', 'Attribute and specification mapping', 'Size-chart preparation', 'Keyword optimisation', 'Image and A+ content coordination', 'Listing error correction', 'Final quality checks before publishing'],
-        steps: ['Data Collection', 'Cleaning', 'Content Writing', 'Design', 'QC', 'Upload', 'Live Verification'],
-        deliverables: [['Catalogue master sheet', 'All SKUs and details in one file'], ['Live listing links', 'For every published product'], ['Quality-check report', 'What was checked and corrected']],
-        benefits: ['Products that are easier to find', 'Clear details for buyers', 'One master sheet for every channel'],
-        faqs: [
-            ['What do you need from us to start?', 'Your product list, specifications, prices and any images you have. We tell you what is missing.'],
-            ['Can you correct our existing listings?', 'Yes. We review live listings, correct errors and fill in missing details.'],
-            ['Do we need a separate catalog for each marketplace?', 'No. We prepare one master sheet and adapt it to each marketplace’s format.'],
-            ['Do you also create product images?', 'Yes, through our Catalog Creatives & Studio service.'],
-        ],
-        related: ['product-photography-studio', 'marketplace-quick-commerce-ecommerce', 'key-account-management'],
-        drafted: ['intro', 'audience', 'benefits', 'faqs'],
     },
 
     'key-account-management': {
@@ -71,11 +50,11 @@ export const servicePages = {
         benefits: ['One point of contact', 'Issues noticed early', 'Regular reports with next actions'],
         faqs: [
             ['Will I have one contact person?', 'Yes. Your key account manager is your single contact and coordinates the iSnap teams for your brand.'],
-            ['How often will I receive reports?', 'You receive weekly and monthly reports by email, and quick updates on WhatsApp. Once iBOSS launches, you will also see the complete analysis of your business in one place: the work in progress, tasks completed and performance, updated daily.'],
+            ['How often will I receive reports?', 'You receive weekly and monthly reports by email, and quick updates on WhatsApp. With iBOSS, you also see the complete analysis of your business in one place: the work in progress, tasks completed and performance, updated daily.'],
             ['Can you manage accounts we already have?', 'Yes. We start with a baseline review of your current accounts and then agree a plan.'],
             ['Who controls the advertising budget?', 'You approve the budget. We coordinate the campaigns and report on the spend.'],
         ],
-        related: ['performance-marketing-automation', 'catalog-management', 'result-as-a-service'],
+        related: ['marketplace-quick-commerce-ecommerce', 'performance-marketing-automation', 'product-photography-studio'],
         drafted: ['intro', 'audience', 'benefits', 'faqs'],
     },
 
@@ -169,7 +148,7 @@ export const servicePages = {
             ['Is A+ content available on every marketplace?', 'No. It depends on the marketplace and your brand’s eligibility there.'],
             ['Can we use the files on our own website?', 'Yes. You receive the final creative files.'],
         ],
-        related: ['catalog-management', 'd2c-website-brand-store', 'performance-marketing-automation'],
+        related: ['marketplace-quick-commerce-ecommerce', 'd2c-website-brand-store', 'performance-marketing-automation'],
         drafted: ['intro', 'audience', 'steps', 'benefits', 'faqs'],
     },
 
@@ -211,66 +190,11 @@ export const servicePages = {
         faqs: [
             ['Which integrations do you set up?', 'Payment gateways, shipping and analytics for your online store. We confirm what you need in the first review.'],
             ['Do we need to replace our current tools?', 'Not always. We review what you use and connect it where the tool allows it.'],
-            ['Is this the same as iBOSS?', 'No. This service connects the tools you use today. iBOSS is our own platform, now in development.'],
+            ['Is this the same as iBOSS?', 'No. This service connects the tools you use today. iBOSS is our own platform, and it is ready for service.'],
             ['Who provides the third-party accounts?', 'The accounts stay in your name. Each provider’s fees and approval rules apply.'],
         ],
-        related: ['d2c-website-brand-store', 'iboss-technology-analytics', 'logistics-last-mile-delivery'],
+        related: ['d2c-website-brand-store', 'logistics-last-mile-delivery', 'key-account-management'],
         drafted: ['everything'],
-    },
-
-    'iboss-technology-analytics': {
-        layout: { hero: 'wide', challenges: 'tiles', does: 'tiles', process: 'track' },
-        highlight: 'iSnap Business Operating System',
-        headline: 'iBOSS – iSnap Business Operating System.',
-        intro: 'One system to track your online business end to end.',
-        status: 'In development. Target launch: November 2027',
-        audience: ['Brands selling on several channels', 'Manufacturers who want one view', 'Teams tracking work in many sheets'],
-        challenges: ['Data spread across marketplaces', 'Manual tracking and reporting', 'Late notice of price or stock issues', 'Payments that are hard to reconcile'],
-        doesTitle: ['Planned', 'features'],
-        does: ['Marketplace onboarding tracker', 'Catalogue status tracking', 'Order and return tracking', 'Price and inventory alerts', 'Advertising and sales analytics', 'Payment reconciliation', 'Task and SLA management', 'Business performance reports'],
-        stepsTitle: ['How we work', 'today'],
-        steps: ['We manage operations', 'We track progress', 'We prepare reports', 'We email them to you'],
-        stepsText: 'Our team manages and tracks this work for you today. iBOSS is being developed to bring it into one place, with daily progress you can follow yourself.',
-        deliverablesTitle: ['What you receive', 'today'],
-        deliverables: [['Business reports', 'Prepared by our team and sent by email']],
-        benefitsTitle: ['What it is', 'designed for'],
-        benefits: ['One place to follow your business', 'Less manual tracking', 'Earlier alerts'],
-        faqs: [
-            ['Can I use iBOSS now?', 'No. It is in development, with a target launch of November 2027.'],
-            ['Can I see a demo?', 'Not yet. Register your interest and we will contact you when there is something to show.'],
-            ['How do I get reports until then?', 'Your key account manager shares weekly and monthly reports by email, and quick updates on WhatsApp. Once iBOSS launches, you will be able to follow work, progress and performance daily in one place.'],
-            ['Will the planned features change?', 'They may. The list shows what we are planning and can change during development.'],
-        ],
-        ctaLabel: 'Register Your Interest',
-        ctaTitle: ['Interested', 'in iBOSS?'],
-        related: ['ecommerce-technology-integrations', 'key-account-management', 'result-as-a-service'],
-        drafted: ['audience', 'challenges', 'benefits', 'faqs'],
-    },
-
-    'result-as-a-service': {
-        layout: { hero: 'flip', challenges: 'tiles', does: 'card', process: 'cycle' },
-        highlight: 'Business Results',
-        headline: 'Don’t Just Buy a Service. Focus on Business Results.',
-        intro: 'An execution-led, KPI-oriented way to manage your online business.',
-        audience: ['Brands that want accountable execution', 'Businesses with several online channels', 'Owners who review progress by numbers'],
-        challenges: ['Many services but no shared goal', 'Activity without measurable progress', 'No baseline to compare against', 'No clear next action'],
-        does: ['Record your starting baseline', 'Find the gaps', 'Agree an action plan', 'Execute across services', 'Report on agreed KPIs', 'Improve in regular cycles'],
-        steps: ['Baseline', 'Gap Analysis', 'Action Plan', 'Execution', 'KPI Reporting', 'Improvement Cycle'],
-        extra: {
-            title: ['What we', 'measure'],
-            items: ['Listings successfully published', 'Conversion-rate movement', 'Order growth', 'Return and cancellation trends', 'Advertising efficiency and ROAS direction', 'Revenue growth direction', 'Operational performance'],
-        },
-        deliverables: [['Structured 200-day growth-plan framework', 'A structured plan for your brand'], ['Monthly business performance report', 'Progress on agreed KPIs'], ['Improvement and action plan', 'What changes next']],
-        benefits: ['Work linked to agreed KPIs', 'Progress reviewed every month', 'One plan across services'],
-        faqs: [
-            ['Do you guarantee results?', 'No. RaaS is a result-oriented way of working. Targets guide the work, but they are not guaranteed outcomes.'],
-            ['What is the difference between a target and a guarantee?', 'A target is a goal we plan and measure against. A guarantee is a promised outcome, which we do not offer.'],
-            ['Which KPIs will you track?', 'We agree them with you after the baseline review.'],
-            ['Which services are included?', 'It depends on the gaps we find. The action plan lists the services your brand needs.'],
-        ],
-        note: 'RaaS is not a promise of fixed sales, revenue or ROI.',
-        related: ['key-account-management', 'performance-marketing-automation', 'marketplace-quick-commerce-ecommerce'],
-        drafted: ['audience', 'challenges', 'benefits', 'faqs'],
     },
 }
 
@@ -285,12 +209,12 @@ export const marketPages = {
         intro: 'Sell in bulk to retailers, distributors and other business buyers across India.',
         audience: ['Manufacturers selling by the case', 'Wholesalers moving online', 'Brands looking for retailers and distributors'],
         challenges: ['Prices that change with quantity', 'Minimum order quantities', 'Products listed only for retail buyers', 'Tax and business documents'],
-        does: ['B2B readiness audit', 'Business account setup support', 'Bulk catalog and case-pack details', 'Quantity-based price setup', 'Minimum order setup', 'Enquiry and order coordination'],
-        steps: ['Audit', 'Documents', 'Bulk catalog', 'Price slabs', 'Go-live', 'Manage'],
-        deliverables: [['B2B account setup support', 'For each agreed platform'], ['Bulk product catalog', 'With pack sizes and quantities'], ['Launch report', 'Shared through email']],
+        does: ['B2B readiness audit', 'Business account setup support', 'Bulk catalogue and case-pack details', 'Quantity-based price setup', 'Minimum order setup', 'Enquiry and order coordination'],
+        steps: ['Audit', 'Documents', 'Bulk catalogue', 'Price slabs', 'Go-live', 'Manage'],
+        deliverables: [['B2B account setup support', 'For each agreed platform'], ['Bulk product catalogue', 'With pack sizes and quantities'], ['Launch report', 'Shared through email']],
         benefits: ['Reach business buyers across India', 'Prices set for each quantity', 'One team for launch and daily work'],
         faqs: [
-            ['How is this different from normal eCommerce?', 'Your buyer is a business. Orders are larger, and prices depend on quantity, so the catalog is built around cases and packs.'],
+            ['How is this different from normal eCommerce?', 'Your buyer is a business. Orders are larger, and prices depend on quantity, so the catalogue is built around cases and packs.'],
             ['Can I set a minimum order quantity?', 'Yes, where the platform supports it. We set it up with your quantity prices.'],
             ['Can I sell B2B and to shoppers as well?', 'Yes. We keep separate prices and pack sizes for each.'],
             ['Which documents are required?', 'They depend on the platform and category. We share a checklist after the audit.'],
@@ -320,11 +244,11 @@ export const marketPages = {
         layout: { challenges: 'list', does: 'tiles', process: 'line' },
         intro: 'Take bulk orders from importers, distributors and business buyers outside India.',
         audience: ['Manufacturers ready to export', 'Exporters adding online channels', 'Brands looking for overseas distributors'],
-        challenges: ['Country eligibility', 'Compliance documents', 'Catalog not written for overseas buyers', 'Export pricing', 'Coordinating large orders'],
+        challenges: ['Country eligibility', 'Compliance documents', 'Catalogue not written for overseas buyers', 'Export pricing', 'Coordinating large orders'],
         does: ['Target country and category check', 'Compliance checklist support', 'Catalogue localisation', 'International pricing coordination', 'Order and shipping coordination', 'International account launch support'],
-        steps: ['Country check', 'Compliance', 'Export catalog', 'Pricing', 'Launch', 'Bulk orders'],
-        deliverables: [['Export-ready catalog', 'Localised for the target country'], ['Compliance checklist', 'Documents to arrange'], ['International launch report', 'Status, listings and next steps']],
-        benefits: ['Requirements known before you invest', 'A catalog overseas buyers understand', 'One team from India to the buyer'],
+        steps: ['Country check', 'Compliance', 'Export catalogue', 'Pricing', 'Launch', 'Bulk orders'],
+        deliverables: [['Export-ready catalogue', 'Localised for the target country'], ['Compliance checklist', 'Documents to arrange'], ['International launch report', 'Status, listings and next steps']],
+        benefits: ['Requirements known before you invest', 'A catalogue overseas buyers understand', 'One team from India to the buyer'],
         faqs: [
             ['Which countries can I export to?', 'It depends on your product and each country’s rules. We check eligibility before launch.'],
             ['Who arranges the export documents?', 'You hold the licences and certificates. We share the checklist and coordinate the steps.'],
@@ -364,11 +288,16 @@ export const modelComparison = {
     ],
 }
 
-// Earlier service URLs, sent to their current page.
+// Earlier service URLs, sent to their current page: a service slug, or a full path.
 export const oldServiceSlugs = {
+    'catalog-management': 'product-photography-studio',
+    'result-as-a-service': 'key-account-management',
+    'iboss-technology-analytics': '/#iboss',
     'marketplace-management': 'marketplace-quick-commerce-ecommerce',
     'brand-store': 'd2c-website-brand-store',
     'digital-marketing': 'performance-marketing-automation',
     'photography-content': 'product-photography-studio',
     logistics: 'logistics-last-mile-delivery',
 }
+
+export const oldServiceTarget = (slug) => (oldServiceSlugs[slug].startsWith('/') ? oldServiceSlugs[slug] : `/services/${oldServiceSlugs[slug]}`)

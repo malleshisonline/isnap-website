@@ -5,7 +5,7 @@ export const effectiveDate = 'Jan 2nd, 2024'
 
 export const policyIntro = [
     'At iSnap, your privacy is important to us. This Privacy Policy outlines how we collect, use, store, share, and protect the personal and business information provided by our sellers and website users through our website and associated services.',
-    'Our services are managed by the iSnap team with technology and automation support, including end-to-end tracking and reporting managed by our team. iBOSS AI is currently in development, with its launch targeted for November 2027.',
+    'Our services are managed by the iSnap team with technology and automation support, including end-to-end tracking and reporting managed by our team. iBOSS AI is ready for service.',
     'By using our website and services, you consent to the practices outlined in this Privacy Policy.',
 ]
 
@@ -24,7 +24,7 @@ export const policySections = [
             [
                 'Website usage behavior',
                 'IP address, browser type, device identifiers',
-                'Website usage data and interactions with currently available ISNAP services. iBOSS AI dashboard usage data will be collected only after the platform becomes operational.',
+                'Website usage data and interactions with currently available ISNAP services. iBOSS AI dashboard usage data is collected when you use the platform.',
                 'Pages visited and actions taken (login, uploads, analytics, etc.)',
             ],
         ],

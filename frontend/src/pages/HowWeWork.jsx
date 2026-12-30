@@ -16,7 +16,7 @@ import { useStep } from '@/lib/use-step'
 const steps = [
     ['Audit', 'We review your products, documents and current sales channels.', 'Findings and a launch plan'],
     ['Launch', 'We prepare your accounts and follow up on each application.', 'Status of every application'],
-    ['Catalog', 'We write, check and publish your product listings.', 'Catalogue master sheet'],
+    ['Catalogue', 'We write, check and publish your product listings.', 'Catalogue master sheet'],
     ['Manage', 'We look after stock, prices, orders and account health.', 'One key account manager'],
     ['Market', 'We plan campaigns and run them within your approved budget.', 'Campaign calendar'],
     ['Deliver', 'We coordinate shipping and returns through 3PL partners.', 'Shipment updates'],
@@ -29,7 +29,7 @@ const roles = [
     ['Your team', ['Shares product details and documents', 'Approves prices, offers and budgets', 'Keeps stock ready for orders', 'Reviews the monthly report with us']],
 ]
 
-const updates = [['As needed', 'Quick updates on WhatsApp'], ['Every week', 'Performance report by email'], ['Every month', 'Business review and next actions'], ['Once iBOSS launches', 'Daily progress and full analysis in one place']]
+const updates = [['As needed', 'Quick updates on WhatsApp'], ['Every week', 'Performance report by email'], ['Every month', 'Business review and next actions'], ['Every day', 'Progress and full analysis in iBOSS']]
 
 const models = [
     ['Subscription', 'Ongoing management, planned month by month.', ['You want steady support across channels', 'You need catalogue, marketing and operations together', 'You are building your online business step by step']],

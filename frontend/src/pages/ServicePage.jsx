@@ -8,7 +8,7 @@ import SectionDivider from '@/components/layouts/SectionDivider'
 import ServiceVisual, { MarketVisual, RouteChoices } from '@/components/layouts/ServiceVisuals'
 import PageNotFound from '@/pages/PageNotFound'
 import { services } from '@/lib/navigation'
-import { marketPages, modelComparison, oldServiceSlugs, servicePages } from '@/lib/service-pages'
+import { marketPages, modelComparison, oldServiceSlugs, oldServiceTarget, servicePages } from '@/lib/service-pages'
 import { challengePhotos } from '@/lib/service-photos'
 import { useBlogPage } from '@/lib/use-blog-page'
 import { blockClass, cardClass } from '@/lib/page-styles'
@@ -378,7 +378,7 @@ const Service = ({ service, page, photo }) => {
 
 const ServicePage = () => {
     const { slug, market, model } = useParams()
-    if (oldServiceSlugs[slug]) return <Navigate to={`/services/${oldServiceSlugs[slug]}`} replace />
+    if (oldServiceSlugs[slug]) return <Navigate to={oldServiceTarget(slug)} replace />
     const service = services.find((item) => item.slug === slug)
     // key: a fresh page each time, so the process and open questions reset.
     if (market) {

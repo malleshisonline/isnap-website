@@ -26,13 +26,14 @@ const channels = [
   { label: "Email", value: contactDetails.email, href: `mailto:${contactDetails.email}` },
   { label: "Call", value: contactDetails.phoneDisplay, href: contactDetails.phoneHref },
   { label: "WhatsApp", value: "Chat with our team", href: contactDetails.whatsappHref, external: true },
-  { label: "Office", value: "See address and map", href: "#office" },
+  { label: "Website", value: contactDetails.website, href: contactDetails.websiteHref },
+  { label: "Offices", value: contactDetails.offices, href: "#office", wide: true },
 ];
 
 export default function Contact() {
   useBlogPage(
     "Contact us | iSnap",
-    "Contact iSnap in Hyderabad by phone, email, WhatsApp or the enquiry form to discuss selling your products online.",
+    "Contact iSnap in Hyderabad and Siddipet by phone, email, WhatsApp or the enquiry form to discuss selling your products online.",
   );
   const [submitting, setSubmitting] = useState(false);
   const [submissionStatus, setSubmissionStatus] = useState("");
@@ -92,8 +93,8 @@ export default function Contact() {
             <p className="mt-4 max-w-sm text-[15px] leading-7 text-muted-foreground">Tell us about your brand. We’ll get back to you.</p>
 
             <ul className="mt-8 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
-              {channels.map(({ label, value, href, external }) => (
-                <li key={label}>
+              {channels.map(({ label, value, href, external, wide }) => (
+                <li key={label} className={wide ? "min-[420px]:col-span-2" : undefined}>
                   <a
                     href={href}
                     target={external ? "_blank" : undefined}
@@ -157,6 +158,7 @@ export default function Contact() {
             <h2 className="text-lg font-bold tracking-tight text-[#0b0b0b]">Our office</h2>
             <p className="mt-1 text-sm font-semibold text-[#0b0b0b]">{contactDetails.company}</p>
             <address className="mt-1 text-sm not-italic leading-6 text-muted-foreground">{contactDetails.officeAddress}</address>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">We also work from Siddipet, Telangana.</p>
             <Button asChild variant="outline" size="nav" className="mt-4">
               <a href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} target="_blank" rel="noopener noreferrer">
                 Open in Google Maps<span className="sr-only"> (opens in a new tab)</span>

@@ -2,7 +2,7 @@ const stats = [
     { value: '20+', label: 'Marketplaces Enabled' },
 
     { value: '15+', label: 'Specialised categories' },
-    { value: '11', label: 'Core Services' },
+    { value: '8', label: 'Core Services' },
 
     { value: '10+', label: 'Countries' },
 

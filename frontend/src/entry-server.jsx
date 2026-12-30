@@ -7,7 +7,7 @@ import { blogPosts } from '@/lib/blog-posts'
 import { contactDetails } from '@/lib/Contact'
 import { services } from '@/lib/navigation'
 import { pageSchema, readHead, resetHead, SITE_URL } from '@/lib/page-head'
-import { marketPages, oldServiceSlugs, servicePages } from '@/lib/service-pages'
+import { marketPages, oldServiceSlugs, oldServiceTarget, servicePages } from '@/lib/service-pages'
 
 export { pageSchema, SITE_URL }
 
@@ -25,7 +25,7 @@ export const routes = [
 export const hiddenRoutes = ['/careers', '/news', '/case-studies']
 
 // Earlier service addresses: [old, current].
-export const redirects = Object.entries(oldServiceSlugs).map(([from, to]) => [`/services/${from}`, `/services/${to}`])
+export const redirects = Object.keys(oldServiceSlugs).map((from) => [`/services/${from}`, oldServiceTarget(from)])
 
 export const render = async (path) => {
     resetHead()
@@ -42,20 +42,20 @@ export const render = async (path) => {
 // Plain-text summary for AI tools: https://llmstxt.org
 export const llmsText = () => `# iSnap
 
-> iSnap (${contactDetails.company}) is a technology-enabled IT and eCommerce development company based in Hyderabad, Telangana, India. It is a growth partner for manufacturers and brands: it helps them launch, manage and grow on Indian and international marketplaces, quick commerce platforms and their own D2C stores.
+> iSnap (${contactDetails.company}) is a technology-enabled IT and eCommerce development company based in Hyderabad and Siddipet, Telangana, India. It is a growth partner for manufacturers and brands: it helps them launch, manage and grow on Indian and international marketplaces, quick commerce platforms and their own D2C stores.
 
 Facts:
 - Incorporated in 2024. Founder & CEO: Mallesh Chirra.
-- 200+ brands worked with, 20+ marketplaces enabled, 15+ specialised categories, 11 core services.
+- 200+ brands worked with, 20+ marketplaces enabled, 15+ specialised categories, 8 core services.
 - Each brand has one dedicated key account manager. Engagement models: subscription and commission.
 - Logistics are coordinated through third-party logistics (3PL) partners. iSnap does not own delivery fleets or warehouses.
-- iBOSS, the iSnap Business Operating System, is in development with a target launch of November 2027. It is not available yet.
+- iBOSS, the iSnap Business Operating System, is ready for service.
 - Marketplaces make the final decision on approvals. iSnap does not guarantee approvals, sales or ROAS.
 
 Contact: ${contactDetails.email}, ${contactDetails.phoneDisplay}
 
 ## Services
-${services.map((service) => `- [${service.name}](${SITE_URL}${service.to}): ${service.inDevelopment ? 'In development, not available yet. ' : ''}${servicePages[service.slug].intro}`).join('\n')}
+${services.map((service) => `- [${service.name}](${SITE_URL}${service.to}): ${servicePages[service.slug].intro}`).join('\n')}
 
 ## Company
 - [About iSnap](${SITE_URL}/about)

@@ -4,11 +4,10 @@ import { Check, Inbox, RefreshCw, Sparkles, Store } from 'lucide-react'
 import { logos } from './Marquee'
 
 /*
- * iBOSS, presented as an upcoming product (reference/website-content.md, Service 9):
- * labelled "In development", planned features only, no screenshots, live
+ * iBOSS, labelled "Ready for Service" (reference/finalfixesafterReview.md): no screenshots, live
  * dashboards or login. The owner asked for the animations, so they also run
  * with reduced motion.
- *   Flow: 01 Your channels -> 02 iBOSS -> 03 Planned features, highlighted in turn.
+ *   Flow: 01 Your channels -> 02 iBOSS -> 03 Features, highlighted in turn.
  */
 
 const logo = Object.fromEntries(logos.map((item) => [item.name, item.asset]))
@@ -148,15 +147,14 @@ const Core = () => (
                 </span>
                 <span className="sr-only">iBOSS</span>
                 <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-lime px-3 py-1 text-[11px] font-bold text-[#0b0b0b]">
-                    In development
+                    Ready for Service
                 </p>
-                <p className="mt-2 text-[10px] font-medium text-stone-500">Target: November 2027</p>
             </div>
         </div>
     </div>
 )
 
-/* A planned feature; `on` highlights it. */
+/* A feature; `on` highlights it. */
 const FeatureCard = ({ feature, index, on }) => {
     const { title, text, Mini } = feature
     return (
@@ -207,9 +205,9 @@ const IBoss = () => {
                                     <div>
                                         <p className="flex items-center gap-2">
                                             <span className="text-xl font-extrabold tracking-tight text-[#0b0b0b]">iBOSS</span>
-                                            <span className="rounded-full bg-lime px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#0b0b0b]">In development</span>
+                                            <span className="rounded-full bg-lime px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#0b0b0b]">Ready for Service</span>
                                         </p>
-                                        <p className="mt-0.5 text-xs font-medium text-stone-500">iSnap Business Operating System · Target launch: November 2027</p>
+                                        <p className="mt-0.5 text-xs font-medium text-stone-500">iSnap Business Operating System</p>
                                     </div>
                                 </div>
                                 {/* Title and line (reference wording) */}
@@ -220,11 +218,11 @@ const IBoss = () => {
                             </div>
                             <div>
                                 <p className="text-[15px] leading-7 text-muted-foreground">
-                                    We are building iBOSS to automate and centralise tracking and reporting across your channels.
-                                    Until it launches, our team shares your reports by email. Once live, you will be able to follow work and progress daily.
+                                    iBOSS automates and centralises tracking and reporting across your channels.
+                                    Follow work and progress daily, while our team also shares your reports by email.
                                 </p>
                                 <ul className="mt-4 flex flex-wrap items-center gap-2">
-                                    <li className="text-xs font-medium text-stone-500">Also planned:</li>
+                                    <li className="text-xs font-medium text-stone-500">Also included:</li>
                                     {['Marketplace onboarding tracker', 'Task and SLA management'].map((point) => (
                                         <li key={point} className="rounded-full border border-lime/60 bg-white px-3 py-1 text-xs font-semibold text-[#0b0b0b]">{point}</li>
                                     ))}
@@ -233,7 +231,7 @@ const IBoss = () => {
                         </div>
                     </div>
 
-                    {/* Flow: channels -> iBOSS -> planned features */}
+                    {/* Flow: channels -> iBOSS -> features */}
                     <div className="mt-8 grid gap-10 xl:grid-cols-[11rem_1fr_auto_1fr_minmax(0,23rem)] xl:gap-0">
                         {/* 01 Your channels */}
                         <div>
@@ -271,9 +269,9 @@ const IBoss = () => {
 
                         <div className="hidden pt-10 xl:block"><div className="h-120"><Connector active={active} /></div></div>
 
-                        {/* 03 Planned features */}
+                        {/* 03 Features */}
                         <div>
-                            <Step number="03">Planned features</Step>
+                            <Step number="03">Features</Step>
                             <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:h-120 xl:grid-cols-1 xl:grid-rows-6 xl:gap-0">
                                 {features.map((feature, index) => (
                                     <li key={feature.title} className="flex items-center xl:py-1">

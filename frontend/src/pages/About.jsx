@@ -13,21 +13,21 @@ import { useBlogPage } from '@/lib/use-blog-page'
  */
 
 const words = ['Launch', 'List', 'Manage', 'Market', 'Deliver', 'Grow']
-const steps = ['Audit', 'Launch', 'Catalog', 'Manage', 'Market', 'Deliver', 'Report', 'Grow']
+const steps = ['Audit', 'Launch', 'Catalogue', 'Manage', 'Market', 'Deliver', 'Report', 'Grow']
 
 const stats = [
     { value: 200, suffix: '+', label: 'Brands worked with' },
     { value: 20, suffix: '+', label: 'Marketplaces enabled' },
     { value: 15, suffix: '+', label: 'Specialised categories' },
-    { value: 11, suffix: '', label: 'Core services' },
+    { value: 8, suffix: '', label: 'Core services' },
 ]
 
 const pillars = [
-    { name: 'Marketplace Management', scope: ['Account launch', 'Catalog', 'Daily operations'] },
-    { name: 'D2C Website & Brand Store', scope: ['Website design', 'Payments', 'Shipping setup'] },
-    { name: 'Digital Marketing', scope: ['SEO', 'Paid ads', 'Social media'] },
-    { name: 'Supply Chain & Logistics', scope: ['3PL coordination', 'Tracking', 'Returns'] },
-    { name: 'Technology & Analytics', scope: ['Sales analytics', 'Business reports', 'iBOSS (in development)'] },
+    { name: 'Marketplace & Quick Commerce Management', scope: ['Account launch', 'Catalogue', 'Daily operations'] },
+    { name: 'D2C Website & Store Development', scope: ['Website design', 'Payments', 'Shipping setup'] },
+    { name: 'Performance Marketing & AI Search', scope: ['SEO', 'Paid ads', 'Social media'] },
+    { name: 'eCommerce Logistics & Last-Mile Delivery', scope: ['3PL coordination', 'Tracking', 'Returns'] },
+    { name: 'eCommerce Technology & Integrations', scope: ['Payments', 'Shipping', 'Analytics'] },
 ]
 
 const reasons = [

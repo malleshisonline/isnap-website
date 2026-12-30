@@ -17,8 +17,8 @@ const catalogue = [Shirt, Sofa, Watch, CookingPot, Gem, Baby]
 const platforms = ['Amazon', 'Flipkart', 'Myntra', 'Walmart', 'Blinkit', 'Zepto']
 
 const stages = [
-    { icon: Tag, short: 'Share your brand', title: 'Share your brand & products', line: 'Send your catalog, brand details and target markets.', Visual: CatalogueVisual },
-    { badge: 'AI', short: 'AI mapping', title: 'AI business mapping & catalog design', line: 'AI maps your offering to the right eCommerce and quick commerce categories.', Visual: MappingVisual },
+    { icon: Tag, short: 'Share your brand', title: 'Share your brand & products', line: 'Send your catalogue, brand details and target markets.', Visual: CatalogueVisual },
+    { badge: 'AI', short: 'AI mapping', title: 'AI business mapping & catalogue design', line: 'AI maps your offering to the right eCommerce and quick commerce categories.', Visual: MappingVisual },
     { icon: Rocket, short: 'Go live', title: 'Go live across key platforms', line: 'Storefronts and listings launch on marketplaces, quick commerce and your D2C store.', Visual: PlatformVisual },
     { icon: Megaphone, short: 'Launch & fulfilment', title: 'Launch campaigns & drive growth', line: 'Our team runs performance ads and optimises every week.', Visual: GrowthVisual },
     { icon: BarChart3, short: 'Track & grow', title: 'Track performance & grow', line: 'Reports on sales, ads and returns show what to improve next.', Visual: DashboardVisual },

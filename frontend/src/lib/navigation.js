@@ -11,24 +11,23 @@ const market = (name) => {
     }
 }
 
-// Names and grouping from reference/iSnap_Service_Website_discussed_pointsFinal.pdf.
+// Names from reference/finalfixesafterReview.md.
 // Each service has its own page under /services/<slug>; `markets` is the nested tree in the menu, each with its own page.
 const groups = [
     {
         name: 'Marketplace Services',
         services: [
-            { name: 'Marketplace Quick Commerce & eCommerce', slug: MARKETPLACE_SLUG, markets: [market('National'), market('International')] },
-            { name: 'Catalog Management', slug: 'catalog-management' },
+            { name: 'Marketplace & Quick Commerce Management', slug: MARKETPLACE_SLUG, markets: [market('National'), market('International')] },
+            { name: 'Global Marketplace Expansion', slug: 'global-selling' },
             { name: 'Key Account Management', slug: 'key-account-management' },
-            { name: 'Global Selling / International Commerce', slug: 'global-selling' },
         ],
     },
     {
         name: 'Brand Store & Marketing',
         services: [
-            { name: 'D2C Website & Brand Store Development', slug: 'd2c-website-brand-store' },
-            { name: 'Performance Marketing & Automation', slug: 'performance-marketing-automation' },
-            { name: 'Catalog Creatives & Studio', slug: 'product-photography-studio' },
+            { name: 'D2C Website & Store Development', slug: 'd2c-website-brand-store' },
+            { name: 'Performance Marketing & AI Search', slug: 'performance-marketing-automation' },
+            { name: 'Catalogue & Creative Studio', slug: 'product-photography-studio' },
         ],
     },
     {
@@ -36,13 +35,11 @@ const groups = [
         services: [
             { name: 'eCommerce Logistics & Last-Mile Delivery', slug: 'logistics-last-mile-delivery' },
             { name: 'eCommerce Technology & Integrations', slug: 'ecommerce-technology-integrations' },
-            { name: 'iBOSS Technology & Analytics', slug: 'iboss-technology-analytics', inDevelopment: true },
-            { name: 'RaaS – Result as a Service', slug: 'result-as-a-service' },
         ],
     },
 ]
 
-// All 11 services in order.
+// All 8 services in order.
 export const services = groups
     .flatMap((group) => group.services)
     .map((service) => ({ ...service, to: `/services/${service.slug}` }))
@@ -65,6 +62,7 @@ export const mainLinks = [
 export const companyLinks = [
     { name: 'About us', to: '/about' },
     { name: 'Contact', to: '/contact' },
+    { name: 'Privacy Policy', to: '/privacy-policy' },
 ]
 
 export const exploreLinks = [
