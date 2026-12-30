@@ -29,7 +29,7 @@ const roles = [
     ['Your team', ['Shares product details and documents', 'Approves prices, offers and budgets', 'Keeps stock ready for orders', 'Reviews the monthly report with us']],
 ]
 
-const updates = [['As needed', 'Quick updates on WhatsApp'], ['Every week', 'Performance report by email'], ['Every month', 'Business review and next actions']]
+const updates = [['As needed', 'Quick updates on WhatsApp'], ['Every week', 'Performance report by email'], ['Every month', 'Business review and next actions'], ['Once iBOSS launches', 'Daily progress and full analysis in one place']]
 
 const models = [
     ['Subscription', 'Ongoing management, planned month by month.', ['You want steady support across channels', 'You need catalogue, marketing and operations together', 'You are building your online business step by step']],
@@ -158,7 +158,7 @@ const HowWeWork = () => {
                                 </div>
                             ))}
                         </div>
-                        <dl className="mt-5 grid gap-x-8 sm:mt-7 sm:grid-cols-3">
+                        <dl className="mt-5 grid gap-x-8 sm:mt-7 sm:grid-cols-2 lg:grid-cols-4">
                             {updates.map(([when, what]) => <div key={when} className="border-t border-black/15 py-3.5"><dt className="text-sm leading-5 text-[#0b0b0b]/70">{when}</dt><dd className="text-base font-semibold leading-6 text-[#0b0b0b]">{what}</dd></div>)}
                         </dl>
                     </div>

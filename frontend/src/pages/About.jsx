@@ -187,7 +187,7 @@ const Founder = () => (
                 </p>
                 <div className="mt-2 max-w-xl space-y-3 text-[15px] leading-7 text-muted-foreground">
                     <p>
-                        Mallesh’s journey began in a government school and led to founding iSnap, a technology-enabled IT and
+                        Mallesh’s journey began in a government school and led to founding iSnap, a technology-enabled
                         eCommerce development company incorporated in 2024.
                     </p>
                     <p>
@@ -203,7 +203,7 @@ const Founder = () => (
 const About = () => {
     useBlogPage(
         'About us | iSnap',
-        'iSnap is a technology-enabled IT and eCommerce development company, helping manufacturers and brands grow online.',
+        'iSnap is a technology-enabled  eCommerce development company, helping manufacturers and brands grow online.',
     )
 
     return (
@@ -237,7 +237,7 @@ const About = () => {
             <section aria-label="About the company" className={`${sectionClass} grid gap-3.5 sm:gap-5 lg:grid-cols-2`}>
                 <div className="tech-card rounded-3xl p-6 sm:p-9">
                     <h2 className={cardHeadingClass}>Who <strong className="font-extrabold">We Are</strong></h2>
-                    <p className={cardLeadClass}>A technology-enabled IT and eCommerce development company.</p>
+                    <p className={cardLeadClass}>A technology-enabled eCommerce development company.</p>
                     <p className={cardTextClass}>ISNAP ONLINE PVT LTD was incorporated in 2024 and works with manufacturers and brands across India and international markets.</p>
                 </div>
                 <div className="tech-card rounded-3xl p-6 sm:p-9">
