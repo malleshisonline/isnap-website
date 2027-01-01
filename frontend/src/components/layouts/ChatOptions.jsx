@@ -37,7 +37,7 @@ const ChatOptions = ({ options: { topics = [], contact, interestedIn, links = []
                 </li>
                 <li>
                     {CALENDLY_URL
-                        ? <button type="button" aria-haspopup="dialog" onClick={openBooking} className={contactClass}><IconTile icon={CalendarDays} solid />Book a Demo</button>
+                        ? <button type="button" aria-haspopup="dialog" onClick={openBooking} className={`cursor-pointer ${contactClass}`}><IconTile icon={CalendarDays} solid />Book a Demo</button>
                         : <Link to="/contact" onClick={onClose} className={contactClass}><IconTile icon={CalendarDays} solid />Book a Demo</Link>}
                 </li>
                 <li>

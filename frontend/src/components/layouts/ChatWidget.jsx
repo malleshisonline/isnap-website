@@ -35,7 +35,7 @@ const ChatWidget = () => {
                     aria-haspopup="dialog"
                     aria-expanded={open}
                     aria-label={`Chat with ${BOT_NAME}`}
-                    className="grid size-14 place-items-center rounded-full bg-lime text-[#0b0b0b] shadow-[0_10px_30px_rgba(60,90,20,.35)] ring-4 ring-background/70 transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0b0b0b] active:scale-95 motion-reduce:transition-none sm:size-16"
+                    className="grid size-14 cursor-pointer place-items-center rounded-full bg-lime text-[#0b0b0b] shadow-[0_10px_30px_rgba(60,90,20,.35)] ring-4 ring-background/70 transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0b0b0b] active:scale-95 motion-reduce:transition-none sm:size-16"
                 >
                     <AgentIcon className="size-10 sm:size-12" />
                 </button>

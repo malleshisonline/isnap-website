@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { CALENDLY_URL, openBooking } from '@/lib/booking'
+import { cn } from '@/lib/utils'
 
 const AuditButton = ({ className, onClick, children = 'Book a free marketplace audit' }) => {
     if (!CALENDLY_URL) {
@@ -17,7 +18,7 @@ const AuditButton = ({ className, onClick, children = 'Book a free marketplace a
     }
 
     return (
-        <Button type="button" variant="brand" size="nav" className={className} aria-haspopup="dialog" onClick={handleClick}>
+        <Button type="button" variant="brand" size="nav" className={cn('cursor-pointer', className)} aria-haspopup="dialog" onClick={handleClick}>
             {children}
         </Button>
     )
