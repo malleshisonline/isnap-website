@@ -483,3 +483,18 @@ main > [data-reveal] { content-visibility: auto; contain-intrinsic-size: auto 80
 .chat-in { animation: chat-in 0.3s ease-out var(--chat-delay, 0s) backwards; }
 .chat-word { animation: chat-word 0.25s ease-out var(--chat-delay, 0s) backwards; }
 .chat-dot { animation: chat-dot 1.2s ease-in-out var(--chat-delay, 0s) infinite; }
+
+/* Stressed seller (ChallengeArt.jsx). The owner asked for this motion, so it also runs with reduced motion. */
+@keyframes stress-head { 0%, 50%, 100% { transform: rotate(0deg); } 10%, 30% { transform: rotate(-2.5deg); } 20%, 40% { transform: rotate(2.5deg); } }
+@keyframes stress-blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+@keyframes stress-float { 0%, 100% { transform: translateY(5px) rotate(-5deg); } 50% { transform: translateY(-7px) rotate(7deg); } }
+@keyframes stress-alert { 0%, 70%, 100% { transform: none; } 78% { transform: scale(1.08) rotate(-3deg); } 86% { transform: scale(1.08) rotate(3deg); } }
+@keyframes stress-sweat { 0% { opacity: 0; transform: translateY(-8px); } 25%, 60% { opacity: 1; } 100% { opacity: 0; transform: translateY(26px); } }
+@keyframes stress-tangle { 0%, 100% { transform: rotate(-4deg) scale(0.97); } 50% { transform: rotate(5deg) scale(1.04); } }
+.stress-head, .stress-blink, .stress-alert, .stress-tangle { transform-box: fill-box; transform-origin: center; }
+.stress-head { transform-origin: 50% 100%; animation: stress-head 4s ease-in-out infinite; }
+.stress-blink { animation: stress-blink 3.6s ease-in-out infinite; }
+.stress-float { animation: stress-float 3.4s ease-in-out var(--stress-delay, 0s) infinite; }
+.stress-alert { animation: stress-alert 3.8s ease-in-out var(--stress-delay, 0s) infinite; }
+.stress-sweat { animation: stress-sweat 2.4s ease-in infinite; }
+.stress-tangle { animation: stress-tangle 3s ease-in-out infinite; }
