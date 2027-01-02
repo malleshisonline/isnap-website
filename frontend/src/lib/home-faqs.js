@@ -2,7 +2,7 @@
 export const homeFaqs = [
     {
         question: 'Which platforms can iSnap launch my brand on?',
-        answer: 'Marketplaces in India and abroad, quick commerce apps and your own brand store. The Global markets section above lists them by region.',
+        answer: 'Marketplaces in India and abroad, quick commerce apps and your own brand store. The Global markets section above lists the marketplaces by region.',
     },
     {
         question: 'How long does it take to onboard with iSnap?',

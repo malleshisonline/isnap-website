@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { Globe2, MapPin, Store, Zap } from 'lucide-react'
+import { Globe2, MapPin, Store } from 'lucide-react'
 import { logos } from './Marquee'
-import flipkartMinutes from '@/assets/marketplace-logos/flipkart-minutes-logo.svg'
 import lazada from '@/assets/marketplace-logos/lazada-logo.svg'
 import mercadoLibre from '@/assets/marketplace-logos/mercado-libre-logo.svg'
 import namshi from '@/assets/marketplace-logos/namshi-logo.svg'
@@ -16,7 +15,7 @@ import woocommerce from '@/assets/social-media-logos/woocommerce-logo.svg'
 
 /*
  * Global markets (website architecture reference, page 1) as a "market orbit":
- * your brand is the hub, the eight markets sit on a ring around it. Choosing a
+ * your brand is the hub, the markets sit on a ring around it. Choosing a
  * market (click, hover or keyboard) links it to the hub and shows that market's
  * marketplaces in the panel, as real logos where we have them.
  * Markets rotate automatically every ROTATE_MS and never pause; hovering or
@@ -38,10 +37,6 @@ const markets = [
     {
         short: 'India', region: 'India · Marketplaces', icon: MapPin,
         platforms: [mp('Amazon.in', 'Amazon', 'India'), mp('Flipkart', 'Flipkart'), mp('Myntra', 'Myntra'), mp('Ajio', 'Ajio'), mp('JioMart', 'JioMart'), mp('Meesho', 'Meesho'), mp('Nykaa', 'Nykaa'), mp('Tata CLiQ', 'TataCLiQ'), mp('FirstCry', 'FirstCry')],
-    },
-    {
-        short: 'Quick commerce', region: 'India · Quick commerce', icon: Zap,
-        platforms: [mp('Blinkit', 'Blinkit'), mp('Zepto', 'Zepto'), mp('Swiggy Instamart', 'Instamart'), mp('Flipkart Minutes', flipkartMinutes)],
     },
     {
         short: 'North America', region: 'North America', icon: Globe2,
