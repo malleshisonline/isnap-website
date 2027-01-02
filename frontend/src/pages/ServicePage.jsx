@@ -1,8 +1,9 @@
 import { useId } from 'react'
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { X } from 'lucide-react'
+import { Check, X } from 'lucide-react'
 import { Actions, Backdrop, Faqs, Heading } from '@/components/layouts/PageParts'
+import BenefitArt from '@/components/layouts/BenefitArt'
 import ChallengeArt from '@/components/layouts/ChallengeArt'
 import Reveal from '@/components/layouts/Reveal'
 import SectionDivider from '@/components/layouts/SectionDivider'
@@ -287,21 +288,28 @@ const Deliverables = ({ page }) => (
 )
 
 /* 7. Key business benefits */
-const Benefits = ({ page }) => (
-    <section aria-labelledby="benefits">
-        <div className={blockClass}>
-            <Heading id="benefits" text={page.benefitsTitle ?? ['Key business', 'benefits']} />
-            <ol className="mt-6 grid gap-4 sm:mt-8 sm:grid-cols-3 sm:gap-6">
-                {page.benefits.map((item, index) => (
-                    <li key={item} className="tech-card rounded-2xl p-5 sm:p-7">
-                        <span aria-hidden="true" className="tech-key grid size-9 place-items-center rounded-lg text-sm font-bold tabular-nums text-[#0b0b0b]">{index + 1}</span>
-                        <p className="mt-4 text-lg font-bold leading-snug tracking-tight text-[#0b0b0b]">{item}</p>
-                    </li>
-                ))}
-            </ol>
-        </div>
-    </section>
-)
+const Benefits = ({ page }) => {
+    const artLeft = page.layout.challenges !== 'art-left'
+    return (
+        <section aria-labelledby="benefits">
+            <div className={`${blockClass} grid items-center gap-7 lg:grid-cols-2 lg:gap-14`}>
+                {artLeft && <BenefitArt />}
+                <div>
+                    <Heading id="benefits" text={page.benefitsTitle ?? ['Key business', 'benefits']} />
+                    <ul className="mt-5 grid gap-4 sm:mt-7">
+                        {page.benefits.map((item) => (
+                            <li key={item} className="tech-card flex items-center gap-4 rounded-2xl p-5 sm:p-6">
+                                <span aria-hidden="true" className="tech-key grid size-9 shrink-0 place-items-center rounded-lg text-[#0b0b0b]"><Check className="size-5" strokeWidth={3} /></span>
+                                <span className="text-lg font-bold leading-snug tracking-tight text-[#0b0b0b]">{item}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+                {!artLeft && <BenefitArt className="max-lg:order-first" />}
+            </div>
+        </section>
+    )
+}
 
 /* 9 and 10. Audit call and WhatsApp */
 const CallToAction = ({ name, page }) => (
@@ -348,7 +356,7 @@ const Service = ({ service, page }) => {
             <SectionDivider />
             <Reveal effect="sides"><Deliverables page={page} /></Reveal>
             <SectionDivider />
-            <Reveal><Benefits page={page} /></Reveal>
+            <Reveal effect="sides"><Benefits page={page} /></Reveal>
             <Reveal><Faqs items={page.faqs} /></Reveal>
             <Reveal effect="zoom"><CallToAction name={name} page={page} /></Reveal>
             <SectionDivider />

@@ -484,6 +484,9 @@ main > [data-reveal] { content-visibility: auto; contain-intrinsic-size: auto 80
 .chat-word { animation: chat-word 0.25s ease-out var(--chat-delay, 0s) backwards; }
 .chat-dot { animation: chat-dot 1.2s ease-in-out var(--chat-delay, 0s) infinite; }
 
+/* Soft depth on the seller's sleeves and laptop (SellerParts.jsx). */
+.seller-shadow { filter: drop-shadow(0 5px 7px rgba(11, 11, 11, 0.16)); }
+
 /* Stressed seller (ChallengeArt.jsx). The owner asked for this motion, so it also runs with reduced motion. */
 @keyframes stress-head { 0%, 50%, 100% { transform: rotate(0deg); } 10%, 30% { transform: rotate(-2.5deg); } 20%, 40% { transform: rotate(2.5deg); } }
 @keyframes stress-blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
@@ -498,3 +501,14 @@ main > [data-reveal] { content-visibility: auto; contain-intrinsic-size: auto 80
 .stress-alert { animation: stress-alert 3.8s ease-in-out var(--stress-delay, 0s) infinite; }
 .stress-sweat { animation: stress-sweat 2.4s ease-in infinite; }
 .stress-tangle { animation: stress-tangle 3s ease-in-out infinite; }
+
+/* Happy seller (BenefitArt.jsx). The owner asked for this motion, so it also runs with reduced motion. */
+@keyframes cheer-head { 0%, 100% { transform: rotate(-2deg); } 50% { transform: translateY(-4px) rotate(2deg); } }
+@keyframes cheer-arm { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(var(--cheer-turn)); } }
+@keyframes cheer-float { 0%, 100% { transform: translateY(4px); } 50% { transform: translateY(-6px); } }
+@keyframes cheer-chart { 0% { stroke-dashoffset: 1; } 35%, 100% { stroke-dashoffset: 0; } }
+.cheer-head, .cheer-sparkle, .cheer-head { transform-origin: 50% 100%; animation: cheer-head 2.4s ease-in-out infinite; }
+.cheer-arm-left { --cheer-turn: 5deg; transform-origin: 210px 298px; animation: cheer-arm 1.2s ease-in-out infinite; }
+.cheer-arm-right { --cheer-turn: -5deg; transform-origin: 350px 298px; animation: cheer-arm 1.2s ease-in-out infinite; }
+.cheer-float { animation: cheer-float 3s ease-in-out var(--cheer-delay, 0s) infinite; }
+.cheer-chart { stroke-dasharray: 1; animation: cheer-chart 4s ease-out infinite; }
