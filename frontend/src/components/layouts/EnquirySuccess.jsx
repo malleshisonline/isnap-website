@@ -12,7 +12,7 @@ const EnquirySuccess = ({ name, onReset, className = '' }) => {
 
     return (
         <div className={`flex flex-col items-center justify-center text-center ${className}`}>
-            <span aria-hidden="true" className="grid size-16 place-items-center rounded-full bg-lime text-white ring-8 ring-lime/20">
+            <span aria-hidden="true" className="grid size-16 place-items-center rounded-full bg-lime text-lime-foreground ring-8 ring-lime/20">
                 <Check className="size-8" strokeWidth={3} />
             </span>
             <h2 ref={heading} tabIndex={-1} className="mt-7 max-w-md scroll-mt-60 text-2xl font-bold leading-tight tracking-tight text-[#0b0b0b] outline-none wrap-anywhere sm:text-3xl">

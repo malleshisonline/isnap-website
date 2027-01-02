@@ -132,7 +132,7 @@ export default function Contact() {
                 <Textarea id="contact-message" name="message" required rows={4} maxLength={3000} placeholder=" " className={`min-h-32 resize-y pb-3 pt-7 ${fieldClass}`} />
                 <label htmlFor="contact-message" className={`${floatingLabel} peer-placeholder-shown:top-4`}>How can we help?<span aria-hidden="true"> *</span></label>
               </div>
-              <Button type="submit" variant="brand" size="nav" disabled={submitting} className="mt-5 text-white disabled:cursor-not-allowed disabled:opacity-60">
+              <Button type="submit" variant="brand" size="nav" disabled={submitting} className="mt-5 disabled:cursor-not-allowed disabled:opacity-60">
                 {submitting ? "Sending..." : "Send enquiry"}
               </Button>
               {submissionStatus === "error" && (

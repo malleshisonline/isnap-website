@@ -111,7 +111,7 @@ const Article = ({ post }) => {
                                 <a href={`mailto:${contactDetails.email}`} className={contactLink}>{contactDetails.email}</a>
                             </p>
                         </div>
-                        <Button asChild variant="brand" size="nav" className="shrink-0 text-white">
+                        <Button asChild variant="brand" size="nav" className="shrink-0">
                             <Link to="/contact">Contact us</Link>
                         </Button>
                     </aside>

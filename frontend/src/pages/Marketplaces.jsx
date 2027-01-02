@@ -105,7 +105,7 @@ export default function MarketplacesPage() {
               <div role="group" aria-label="Filter marketplaces" className="flex flex-wrap gap-2">
                 {filters.map((f) => (
                   <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)}
-                    className={`rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${filter === f ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-muted-foreground hover:text-foreground"}`}>
+                    className={`rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${filter === f ? "border-lime bg-lime text-lime-foreground" : "border-border bg-card text-muted-foreground hover:text-foreground"}`}>
                     {f}
                   </button>
                 ))}

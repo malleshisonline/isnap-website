@@ -66,7 +66,7 @@ const HeroTechVisual = () => {
                         size="nav"
                         aria-pressed={index === active}
                         onClick={() => show(index)}
-                        className={`border border-[#0b0b0b] font-semibold max-sm:px-3.5 max-sm:text-xs ${index === active ? 'bg-[#0b0b0b] text-white hover:bg-[#0b0b0b]' : 'bg-white text-[#0b0b0b] hover:bg-black/5'}`}
+                        className={`border border-[#0b0b0b] font-semibold max-sm:px-3.5 max-sm:text-xs ${index === active ? 'bg-lime text-[#0b0b0b] hover:bg-lime' : 'bg-white text-[#0b0b0b] hover:bg-black/5'}`}
                     >
                         {button}
                     </Button>

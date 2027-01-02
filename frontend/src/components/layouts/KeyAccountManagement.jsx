@@ -113,7 +113,7 @@ const KeyAccountManagement = () => (
                     </ol>
 
                     <div className="mt-5 sm:mt-9">
-                        <Button asChild variant="brand" size="nav" className="text-white">
+                        <Button asChild variant="brand" size="nav">
                             <Link to="/contact">Meet your account manager</Link>
                         </Button>
                     </div>
