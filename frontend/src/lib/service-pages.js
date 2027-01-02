@@ -10,7 +10,7 @@ const APPROVAL_NOTE = 'Final approval always rests with the respective platform.
 
 export const servicePages = {
     'marketplace-quick-commerce-ecommerce': {
-        layout: { hero: 'routes', challenges: 'list', does: 'card', process: 'track' },
+        layout: { hero: 'routes', challenges: 'art-right', does: 'card', process: 'track' },
         highlight: '20+ Marketplaces',
         headline: 'Launch Your Brand on 20+ Marketplaces, Without Confusion.',
         intro: 'Marketplace and quick commerce launch, from the first document to daily management.',
@@ -38,7 +38,7 @@ export const servicePages = {
     },
 
     'key-account-management': {
-        layout: { hero: 'flip', challenges: 'tiles', does: 'card', process: 'cycle' },
+        layout: { hero: 'flip', challenges: 'art-left', does: 'card', process: 'cycle' },
         highlight: 'Managed Professionally',
         headline: 'Daily Marketplace Operations, Managed Professionally.',
         intro: 'One key account manager looks after your accounts, stock, prices, campaigns and reports.',
@@ -59,7 +59,7 @@ export const servicePages = {
     },
 
     'global-selling': {
-        layout: { hero: 'wide', challenges: 'tiles', does: 'card', process: 'line' },
+        layout: { hero: 'wide', challenges: 'art-left', does: 'card', process: 'line' },
         highlight: 'to the World',
         headline: 'Sell from India to the World.',
         intro: 'Launch support for Amazon.com, Walmart.com and other suitable international marketplaces.',
@@ -85,7 +85,7 @@ export const servicePages = {
     },
 
     'd2c-website-brand-store': {
-        layout: { hero: 'wide', challenges: 'photo', does: 'tiles', process: 'track' },
+        layout: { hero: 'wide', challenges: 'art-left', does: 'tiles', process: 'track' },
         highlight: 'Built to Sell',
         headline: 'Your Own Online Brand Store, Built to Sell.',
         intro: 'A D2C website that you own, with payments, shipping and analytics set up.',
@@ -106,7 +106,7 @@ export const servicePages = {
     },
 
     'performance-marketing-automation': {
-        layout: { hero: 'split', challenges: 'tiles', does: 'card', process: 'cycle' },
+        layout: { hero: 'split', challenges: 'art-left', does: 'card', process: 'cycle' },
         highlight: 'Brings Buyers',
         headline: 'Digital Marketing That Brings Buyers, Not Just Traffic.',
         intro: 'Campaigns planned, managed and measured for your brand.',
@@ -132,7 +132,7 @@ export const servicePages = {
     },
 
     'product-photography-studio': {
-        layout: { hero: 'wide', challenges: 'photo', does: 'card', process: 'line' },
+        layout: { hero: 'wide', challenges: 'art-left', does: 'card', process: 'line' },
         highlight: 'Build Trust',
         headline: 'Product Images and A+ Content That Build Trust.',
         intro: 'Images, infographics, A+ modules and short videos that explain your product clearly.',
@@ -153,7 +153,7 @@ export const servicePages = {
     },
 
     'logistics-last-mile-delivery': {
-        layout: { hero: 'flip', challenges: 'list', does: 'tiles', process: 'track' },
+        layout: { hero: 'flip', challenges: 'art-right', does: 'tiles', process: 'track' },
         highlight: '3PL Partners',
         headline: 'Pickup to Delivery, Coordinated Through 3PL Partners.',
         intro: 'Your shipments, returns and delivery updates, coordinated by one team.',
@@ -177,7 +177,7 @@ export const servicePages = {
     // The reference has no section for this service; only its name was agreed. The scope below uses integrations
     // already mentioned elsewhere in the approved content (payments, shipping, analytics).
     'ecommerce-technology-integrations': {
-        layout: { hero: 'split', challenges: 'tiles', does: 'tiles', process: 'line' },
+        layout: { hero: 'split', challenges: 'art-left', does: 'tiles', process: 'line' },
         highlight: 'Systems',
         headline: 'Connect the Systems Behind Your Online Business.',
         intro: 'Payments, shipping and analytics, connected to your online sales.',
@@ -205,7 +205,7 @@ export const servicePages = {
 export const marketPages = {
     'national/b2b-ecommerce': {
         market: 'National', model: 'B2B eCommerce',
-        layout: { challenges: 'list', does: 'card', process: 'line' },
+        layout: { challenges: 'art-right', does: 'card', process: 'line' },
         intro: 'Sell in bulk to retailers, distributors and other business buyers across India.',
         audience: ['Manufacturers selling by the case', 'Wholesalers moving online', 'Brands looking for retailers and distributors'],
         challenges: ['Prices that change with quantity', 'Minimum order quantities', 'Products listed only for retail buyers', 'Tax and business documents'],
@@ -223,7 +223,7 @@ export const marketPages = {
     },
     'national/b2c-quick-commerce': {
         market: 'National', model: 'B2C Quick Commerce',
-        layout: { challenges: 'list', does: 'tiles', process: 'track' },
+        layout: { challenges: 'art-right', does: 'tiles', process: 'track' },
         intro: 'Quick Commerce Readiness for Blinkit, Zepto and Instamart.',
         audience: ['Food, grocery and daily-use brands', 'Brands with small, fast-moving packs', 'Sellers new to quick commerce'],
         challenges: ['Unclear platform onboarding requirements', 'Barcode and label readiness', 'Product-pack suitability', 'Inventory and margin planning', 'Platform-specific listing requirements'],
@@ -241,7 +241,7 @@ export const marketPages = {
     },
     'international/b2b-ecommerce': {
         market: 'International', model: 'B2B eCommerce',
-        layout: { challenges: 'list', does: 'tiles', process: 'line' },
+        layout: { challenges: 'art-right', does: 'tiles', process: 'line' },
         intro: 'Take bulk orders from importers, distributors and business buyers outside India.',
         audience: ['Manufacturers ready to export', 'Exporters adding online channels', 'Brands looking for overseas distributors'],
         challenges: ['Country eligibility', 'Compliance documents', 'Catalogue not written for overseas buyers', 'Export pricing', 'Coordinating large orders'],
@@ -259,7 +259,7 @@ export const marketPages = {
     },
     'international/b2c-quick-commerce': {
         market: 'International', model: 'B2C Quick Commerce',
-        layout: { challenges: 'list', does: 'card', process: 'cycle' },
+        layout: { challenges: 'art-right', does: 'card', process: 'cycle' },
         intro: 'Check whether fast-delivery platforms abroad suit your product, country by country.',
         audience: ['Brands already selling abroad', 'Food and daily-use brands with overseas demand', 'Brands with stock in the target country'],
         challenges: ['Few platforms, different in each country', 'Local stock is needed', 'Local labels and barcodes', 'Food and product rules'],

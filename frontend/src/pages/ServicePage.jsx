@@ -3,13 +3,13 @@ import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { X } from 'lucide-react'
 import { Actions, Backdrop, Faqs, Heading } from '@/components/layouts/PageParts'
+import ChallengeArt from '@/components/layouts/ChallengeArt'
 import Reveal from '@/components/layouts/Reveal'
 import SectionDivider from '@/components/layouts/SectionDivider'
 import ServiceVisual, { MarketVisual, RouteChoices } from '@/components/layouts/ServiceVisuals'
 import PageNotFound from '@/pages/PageNotFound'
 import { services } from '@/lib/navigation'
 import { marketPages, modelComparison, oldServiceSlugs, oldServiceTarget, servicePages } from '@/lib/service-pages'
-import { challengePhotos } from '@/lib/service-photos'
 import { useBlogPage } from '@/lib/use-blog-page'
 import { blockClass, cardClass } from '@/lib/page-styles'
 import { useStep } from '@/lib/use-step'
@@ -187,44 +187,25 @@ const Audience = ({ page, compare }) => (
     </section>
 )
 
-/* 3. Common business challenges: a list beside the heading, a panel of tiles, or beside a photo. */
-const Challenges = ({ page, photo }) => {
-    const heading = <Heading id="challenges" text={['Common business', 'challenges']} />
-    const item = (text) => (
-        <li key={text} className="flex items-center gap-3.5 rounded-2xl bg-white p-4 text-[15px] font-semibold leading-6 text-[#0b0b0b] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_10px_24px_-18px_rgba(60,90,20,0.45)] ring-1 ring-black/5">
-            <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full bg-black/5"><X className="size-3.5" strokeWidth={2.5} /></span>
-            {text}
-        </li>
-    )
-    if (page.layout.challenges === 'photo') {
-        const [src, alt] = photo
-        return (
-            <section aria-labelledby="challenges">
-                <div className={`${blockClass} grid items-center gap-7 lg:grid-cols-2 lg:gap-14`}>
-                    <img src={src} alt={alt} loading="lazy" className="h-56 w-full rounded-[1.75rem] object-cover sm:h-80 lg:h-full lg:max-h-112" />
-                    <div>
-                        {heading}
-                        <ul className="mt-5 grid gap-2.5 rounded-[1.75rem] bg-[#f7f9f2] p-3 sm:mt-7 sm:p-4">{page.challenges.map(item)}</ul>
-                    </div>
-                </div>
-            </section>
-        )
-    }
-    if (page.layout.challenges === 'list') {
-        return (
-            <section aria-labelledby="challenges">
-                <div className={`${blockClass} grid gap-5 lg:grid-cols-[0.6fr_1fr] lg:gap-14`}>
-                    {heading}
-                    <ul className="grid gap-2.5 rounded-[1.75rem] border border-black/5 bg-[#f7f9f2] p-3 sm:p-4">{page.challenges.map(item)}</ul>
-                </div>
-            </section>
-        )
-    }
+/* 3. Common business challenges: the stressed seller beside the list, on the left or right. On phones it sits on top. */
+const Challenges = ({ page }) => {
+    const artLeft = page.layout.challenges === 'art-left'
     return (
         <section aria-labelledby="challenges">
-            <div className={blockClass}>
-                {heading}
-                <ul className={`mt-5 flex flex-wrap gap-2.5 rounded-[1.75rem] border border-black/5 bg-[#f7f9f2] p-3 *:w-full sm:mt-7 sm:gap-3 sm:p-5 sm:*:w-[calc(50%-0.375rem)] ${page.challenges.length === 4 ? '' : 'lg:*:w-auto lg:*:flex-[1_1_30%]'}`}>{page.challenges.map(item)}</ul>
+            <div className={`${blockClass} grid items-center gap-7 lg:grid-cols-2 lg:gap-14`}>
+                {artLeft && <ChallengeArt />}
+                <div>
+                    <Heading id="challenges" text={['Common business', 'challenges']} />
+                    <ul className="mt-5 grid gap-2.5 rounded-[1.75rem] border border-black/5 bg-[#f7f9f2] p-3 sm:mt-7 sm:p-4">
+                        {page.challenges.map((text) => (
+                            <li key={text} className="flex items-center gap-3.5 rounded-2xl bg-white p-4 text-[15px] font-semibold leading-6 text-[#0b0b0b] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_10px_24px_-18px_rgba(60,90,20,0.45)] ring-1 ring-black/5">
+                                <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full bg-black/5"><X className="size-3.5" strokeWidth={2.5} /></span>
+                                {text}
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+                {!artLeft && <ChallengeArt className="max-lg:order-first" />}
             </div>
         </section>
     )
@@ -352,14 +333,14 @@ const Related = ({ slugs }) => (
     </section>
 )
 
-const Service = ({ service, page, photo }) => {
+const Service = ({ service, page }) => {
     const name = page.name ?? service.name
     useBlogPage(`${name} | iSnap`, `${page.headline ?? name}. ${page.intro}`.replace('..', '.'), { type: 'service', name })
     return (
         <main className="bg-white">
             {page.market ? <MarketHero service={service} page={page} /> : <Hero service={service} page={page} />}
             <Reveal><Audience page={page} compare={page.layout.hero === 'routes'} /></Reveal>
-            <Reveal effect={page.layout.challenges === 'tiles' ? 'rise' : 'sides'}><Challenges page={page} photo={photo} /></Reveal>
+            <Reveal effect="sides"><Challenges page={page} /></Reveal>
             <SectionDivider />
             <Reveal><Scope page={page} /></Reveal>
             <SectionDivider />
@@ -387,7 +368,7 @@ const ServicePage = () => {
         const page = { related: servicePages[slug].related, ...route, name: `${route.market} ${route.model}` }
         return <Service key={page.name} service={service} page={page} />
     }
-    return service && servicePages[slug] ? <Service key={slug} service={service} page={servicePages[slug]} photo={challengePhotos[slug]} /> : <PageNotFound />
+    return service && servicePages[slug] ? <Service key={slug} service={service} page={servicePages[slug]} /> : <PageNotFound />
 }
 
 export default ServicePage
