@@ -65,7 +65,7 @@ const Navbar = () => {
                     </div>
 
                     <div className="flex items-center gap-2">
-                        <AuditButton className="hidden text-white sm:inline-flex" />
+                        <AuditButton className="hidden sm:inline-flex" />
                         <button
                             type="button"
                             aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
@@ -95,7 +95,7 @@ const Navbar = () => {
                                     {link.label}
                                 </Link>
                             ))}
-                            <AuditButton className="my-4 w-full text-white" onClick={close} />
+                            <AuditButton className="my-4 w-full" onClick={close} />
                         </div>
                     </nav>
                 )}

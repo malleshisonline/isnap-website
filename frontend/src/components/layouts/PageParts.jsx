@@ -17,9 +17,9 @@ export const Actions = ({ name, ctaLabel, className = '' }) => {
     return (
         <div className={`flex flex-wrap gap-3 ${className}`}>
             {ctaLabel ? (
-                <Button asChild variant="brand" size="nav" className="text-white"><Link to="/contact">{ctaLabel}</Link></Button>
+                <Button asChild variant="brand" size="nav"><Link to="/contact">{ctaLabel}</Link></Button>
             ) : (
-                <AuditButton className="text-white">Book a Business Audit Call</AuditButton>
+                <AuditButton>Book a Business Audit Call</AuditButton>
             )}
             <Button asChild variant="brandOutline" size="nav" className="bg-white">
                 <a href={`${contactDetails.whatsappHref}?text=${message}`} target="_blank" rel="noopener noreferrer">

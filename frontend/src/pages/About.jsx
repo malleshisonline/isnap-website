@@ -281,7 +281,7 @@ const About = () => {
             <section aria-labelledby="about-cta" className={sectionClass}>
                 <div className="tech-card tech-sheen flex flex-col items-center gap-5 rounded-3xl px-6 py-9 text-center sm:py-12">
                     <h2 id="about-cta" className={headingClass}>Let’s grow <strong className="font-extrabold">your brand.</strong></h2>
-                    <Button asChild variant="brand" size="nav" className="text-white">
+                    <Button asChild variant="brand" size="nav">
                         <Link to="/contact">Talk to the iSnap Team</Link>
                     </Button>
                 </div>

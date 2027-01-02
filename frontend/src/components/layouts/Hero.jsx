@@ -22,7 +22,7 @@ const Hero = () => {
                 <div className="mx-auto grid max-w-7xl gap-8 min-[769px]:gap-10 lg:grid-cols-2 lg:items-center xl:gap-14">
                     <div className="mx-auto max-w-3xl text-center lg:mx-0 lg:text-left">
                         <p
-                            className="hero-reveal inline-flex cursor-default items-center gap-2 rounded-full border-[0.1px] border-lime bg-lime-50 px-5 py-2 text-xs min-[769px]:px-8 min-[769px]:py-2.5 text-lime-500 backdrop-blur-sm transition-[translate,background-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:bg-lime-100 hover:shadow-[0_6px_14px_-8px_rgba(96,140,30,0.45)] motion-reduce:hover:translate-y-0 sm:text-sm"
+                            className="hero-reveal inline-flex cursor-default items-center gap-2 rounded-full border-[0.1px] border-lime bg-lime-50 px-5 py-2 text-xs min-[769px]:px-8 min-[769px]:py-2.5 text-[#0b0b0b] backdrop-blur-sm transition-[translate,background-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:bg-lime-100 hover:shadow-[0_6px_14px_-8px_rgba(96,140,30,0.45)] motion-reduce:hover:translate-y-0 sm:text-sm"
                         >
                             {/* <Zap aria-hidden="true" className="size-3.5" /> */}
                             Global eCommerce growth platform
@@ -55,7 +55,7 @@ const Hero = () => {
 
                         {/* Explore iBOSS jumps to the iBOSS section (Navbar scrolls to the hash). */}
                         <div style={{ '--d': '0.36s' }} className="hero-reveal mt-5 min-[769px]:mt-6">
-                            <Button asChild variant="brand" size="nav" className="text-white">
+                            <Button asChild variant="brand" size="nav">
                                 <Link to="/#iboss">
                                     Explore iBOSS
                                 </Link>

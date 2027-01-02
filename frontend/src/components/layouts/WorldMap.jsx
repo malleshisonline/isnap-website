@@ -83,11 +83,11 @@ const WorldMap = () => {
                                     onClick={() => setActive(country.name)}
                                     className={`flex h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-colors sm:h-10 sm:gap-2 sm:px-4 sm:text-sm ${
                                         active === country.name
-                                            ? 'border-[#0b0b0b] bg-[#0b0b0b] text-white'
+                                            ? 'border-[#0b0b0b] bg-lime text-[#0b0b0b]'
                                             : 'border-black/10 bg-white text-[#0b0b0b] hover:border-lime'
                                     }`}
                                 >
-                                    <span aria-hidden="true" className={`size-2.5 rounded-full ${country.home ? 'bg-[#0b0b0b] ring-2 ring-lime' : 'bg-lime'}`} />
+                                    <span aria-hidden="true" className={`size-2.5 rounded-full ${country.home ? 'bg-[#0b0b0b] ring-2 ring-lime' : active === country.name ? 'bg-[#0b0b0b]' : 'bg-lime'}`} />
                                     {country.name}
                                     {country.home && <span className="text-xs font-medium opacity-70">Home base</span>}
                                 </button>
@@ -132,7 +132,7 @@ const WorldMap = () => {
                                         />
                                         <span
                                             className={`absolute hidden whitespace-nowrap rounded-full px-3 py-1 text-xs font-bold shadow-[0_6px_16px_-8px_rgba(11,11,11,0.45)] md:block lg:text-sm ${labelPosition[country.label]} ${
-                                                on || country.home ? 'bg-[#0b0b0b] text-white' : 'bg-white text-[#0b0b0b] ring-1 ring-lime/60'
+                                                on || country.home ? 'bg-lime text-[#0b0b0b]' : 'bg-white text-[#0b0b0b] ring-1 ring-lime/60'
                                             }`}
                                         >
                                             {country.name}

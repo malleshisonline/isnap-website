@@ -49,7 +49,7 @@ const ContactBand = () => (
                     Tell us about your brand and the markets you want to reach.
                 </p>
             </div>
-            <Button asChild variant="brand" size="nav" className="shrink-0 text-white">
+            <Button asChild variant="brand" size="nav" className="shrink-0">
                 <Link to="/contact">Contact us</Link>
             </Button>
         </div>
